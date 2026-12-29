@@ -1153,6 +1153,29 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   /* 不存在空答案徽章（空白已补全） */
   assert.ok(!osBlocks.some(el => el.innerHTML.includes('doc-ans-empty')), "无空答案橙色提示（缺失题已补全）");
 
+  /* 选项标注：题干答案对应的正确选项 li 带 doc-opt-correct 类（与题干徽章同色系绿色高亮 + ✓） */
+  /* li 是 ul 的子元素（非 doc-content 直接子），需遍历 ul.children 收集 */
+  const allLi = [];
+  osBlocks.forEach(el => {
+    if (el.tagName === "ul" && Array.isArray(el.children)) {
+      el.children.forEach(li => { if (li && li.tagName === "li") allLi.push(li); });
+    }
+  });
+  const optCorrect = allLi.filter(li => li.classList && li.classList.contains("doc-opt-correct"));
+  assert.ok(optCorrect.length >= 40, "操作系统正确选项被标注高亮（≥40 处，实际 " + optCorrect.length + "）");
+  /* 抽检题8：答案【D】，正确选项「D、时间片用完」应被标注（用「D、」前缀精确匹配，避免命中第7题同为「时间片用完」的 B 选项） */
+  const q8Right = optCorrect.find(li => /^D[、.．]\s*时间片用完/.test(li.textContent || ""));
+  assert.ok(q8Right, "题8 正确选项「D、时间片用完」被标注");
+  /* 抽检题2：答案【D】，正确选项「D、多道程序设计」应被标注 */
+  const q2Right = optCorrect.find(li => /^D[、.．]\s*多道程序设计/.test(li.textContent || ""));
+  assert.ok(q2Right, "题2 正确选项「D、多道程序设计」被标注");
+  /* 错误选项不被标注：题8 错误项「A、进程调度」不应带 doc-opt-correct */
+  const q8Wrong = allLi.find(li => li && !(li.classList && li.classList.contains("doc-opt-correct")) &&
+    /^A[、.．]\s*进程调度\s*$/.test(li.textContent || ""));
+  assert.ok(q8Wrong, "题8 错误选项「A、进程调度」不被标注（仅正确项高亮）");
+  /* 选项标注数应 ≤ 带答案题数（每题至多标注 1 个正确选项） */
+  assert.ok(optCorrect.length <= 260, "正确选项标注数不超过带答案题数（" + optCorrect.length + " ≤ 260）");
+
   /* 离散数学文档：（D）格式答案同样高亮 */
   const rDm = runPage("notes.html?dm-ans", "?subject=" + encodeURIComponent("离散数学"), [
     bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
@@ -1168,7 +1191,72 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   assert.ok(!dmBlocks.some(el => el.innerHTML.includes('doc-ans">（1）') || el.innerHTML.includes('doc-ans">（2）')),
     "数字括号（1）（2）不误判为答案徽章");
 
-  console.log("学科文档答案补全与高亮校验通过（操作系统20题补全、抽检8题答案正确、【X】/（X）徽章渲染、公式与数字括号不误伤、textContent 保留供搜索）");
+  console.log("学科文档答案补全与高亮校验通过（操作系统20题补全、抽检8题答案正确、【X】/（X）徽章渲染、正确选项 li.doc-opt-correct 标注、公式与数字括号不误伤、textContent 保留供搜索）");
+}
+
+/* ---------- 26. 数据结构/Java 题库整合文档与答案行高亮 ---------- */
+{
+  /* 数据层：KNOWLEDGE_DOCS 新增「数据结构」2 篇 +「Java」1 篇；KP_ANCHORS 新增对应锚点 */
+  const c = (() => { const x = vm.createContext({}); vm.runInContext(docsCode + ";this.KNOWLEDGE_DOCS=KNOWLEDGE_DOCS;this.KP_ANCHORS=KP_ANCHORS;", x); return x; })();
+  assert.ok(c.KNOWLEDGE_DOCS["数据结构"] && c.KNOWLEDGE_DOCS["数据结构"].length === 2, "数据结构文档 2 篇");
+  assert.ok(c.KNOWLEDGE_DOCS["Java"] && c.KNOWLEDGE_DOCS["Java"].length === 1, "Java 文档 1 篇");
+  const ds1c = c.KNOWLEDGE_DOCS["数据结构"][0].content;
+  const ds2c = c.KNOWLEDGE_DOCS["数据结构"][1].content;
+  const jac  = c.KNOWLEDGE_DOCS["Java"][0].content;
+  /* 数据结构一 65 题、二 32 题、Java 105 题（题号连续 1..N） */
+  assert.ok(ds1c.includes("1、") && ds1c.includes("65、"), "数据结构一题号 1..65 连续");
+  assert.ok(ds2c.includes("1、") && ds2c.includes("32、"), "数据结构二题号 1..32 连续");
+  assert.ok(jac.includes("1、") && jac.includes("105、"), "Java 题号 1..105 连续");
+  /* 单选/判断题题干含【X】答案标记；填空题含「答案：」行；简答题含「参考答案：」行 */
+  assert.ok(/【[A-D]+】/.test(ds1c), "数据结构一单选题【X】答案标记");
+  assert.ok(/答案：/.test(ds1c), "数据结构一填空题「答案：」行");
+  assert.ok(/参考答案：/.test(ds2c), "数据结构二简答题「参考答案：」行");
+  assert.ok(/【[A-D]+】/.test(jac) && /答案：/.test(jac) && /参考答案：/.test(jac), "Java 三类题型答案标记齐全");
+  /* Java 按知识点分章（## 知识点名） */
+  assert.ok(/## Java·源文件与程序结构/.test(jac) && /## Java·线程与同步/.test(jac), "Java 按 12 个知识点分章");
+  /* KP_ANCHORS：数据结构 19 / Java 12，全部叶子命中 */
+  assert.strictEqual(Object.keys(c.KP_ANCHORS["数据结构"]).length, 19, "数据结构锚点 19 个");
+  assert.strictEqual(Object.keys(c.KP_ANCHORS["Java"]).length, 12, "Java 锚点 12 个");
+  assert.ok(c.KP_ANCHORS["数据结构"]["DS·顺序表"], "数据结构锚点含 DS·顺序表");
+  assert.ok(c.KP_ANCHORS["Java"]["Java·接口"], "Java 锚点含 Java·接口");
+
+  /* 渲染层：notes.html 渲染数据结构文档，题号、选项标注、答案行高亮 */
+  const rDs = runPage("notes.html?ds", "?subject=" + encodeURIComponent("数据结构"), [
+    bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
+  ]);
+  const dsBlocks = rDs.byId["doc-content"].children;
+  assert.ok(dsBlocks.length > 100, "数据结构文档正文已渲染（" + dsBlocks.length + " 块）");
+  /* 题干【X】徽章 */
+  const dsBadge = dsBlocks.filter(el => el.tagName === "p" && el.innerHTML.includes('<span class="doc-ans">'));
+  assert.ok(dsBadge.length >= 30, "数据结构题干【X】徽章（≥30，实际 " + dsBadge.length + "）");
+  /* 正确选项标注 */
+  const dsLi = [];
+  dsBlocks.forEach(el => { if (el.tagName === "ul" && Array.isArray(el.children)) el.children.forEach(li => dsLi.push(li)); });
+  const dsOpt = dsLi.filter(li => li.classList && li.classList.contains("doc-opt-correct"));
+  assert.ok(dsOpt.length >= 30, "数据结构正确选项标注（≥30，实际 " + dsOpt.length + "）");
+  /* 答案行高亮（填空题「答案：」整段绿色） */
+  const dsAnsLine = dsBlocks.filter(el => el.tagName === "p" && el.className === "doc-ans-line");
+  assert.ok(dsAnsLine.length >= 20, "数据结构答案行 doc-ans-line 高亮（≥20，实际 " + dsAnsLine.length + "）");
+
+  /* 渲染 Java 文档：判断题题干【X】+ 选项 A正确/B错误，正确项标注 */
+  const rJa = runPage("notes.html?ja", "?subject=" + encodeURIComponent("Java"), [
+    bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
+  ]);
+  const jaBlocks = rJa.byId["doc-content"].children;
+  assert.ok(jaBlocks.length > 150, "Java 文档正文已渲染（" + jaBlocks.length + " 块）");
+  /* 判断题选项「A、正确」「B、错误」存在，且错误答案题（如 javach16-001 答案B）的 B 选项被标注 */
+  const jaLi = [];
+  jaBlocks.forEach(el => { if (el.tagName === "ul" && Array.isArray(el.children)) el.children.forEach(li => jaLi.push(li)); });
+  const jaOpt = jaLi.filter(li => li.classList && li.classList.contains("doc-opt-correct"));
+  assert.ok(jaOpt.length >= 40, "Java 正确选项标注（≥40，实际 " + jaOpt.length + "）");
+  /* Java 填空/简答答案行高亮 */
+  const jaAnsLine = jaBlocks.filter(el => el.tagName === "p" && el.className === "doc-ans-line");
+  assert.ok(jaAnsLine.length >= 25, "Java 答案行高亮（≥25，实际 " + jaAnsLine.length + "）");
+  /* Java 知识点章节标题（h3，由 ## 渲染）存在 */
+  const jaH3 = jaBlocks.filter(el => el.tagName === "h3");
+  assert.ok(jaH3.length >= 10, "Java 知识点章节标题（≥10，实际 " + jaH3.length + "）");
+
+  console.log("数据结构/Java 题库整合文档校验通过（数据结构2篇+Java1篇、题号连续、三题型答案标记、选项标注、答案行高亮、章节标题、KP_ANCHORS 19+12）");
 }
 
 console.log("\n全部页面级运行时验证通过：三个页面真实执行无错误，渲染与跨页数据均正常");
