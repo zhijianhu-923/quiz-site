@@ -1,0 +1,1619 @@
+[
+ {
+  "id": "javach110-001",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "下列关于 Java 的叙述中，正确的是（    ）",
+  "options": [
+   "Java 源程序不需要编译，可以直接在操作系统上运行",
+   "Java 具有面向对象、多线程、与平台无关等特点",
+   "Java 只适合开发单机桌面程序，不适合网络应用",
+   "Java 的“简单”特点是指编写程序时不需要声明变量"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 主要面向网络应用，具有面向对象、多线程、与平台无关等特点；源程序要先编译成字节码，由 JVM 运行；使用变量仍然需要声明类型。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-002",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "开发 Java 程序时，通常需要安装并配置的是（    ）",
+  "options": [
+   "JDK",
+   "MySQL",
+   "HTML",
+   "Photoshop"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "JDK 包含 javac 编译器、java 运行工具等。安装 JDK 后通常还要设置环境变量，才能在命令行中方便地使用这些工具。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-003",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "Java 程序从编写到运行的正确顺序是（    ）",
+  "options": [
+   "编译 → 编写源文件 → 运行",
+   "编写源文件 → 编译 → 运行",
+   "运行 → 编写源文件 → 编译",
+   "编写源文件 → 运行 → 编译"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "先编写并保存源文件，再用 javac 编译成字节码文件，最后用 java 命令运行主类。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-004",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "下列关于 Java 源文件和 public 类的叙述，正确的是（    ）",
+  "options": [
+   "一个 .java 文件中只能有一个类",
+   "一个 .java 文件中最多只有一个 public 类，public 类名必须与文件名相同",
+   "Java 源文件的扩展名是 .class",
+   "public 类可以保存成任意文件名"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "一个 .java 文件可以写多个类，但最多只能有一个 public 类，也可以没有 public 类；public 类名必须和文件名一致；源文件扩展名是 .java。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-005",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "编译 Hello.java 并运行其主类的正确命令是（    ）",
+  "options": [
+   "javac Hello.java；java Hello",
+   "java Hello.java；javac Hello",
+   "javac Hello；java Hello.class",
+   "java Hello；javac Hello"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "javac 命令编译源文件，后面写文件名和 .java 扩展名；java 命令运行主类，后面只写类名，不写 .class。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-006",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "下列关于 Java 工具、编程风格和人物的叙述，正确的是（    ）",
+  "options": [
+   "Java 之父是 James Gosling",
+   "反编译是把 .java 源文件转换成 .class 字节码",
+   "注释会被编译器当成语句执行",
+   "Allman 风格要求左大括号放在上一行行末"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "反编译通常是把 .class 还原成 .java；注释不参与编译执行；Allman 风格把左大括号另起一行，Kernighan 风格才把左大括号放在行末。James Gosling 被称为 Java 之父。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-007",
+  "kp": "Java·源文件与程序结构",
+  "type": "judge",
+  "stem": "Java 源文件中必须有 public 类。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "源文件中可以没有 public 类；如果有 public 类，则最多只能有一个，并且类名必须与文件名一致。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-008",
+  "kp": "Java·源文件与程序结构",
+  "type": "judge",
+  "stem": "Java 源文件经 javac 编译后生成 .class 字节码文件，运行时使用 java 命令。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "javac 把 .java 源文件编译为 .class 字节码文件；java 命令启动 JVM 运行主类。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-009",
+  "kp": "Java·源文件与程序结构",
+  "type": "blank",
+  "stem": "补全程序入口方法，并写出命令行参数的值：public static ______ main(String[] args) { }；执行 java Test I love Java 后，args[0] 的值是______。",
+  "options": null,
+  "answer": [
+   "void",
+   "I"
+  ],
+  "analysis": "main 方法没有返回值，返回类型是 void；args 是字符串数组，下标从 0 开始，所以 args[0] 是第一个参数 I。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-010",
+  "kp": "Java·源文件与程序结构",
+  "type": "short",
+  "stem": "阅读程序，写出运行结果；若该程序保存为源文件，文件名应该是什么？\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(\"Hello Java\");\n    }\n}",
+  "options": null,
+  "answer": "参考答案：运行结果：Hello Java；文件名：Test.java。\n解析：public 类名是 Test，源文件必须保存为 Test.java；main 方法中的 System.out.println 输出 Hello Java。",
+  "analysis": "public 类名是 Test，源文件必须保存为 Test.java；main 方法中的 System.out.println 输出 Hello Java。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-011",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "下列标识符中，合法的是（    ）",
+  "options": [
+   "2num",
+   "_num",
+   "class",
+   "a-b"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "标识符不能以数字开头，不能是关键字，也不能包含减号；可以由字母、数字、下划线、$ 以及 Unicode 字符组成。class 是关键字。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-012",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "下列关于基本数据类型的叙述，正确的是（    ）",
+  "options": [
+   "String 是 Java 的基本数据类型",
+   "char 使用 Unicode 编码，占 2 个字节",
+   "boolean 类型的值可以是 0 或 1",
+   "byte 的取值范围是 0～255"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 的 8 种基本类型是 byte、short、int、long、float、double、char、boolean；String 是类。boolean 只能取 true 或 false；byte 的范围是 -128～127；char 采用 Unicode 编码，占 2 个字节。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-013",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "语句 float f = 3.14; 编译出错，原因是（    ）",
+  "options": [
+   "3.14 默认是 double，不能自动转换为 float",
+   "float 只能存放整数",
+   "f 不能作为变量名",
+   "语句缺少 static"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "小数常量 3.14 默认是 double 类型，double 不能自动转换为 float；可写成 float f = 3.14f; 或 float f = (float)3.14;。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-014",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "从键盘读入一个整数，正确的写法是（    ）",
+  "options": [
+   "Scanner sc = new Scanner(System.in); int x = sc.nextInt();",
+   "Scanner sc = new Scanner(System.out); int x = sc.nextInt();",
+   "Scanner sc = new Scanner(System.in); int x = sc.nextDouble();",
+   "Scanner sc = new Scanner(); int x = sc.nextInt();"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Scanner 通常用 System.in 构造，表示从键盘输入；读取整数使用 nextInt() 方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-015",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "下列关于数组声明和创建的语句，正确的是（    ）",
+  "options": [
+   "int a[5];",
+   "int[] a = new int[5];",
+   "int[5] a;",
+   "a = new int[5];"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 声明数组时方括号中不能写长度；创建数组使用 new 类型[长度]；D 中的 a 没有先声明类型。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-016",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "执行 int[] a = new int[3]; 后，下列操作正确的是（    ）",
+  "options": [
+   "a[3] = 10;",
+   "a[2] = 10;",
+   "a.length = 5;",
+   "a[0] = 3.5;"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "长度为 3 的数组，下标范围是 0、1、2，a[2] 合法；a[3] 越界，length 不能修改，a[0] 不能直接存入 double 值。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-017",
+  "kp": "Java·数据类型与运算符",
+  "type": "judge",
+  "stem": "Java 中数组是引用类型，数组名保存的是对数组对象的引用。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "数组变量中保存的是数组对象的引用，因此可以把一个数组引用赋给另一个同类型数组变量。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-018",
+  "kp": "Java·数据类型与运算符",
+  "type": "judge",
+  "stem": "数组一旦创建，它的长度 length 可以修改。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "数组创建后长度就固定了；length 是数组的一个属性，不能通过赋值修改。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-019",
+  "kp": "Java·数据类型与运算符",
+  "type": "blank",
+  "stem": "执行 int[] a = new int[4]; 后，a.length 的值是______，最后一个元素的下标是______。",
+  "options": null,
+  "answer": [
+   "4",
+   "3"
+  ],
+  "analysis": "new int[4] 创建长度为 4 的数组，a.length 为 4；下标从 0 开始，最后一个元素下标是 4 - 1 = 3。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-020",
+  "kp": "Java·数据类型与运算符",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nint[] a = {10, 20, 30};\nSystem.out.println(a.length);\nSystem.out.println(a[1] + a[a.length - 1]);",
+  "options": null,
+  "answer": "参考答案：第一行输出 3；第二行输出 50。\n解析：数组 a 有 3 个元素，所以 a.length 为 3；a[1] 是 20，a[a.length - 1] 即 a[2] 是 30，相加得 50。",
+  "analysis": "数组 a 有 3 个元素，所以 a.length 为 3；a[1] 是 20，a[a.length - 1] 即 a[2] 是 30，相加得 50。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-021",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "执行 int x = 5; int y = x++ + 2; 后，x 和 y 的值分别是（    ）",
+  "options": [
+   "x = 5，y = 7",
+   "x = 6，y = 7",
+   "x = 6，y = 8",
+   "x = 5，y = 8"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "x++ 是后缀自增，先取 x 的原值 5 参与运算，y = 5 + 2 = 7，然后 x 自增为 6。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-022",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "下列表达式的结果类型为 double 的是（    ）",
+  "options": [
+   "5 / 2",
+   "'a' + 1",
+   "5.0 / 2 + 10",
+   "(short)10 + 'a'"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "5 / 2 是两个 int 相除，结果为 int；'a' + 1 和 (short)10 + 'a' 的结果类型为 int；表达式中出现 double 常量 5.0，整个算术表达式按 double 运算。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-023",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "执行 int a = 5; boolean b = (a++ > 5) && (a++ > 6); 后，b 和 a 的值分别是（    ）",
+  "options": [
+   "false，6",
+   "false，7",
+   "true，6",
+   "true，7"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "a++ > 5 先拿 5 与 5 比较，结果为 false，a 变为 6；&& 左边为 false 时发生短路，右边 a++ > 6 不再计算，因此 b 为 false，a 为 6。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-024",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "表达式 5 & 3 的结果是（    ）",
+  "options": [
+   "1",
+   "2",
+   "7",
+   "8"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "5 的二进制是 101，3 的二进制是 011；按位与 & 对应位都为 1 时结果才为 1，得到 001，即十进制的 1。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-025",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "已知 String s = \"abc\";，下列表达式结果为 true 的是（    ）",
+  "options": [
+   "s instanceof String",
+   "s instanceof Integer",
+   "5 > 6",
+   "!(5 > 3)"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "s 是 String 对象，所以 s instanceof String 为 true；s 不是 Integer；5 > 6 为 false；5 > 3 为 true，取反后为 false。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-026",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "下列关于 switch 语句的说法，正确的是（    ）",
+  "options": [
+   "case 后面必须是常量表达式",
+   "case 后面可以是任意变量",
+   "每个 case 都不需要写 break",
+   "switch 括号内可以使用 double 类型"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "switch 的 case 后必须是常量表达式；如果某个 case 后没有 break，程序会继续执行后面的 case；switch 可接受 byte、short、int、char、String、枚举等，不能使用 double。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-027",
+  "kp": "Java·流程控制",
+  "type": "judge",
+  "stem": "if 和 while 的条件表达式必须是 boolean 类型；if-else if-else 可以处理多个分支。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Java 中 if、while 的条件必须是 boolean 类型，不能用数字 0 或 1 代替；if-else if-else 可以根据多个条件依次判断。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-028",
+  "kp": "Java·流程控制",
+  "type": "judge",
+  "stem": "while 先判断条件再执行循环体；do-while 先执行一次循环体再判断条件。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "while 可能一次都不执行；do-while 的循环体至少执行一次。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-029",
+  "kp": "Java·流程控制",
+  "type": "blank",
+  "stem": "for (int i = 1; i <= 5; i++) 的循环体执行______次；在循环中，______语句用于跳过本次循环、继续下一次判断。",
+  "options": null,
+  "answer": [
+   "5",
+   "continue"
+  ],
+  "analysis": "i 的取值为 1、2、3、4、5，共执行 5 次；continue 跳过本次循环剩余语句，进入下一次循环判断。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-030",
+  "kp": "Java·流程控制",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nint[] a = {3, 6, 9, 12};\nint s = 0;\nfor (int x : a) {\n    if (x == 6) continue;\n    if (x > 10) break;\n    s += x;\n}\nSystem.out.println(s);",
+  "options": null,
+  "answer": "参考答案：12\n解析：x = 3 时 s = 3；x = 6 时 continue，跳过；x = 9 时 s = 3 + 9 = 12；x = 12 时大于 10，执行 break 结束循环，最后输出 12。",
+  "analysis": "x = 3 时 s = 3；x = 6 时 continue，跳过；x = 9 时 s = 3 + 9 = 12；x = 12 时大于 10，执行 break 结束循环，最后输出 12。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-031",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "下列关于编程语言发展阶段和 Java 的说法，正确的是（    ）",
+  "options": [
+   "机器语言、汇编语言属于面向对象语言",
+   "Java 属于面向对象编程语言",
+   "面向过程语言以类和对象为核心",
+   "Java 只能采用面向过程方式编程"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "机器语言和汇编语言面向机器，面向过程语言以过程或函数为中心；Java 属于面向对象编程语言，以类和对象为核心。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-032",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "下列关于类、对象和对象组合的叙述，正确的是（    ）",
+  "options": [
+   "对象是模板，类是对象创建的实例",
+   "一个类中可以把另一个类的对象作为成员变量，这种复用方式称为对象的组合",
+   "一个类只能创建一个对象",
+   "类的 UML 图用圆形表示"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "类是模板，对象是类创建出来的实例，一个类可以创建多个对象；类的 UML 图通常用矩形表示；在一个类中把另一个类的对象作为成员变量，就是对象的组合。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-033",
+  "kp": "Java·构造方法与重载",
+  "type": "single",
+  "stem": "下列关于构造方法和对象创建的叙述，正确的是（    ）",
+  "options": [
+   "构造方法必须写返回值类型 void",
+   "构造方法名必须与类名相同，用 new 创建对象时自动调用",
+   "一个类只能有一个构造方法",
+   "对象的引用和对象实体是同一个东西"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "构造方法名与类名相同，没有返回值类型，void 也不能写；构造方法可以重载；对象引用是保存对象地址的变量，对象实体是真正创建在内存中的对象。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-034",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "关于方法参数，下列说法正确的是（    ）",
+  "options": [
+   "基本类型参数传递的是地址，方法内修改形参会改变实参",
+   "引用类型参数传递的是对象引用，可以通过形参修改对象的成员变量",
+   "void f(int... a) 只能接收一个 int 参数",
+   "Java 中参数只能传值，所以引用类型参数不能修改对象内容"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 的参数都是传值：基本类型复制数据值，引用类型复制的是对象引用。通过引用形参可以修改对象成员；int... 是可变参数，可以接收 0 个或多个 int 参数。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-035",
+  "kp": "Java·构造方法与重载",
+  "type": "single",
+  "stem": "下列关于方法重载和 this 的说法，正确的是（    ）",
+  "options": [
+   "只有返回值类型不同的两个方法可以构成重载",
+   "this 表示当前对象，可用于区分同名的成员变量和局部变量",
+   "this 可以直接在 static 方法中使用",
+   "重载方法的参数列表必须完全相同"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "方法重载要求方法名相同、参数列表不同，与返回值类型无关；this 表示当前对象，可以在构造方法和实例方法中使用，但 static 方法中不能直接使用 this。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-036",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "下列关于包、import 和访问权限的说法，正确的是（    ）",
+  "options": [
+   "private 成员可以被同一包中的其他类访问",
+   "import 语句可以引入类库中的类或自定义包中的类",
+   "protected 成员只能在本类中访问",
+   "同一个包中的类必须写 import 才能互相使用"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "private 只能在本类中访问；protected 可以被同一包中的类和不同包中的子类访问；同一个包中的类可以直接访问，不需要 import。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-037",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "static 成员属于类，可以用类名访问；static 方法不能直接访问实例变量，也不能直接使用 this。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "类变量和类方法属于类，可以通过类名调用；实例成员属于对象，static 方法中没有具体的当前对象，因此不能直接访问实例变量或 this。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-038",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "执行 Student[] s = new Student[3]; 后，数组中的每个元素默认都是 null，需要再分别用 new 创建对象后才能访问其成员。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "new Student[3] 只创建了长度为 3 的数组，数组元素是 Student 引用，默认值为 null；要访问每个学生的成员，需要先创建对应的 Student 对象。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-039",
+  "kp": "Java·类与对象",
+  "type": "blank",
+  "stem": "int 对应的包装类是______；Java 10 起可用关键字______声明局部变量并由编译器推断类型；用______命令把类文件打包成 jar 文件；用______命令根据文档注释生成 API 文档。",
+  "options": null,
+  "answer": [
+   "Integer",
+   "var",
+   "jar",
+   "javadoc"
+  ],
+  "analysis": "基本类型 int 对应包装类 Integer；var 只能用于局部变量类型推断；jar 命令用于打包；javadoc 根据源码中的文档注释生成 API 文档。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-040",
+  "kp": "Java·类与对象",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nclass Data { int x; }\n\npublic class E {\n    static void change(int m, Data d) {\n        m = 100;\n        d.x = 100;\n    }\n\n    public static void main(String[] args) {\n        int a = 1;\n        Data data = new Data();\n        data.x = 1;\n        change(a, data);\n        System.out.println(a + \",\" + data.x);\n    }\n}",
+  "options": null,
+  "answer": "参考答案：1,100\n解析：基本类型 a 传给形参 m 时复制了值，方法内把 m 改为 100 不影响 a；引用类型 data 传给形参 d 时复制了对象引用，d.x = 100 会修改同一个 Data 对象，因此输出 1,100。",
+  "analysis": "基本类型 a 传给形参 m 时复制了值，方法内把 m 改为 100 不影响 a；引用类型 data 传给形参 d 时复制了对象引用，d.x = 100 会修改同一个 Data 对象，因此输出 1,100。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-041",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "下列关于 Java 继承的叙述，正确的是（    ）",
+  "options": [
+   "Java 的类只能有一个直接父类",
+   "子类可以继承父类的构造方法",
+   "子类可以继承父类的 private 成员",
+   "一个类不能继承 Object 类"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Java 的类只支持单继承，一个类最多有一个直接父类；构造方法不能被继承；private 成员不能被直接继承访问；Object 是所有类的根类。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-042",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "父类中的 protected 成员，可以被下列哪一项访问（    ）",
+  "options": [
+   "同一包中的类和不同包中的子类",
+   "任何包中的任意类",
+   "只有父类本身",
+   "不同包中的非子类"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "protected 成员可以被同一包中的类访问，也可以被不同包中的子类访问；不同包中的非子类不能访问。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-043",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "子类中定义了与父类同名的成员变量时，下列说法正确的是（    ）",
+  "options": [
+   "父类的同名变量会被删除",
+   "子类对象默认访问子类中定义的变量，可用 super 访问父类被隐藏的变量",
+   "程序一定编译错误",
+   "子类和父类的同名变量是同一个变量"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "子类定义与父类同名的成员变量会隐藏父类成员变量，而不是删除；子类对象默认访问子类变量，使用 super.变量名 可以访问父类被隐藏的变量。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-044",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "关于方法重写，下列说法正确的是（    ）",
+  "options": [
+   "方法名可以不同",
+   "参数列表必须相同，访问权限不能比父类更严格",
+   "返回值类型必须完全一样，且只能是 void",
+   "重写方法可以比父类方法访问权限更小"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "重写要求方法名和参数列表相同，返回值类型兼容，访问权限不能比父类更严格；返回值类型不必只能是 void。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-045",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "父类只有构造方法 Animal(int age)，子类构造方法的第一条语句应写（    ）",
+  "options": [
+   "this()",
+   "super()",
+   "super(age)",
+   "不写任何调用"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "子类构造方法必须先调用父类构造方法；父类没有无参构造方法时，必须用 super(参数) 调用父类带参构造方法。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-046",
+  "kp": "Java·final与抽象类",
+  "type": "single",
+  "stem": "下列关于 final 和 abstract 的叙述，正确的是（    ）",
+  "options": [
+   "final 类可以被继承",
+   "abstract 类不能实例化，但可以包含非抽象方法",
+   "final 方法可以被子类重写",
+   "abstract 方法必须有方法体"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "final 类不能被继承，final 方法不能被重写；abstract 类不能实例化，但可以有成员变量、构造方法和非抽象方法；abstract 方法没有方法体。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-047",
+  "kp": "Java·继承与多态",
+  "type": "judge",
+  "stem": "子类对象也是父类类型，因此 d instanceof Animal 的结果为 true；上转型对象不能直接调用子类新增的方法。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "子类对象同时具有父类类型，所以 instanceof 父类为 true；用父类引用指向子类对象后，只能调用父类中声明的方法，不能直接调用子类新增的方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-048",
+  "kp": "Java·继承与多态",
+  "type": "judge",
+  "stem": "面向抽象编程和开闭原则都提倡通过抽象类型编程，使程序对扩展开放、对修改关闭。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "面向抽象编程通过抽象类或接口来编程，降低对具体类的依赖；开闭原则要求功能扩展时尽量不修改原有代码，只增加新的子类或实现类。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-049",
+  "kp": "Java·继承与多态",
+  "type": "blank",
+  "stem": "class Dog ______ Animal 表示 Dog 继承 Animal；判断对象是否属于某类及其子类应使用______运算符；Animal a = new Dog(); 中的 a 称为______对象。",
+  "options": null,
+  "answer": [
+   "extends",
+   "instanceof",
+   "上转型"
+  ],
+  "analysis": "类继承使用 extends；instanceof 用于判断对象与类的关系；父类引用指向子类对象称为上转型对象。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-050",
+  "kp": "Java·继承与多态",
+  "type": "short",
+  "stem": "写出程序的输出结果；若在 main 方法中再写 a.onlyB(); 会怎样？\nclass A {\n    void show() { System.out.println(\"A\"); }\n}\nclass B extends A {\n    void show() { System.out.println(\"B\"); }\n    void onlyB() { System.out.println(\"only B\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        A a = new B();\n        a.show();\n    }\n}",
+  "options": null,
+  "answer": "参考答案：输出 B；a.onlyB() 会编译错误，因为上转型对象不能直接调用子类新增的方法。\n解析：A a = new B(); 是上转型对象，调用被 B 重写的 show() 方法，执行 B 中的 show，输出 B；onlyB() 是 B 新增的方法，父类引用 a 看不到。",
+  "analysis": "A a = new B(); 是上转型对象，调用被 B 重写的 show() 方法，执行 B 中的 show，输出 B；onlyB() 是 B 新增的方法，父类引用 a 看不到。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-051",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "下列关于接口的叙述，正确的是（    ）",
+  "options": [
+   "接口中的成员变量默认是 public static final，必须赋初值",
+   "接口可以直接用 new 创建对象",
+   "接口中的抽象方法可以有方法体",
+   "一个接口只能被一个类实现"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "接口中的成员变量默认是 public static final 常量，必须初始化；接口不能直接实例化；接口中的抽象方法没有方法体；一个接口可以被多个类实现。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-052",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "关于类实现接口，下列说法正确的是（    ）",
+  "options": [
+   "非抽象类必须实现接口中的所有抽象方法",
+   "实现接口方法时可以省略 public",
+   "一个类只能实现一个接口",
+   "接口中的常量可以在实现类中重新赋值"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "非抽象类实现接口时必须实现全部抽象方法；接口方法默认是 public abstract，实现时不能用更小的访问权限；一个类可以实现多个接口；接口常量不能重新赋值。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-053",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "下列关于接口继承和实现的叙述，错误的是（    ）",
+  "options": [
+   "接口之间可以用 extends 继承多个接口",
+   "一个类可以实现多个接口",
+   "接口可以继承多个类",
+   "接口的 UML 图中通常在接口名上方标有 <<interface>>"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "接口之间可以多继承，一个类也可以实现多个接口；接口只能继承接口，不能继承类；UML 图中接口通常用带 <<interface>> 标记的矩形表示。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-054",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "若 interface I { void f(); }，class A implements I { public void f() { System.out.println(\"A\"); } }，执行 I x = new A(); x.f(); 输出（    ）",
+  "options": [
+   "A",
+   "I",
+   "编译错误",
+   "null"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "接口引用 x 指向实现类 A 的对象，调用 x.f() 时执行 A 中实现的 f() 方法，输出 A，这就是接口回调与接口多态。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-055",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "下列 Lambda 表达式书写正确的是（    ）",
+  "options": [
+   "(int a, int b) -> a + b",
+   "a, b -> a + b",
+   "(a, b) => a + b",
+   "-> a + b"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Lambda 的基本格式是“(参数列表) -> 表达式或语句块”；参数类型要么都写，要么都省略；B 缺少括号，C 使用了错误的 =>，D 缺少参数列表。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-056",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "方法 void show(Animal a) 中的参数 a 可以接收（    ）",
+  "options": [
+   "任何实现 Animal 接口的类的对象",
+   "只能 Animal 接口本身",
+   "只能 String 对象",
+   "任何与 Animal 无关的类的对象"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "接口类型可以作为方法参数，实际传入的可以是任何实现该接口的类的对象，方法内部通过接口调用其方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-057",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "接口不能直接实例化；接口引用可以指向实现该接口的类的对象。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "接口没有构造方法，不能 new 接口本身；但可以声明接口引用，让它指向实现类的对象，从而调用实现类中的方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-058",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "抽象类可以有构造方法、成员变量和普通方法；接口中的变量默认是 public static final 常量。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "抽象类可以有构造方法、成员变量、普通方法和抽象方法；接口中的变量默认是 public static final 常量。面向接口编程可以降低耦合，符合开闭原则。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-059",
+  "kp": "Java·接口",
+  "type": "blank",
+  "stem": "定义接口使用关键字______；类实现接口使用关键字______；实现接口方法时必须使用______访问权限。",
+  "options": null,
+  "answer": [
+   "interface",
+   "implements",
+   "public"
+  ],
+  "analysis": "interface 用于定义接口，implements 用于类实现接口；接口中的方法默认是 public abstract，实现类中必须用 public 修饰。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-060",
+  "kp": "Java·接口",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\ninterface Animal { void run(); }\nclass Bird implements Animal {\n    public void run() { System.out.println(\"飞\"); }\n}\nclass Fish implements Animal {\n    public void run() { System.out.println(\"游\"); }\n}\npublic class E {\n    public static void main(String[] args) {\n        Animal a = new Bird();\n        Animal b = new Fish();\n        a.run();\n        b.run();\n    }\n}",
+  "options": null,
+  "answer": "参考答案：第一行输出“飞”，第二行输出“游”。\n解析：接口引用 a 和 b 分别指向 Bird 和 Fish 对象，调用 run() 时执行各自实现的方法，体现接口多态。",
+  "analysis": "接口引用 a 和 b 分别指向 Bird 和 Fish 对象，调用 run() 时执行各自实现的方法，体现接口多态。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-061",
+  "kp": "Java·异常处理",
+  "type": "single",
+  "stem": "下列关于内部类的叙述，正确的是（    ）",
+  "options": [
+   "内部类是定义在另一个类中的类",
+   "匿名类不属于内部类",
+   "内部类不能访问外部类的成员",
+   "内部类必须用 static 修饰"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "内部类是定义在另一个类中的类；匿名类是一种特殊的内部类；内部类可以访问外部类的成员；内部类不一定要用 static 修饰。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-062",
+  "kp": "Java·异常处理",
+  "type": "single",
+  "stem": "关于匿名类，下列说法正确的是（    ）",
+  "options": [
+   "匿名类可以在创建对象的同时继承一个类或实现一个接口",
+   "匿名类必须写类名",
+   "匿名类不能重写父类或接口中的方法",
+   "匿名类只能继承具体类，不能实现接口"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "匿名类没有类名，常在 new 的同时写出类体，可以继承一个类或实现一个接口，并重写其中的方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-063",
+  "kp": "Java·异常处理",
+  "type": "single",
+  "stem": "下列可以用 Lambda 表达式简化的是（    ）",
+  "options": [
+   "只含一个抽象方法的接口的匿名类实现",
+   "含多个抽象方法的接口的匿名类",
+   "所有普通类",
+   "只有成员变量的类"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "只有一个抽象方法的接口称为函数接口，可以用 Lambda 表达式代替它的匿名类实现；含多个抽象方法的接口不能直接用 Lambda 实现。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-064",
+  "kp": "Java·异常处理",
+  "type": "single",
+  "stem": "Throwable 的两个直接子类是（    ）",
+  "options": [
+   "Error 和 Exception",
+   "IOException 和 RuntimeException",
+   "Exception 和 Thread",
+   "Error 和 Thread"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Throwable 下面主要分为 Error（错误）和 Exception（异常）两类；IOException、RuntimeException 都是 Exception 的子类。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-065",
+  "kp": "Java·final与抽象类",
+  "type": "single",
+  "stem": "finally 块的特点是（    ）",
+  "options": [
+   "只有没有异常时才执行",
+   "只有发生异常时才执行",
+   "通常一定会执行",
+   "永远不执行"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "无论 try 中是否发生异常，finally 块通常都会执行，常用于关闭文件、释放资源等收尾操作。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-066",
+  "kp": "Java·异常处理",
+  "type": "single",
+  "stem": "自定义异常类通常应继承（    ）",
+  "options": [
+   "Object",
+   "Exception",
+   "Thread",
+   "String"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "自定义异常类通常继承 Exception（或 RuntimeException），再在构造方法中保存异常信息。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-067",
+  "kp": "Java·异常处理",
+  "type": "judge",
+  "stem": "throw 用于在方法体内抛出一个异常对象；throws 写在方法声明处，用来声明该方法可能抛出的异常。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "throw 后面跟异常对象，表示真正抛出异常；throws 后面跟异常类名，表示把异常交给调用者处理。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-068",
+  "kp": "Java·异常处理",
+  "type": "judge",
+  "stem": "assert 是 Java 的断言关键字，常用于程序调试；断言失败会抛出 AssertionError。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "assert 用于检查程序中的断言条件，常用于调试；条件不成立时会抛出 AssertionError。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-069",
+  "kp": "Java·异常处理",
+  "type": "blank",
+  "stem": "补全代码：class BankException ______ Exception { }；捕获异常使用 try { ... } ______ (BankException e) { ... }。",
+  "options": null,
+  "answer": [
+   "extends",
+   "catch"
+  ],
+  "analysis": "自定义异常类用 extends 继承 Exception；catch 块用于捕获并处理指定类型的异常。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-070",
+  "kp": "Java·final与抽象类",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\npublic class E {\n    public static void main(String[] args) {\n        try {\n            int[] a = new int[2];\n            a[2] = 5;\n            System.out.println(\"A\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"B\");\n        } finally {\n            System.out.println(\"C\");\n        }\n    }\n}",
+  "options": null,
+  "answer": "参考答案：先输出 B，再输出 C。\n解析：数组长度为 2，访问 a[2] 发生 ArrayIndexOutOfBoundsException，try 中后面的输出 A 被跳过；catch 捕获异常并输出 B；finally 最后执行，输出 C。",
+  "analysis": "数组长度为 2，访问 a[2] 发生 ArrayIndexOutOfBoundsException，try 中后面的输出 A 被跳过；catch 捕获异常并输出 B；finally 最后执行，输出 C。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-071",
+  "kp": "Java·Swing与事件处理",
+  "type": "single",
+  "stem": "下列 Swing 类中，常用来创建窗口的是（    ）",
+  "options": [
+   "JFrame",
+   "JButton",
+   "JLabel",
+   "JTextField"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "JFrame 是窗口类；JButton 是按钮，JLabel 是标签，JTextField 是文本框。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-072",
+  "kp": "Java·Swing与事件处理",
+  "type": "single",
+  "stem": "Swing 中菜单条、菜单、菜单项对应的组件依次是（    ）",
+  "options": [
+   "JMenuBar、JMenu、JMenuItem",
+   "JMenu、JMenuBar、JMenuItem",
+   "JMenuItem、JMenu、JMenuBar",
+   "JTabbedPane、JMenu、JButton"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "菜单条是 JMenuBar，菜单是 JMenu，菜单项是 JMenuItem；菜单条中可以放菜单，菜单中可以放菜单项。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-073",
+  "kp": "Java·Swing与事件处理",
+  "type": "single",
+  "stem": "下列 Swing 组件中，属于常用容器的是（    ）",
+  "options": [
+   "JButton",
+   "JLabel",
+   "JPanel",
+   "JTextField"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "JPanel 是常用容器，可以在其中添加其他组件，并使用布局管理器排列组件；JButton、JLabel、JTextField 是常用组件。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-074",
+  "kp": "Java·Swing与事件处理",
+  "type": "single",
+  "stem": "要响应 JButton 的点击动作，通常应注册的监听器是（    ）",
+  "options": [
+   "ActionListener",
+   "KeyListener",
+   "WindowListener",
+   "MouseListener"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "按钮点击产生 ActionEvent，通常实现 ActionListener 接口并调用 addActionListener 注册监听器。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-075",
+  "kp": "Java·Swing与事件处理",
+  "type": "single",
+  "stem": "当文本框中的内容发生改变时，会触发的事件是（    ）",
+  "options": [
+   "DocumentEvent",
+   "ActionEvent",
+   "ItemEvent",
+   "WindowEvent"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "文本框内容改变会触发 DocumentEvent，由 DocumentListener 处理；ActionEvent 是动作事件，ItemEvent 是选择项事件，WindowEvent 是窗口事件。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-076",
+  "kp": "Java·Swing与事件处理",
+  "type": "single",
+  "stem": "下列事件与监听器接口对应错误的是（    ）",
+  "options": [
+   "KeyEvent—KeyListener",
+   "WindowEvent—WindowListener",
+   "ItemEvent—ItemListener",
+   "MouseEvent—ActionListener"
+  ],
+  "answer": [
+   3
+  ],
+  "analysis": "MouseEvent 应使用 MouseListener 或 MouseMotionListener，ActionListener 用来处理 ActionEvent；KeyEvent、WindowEvent、ItemEvent 分别对应 KeyListener、WindowListener、ItemListener。FocusEvent 对应 FocusListener。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-077",
+  "kp": "Java·Swing与事件处理",
+  "type": "judge",
+  "stem": "JFrame 创建的窗口默认不可见，通常需要调用 setVisible(true) 才能显示；一个程序可以创建多个窗口。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "JFrame 默认不可见；setTitle 设置标题，setSize 设置大小，setVisible(true) 显示窗口；一个 Java 程序可以创建多个窗口。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-078",
+  "kp": "Java·Swing与事件处理",
+  "type": "judge",
+  "stem": "可以用匿名类或 Lambda 表达式实现只含一个抽象方法的事件监听器接口，从而简化事件处理代码。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "事件监听器接口通常只有一个抽象方法，如 ActionListener 的 actionPerformed，因此可以用匿名类或 Lambda 表达式实现。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-079",
+  "kp": "Java·Swing与事件处理",
+  "type": "blank",
+  "stem": "Swing 中常用的消息对话框类是______；MVC 中的 C 表示______；显示树形结构和表格的组件分别是 JTree 和______；给按钮设置键盘助记键可用______方法。",
+  "options": null,
+  "answer": [
+   "JOptionPane",
+   "控制器（Controller）",
+   "JTable",
+   "setMnemonic"
+  ],
+  "analysis": "JOptionPane 提供消息、输入、确认等标准对话框；MVC 表示模型、视图、控制器；JTree 和 JTable 分别显示树形结构和表格；setMnemonic 可以给按钮设置键盘助记键。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-080",
+  "kp": "Java·Swing与事件处理",
+  "type": "short",
+  "stem": "写出下列程序运行后输出什么。\nimport javax.swing.*;\nimport java.awt.event.*;\n\npublic class E {\n    public static void main(String[] args) {\n        JButton btn = new JButton(\"确定\");\n        btn.addActionListener(new ActionListener() {\n            public void actionPerformed(ActionEvent e) {\n                System.out.println(\"clicked\");\n            }\n        });\n        btn.doClick();\n    }\n}",
+  "options": null,
+  "answer": "参考答案：clicked\n解析：代码用匿名类实现 ActionListener，并注册到按钮上；doClick() 模拟点击按钮，触发 actionPerformed，输出 clicked。",
+  "analysis": "代码用匿名类实现 ActionListener，并注册到按钮上；doClick() 模拟点击按钮，触发 actionPerformed，输出 clicked。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-081",
+  "kp": "Java·输入输出流",
+  "type": "single",
+  "stem": "语句 File f = new File(\"a.txt\"); 的作用是（    ）",
+  "options": [
+   "立即在磁盘上创建 a.txt",
+   "只创建 File 对象表示路径，不一定会创建文件",
+   "删除 a.txt",
+   "打开文件输入流"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "new File(...) 只是在程序中创建 File 对象，表示一个文件或目录路径；真正创建文件需要调用 createNewFile() 或使用输出流。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-082",
+  "kp": "Java·输入输出流",
+  "type": "single",
+  "stem": "读取文件时，按字节读取应使用（    ）",
+  "options": [
+   "FileReader",
+   "FileInputStream",
+   "BufferedReader",
+   "Scanner"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "FileInputStream 是文件字节输入流，按字节读取；FileReader 和 BufferedReader 是字符流，Scanner 用于文本解析。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-083",
+  "kp": "Java·输入输出流",
+  "type": "single",
+  "stem": "要以追加方式打开文件输出流，正确的写法是（    ）",
+  "options": [
+   "new FileOutputStream(\"a.txt\")",
+   "new FileOutputStream(\"a.txt\", true)",
+   "new FileInputStream(\"a.txt\")",
+   "new FileWriter(\"a.txt\")"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "FileOutputStream 的第二个参数为 true 时表示追加写入，不会清空原有内容；不写或写 false 会覆盖原文件。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-084",
+  "kp": "Java·输入输出流",
+  "type": "single",
+  "stem": "读取文本文件时，按字符读取应使用（    ）",
+  "options": [
+   "FileInputStream",
+   "FileReader",
+   "FileOutputStream",
+   "RandomAccessFile"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "FileReader 是字符输入流，适合按字符读取文本文件；FileInputStream 按字节读取。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-085",
+  "kp": "Java·输入输出流",
+  "type": "single",
+  "stem": "BufferedWriter 通常可以包装下列哪一个流（    ）",
+  "options": [
+   "FileWriter",
+   "FileReader",
+   "FileInputStream",
+   "FileOutputStream"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "BufferedWriter 是缓冲字符输出流，通常包装 FileWriter 等字符输出流；BufferedReader 则包装 Reader 类的字符输入流。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-086",
+  "kp": "Java·输入输出流",
+  "type": "single",
+  "stem": "既能读又能写，并且可以在文件任意位置定位的流类是（    ）",
+  "options": [
+   "RandomAccessFile",
+   "FileReader",
+   "BufferedWriter",
+   "Scanner"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "RandomAccessFile 可以同时对文件读写，并通过 seek() 方法定位到文件中的任意位置。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-087",
+  "kp": "Java·输入输出流",
+  "type": "judge",
+  "stem": "数组流可以把数组作为数据源或目的地；数据流可以按基本数据类型读写数据；对象流可以读写对象。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "ByteArrayInputStream/ByteArrayOutputStream 等是数组流；DataInputStream/DataOutputStream 可按基本类型读写；ObjectInputStream/ObjectOutputStream 用于读写对象。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-088",
+  "kp": "Java·输入输出流",
+  "type": "judge",
+  "stem": "对象序列化要求类实现 Serializable 接口；使用 Scanner 可以解析文件中的数据；使用 ImageIO 可以读写图像文件。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "对象序列化要求类实现 Serializable 接口；Scanner 可以从文件读取并解析数据；ImageIO 提供读写图像的方法。对象克隆通常使用 Cloneable 接口和 clone() 方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-089",
+  "kp": "Java·输入输出流",
+  "type": "blank",
+  "stem": "文件锁可以用 FileChannel 的______方法获得；带进度条的输入流可以显示读取进度；Swing 中常用______类弹出文件选择对话框。",
+  "options": null,
+  "answer": [
+   "lock()（或 tryLock()）",
+   "JFileChooser"
+  ],
+  "analysis": "FileChannel 的 lock() 或 tryLock() 可以对文件加锁；ProgressMonitorInputStream 是带进度条的输入流；JFileChooser 是常用的文件选择对话框组件。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-090",
+  "kp": "Java·输入输出流",
+  "type": "short",
+  "stem": "若 a.txt 原内容为 Hello，阅读程序，写出运行后 a.txt 中的内容。\nimport java.io.*;\n\npublic class E {\n    public static void main(String[] args) throws IOException {\n        FileWriter out = new FileWriter(\"a.txt\", true);\n        out.write(\"Java\");\n        out.close();\n    }\n}",
+  "options": null,
+  "answer": "参考答案：HelloJava\n解析：FileWriter 的第二个参数为 true，表示以追加方式打开文件，不清空原有内容；原内容 Hello 后面写入 Java，所以文件中是 HelloJava。",
+  "analysis": "FileWriter 的第二个参数为 true，表示以追加方式打开文件，不清空原有内容；原内容 Hello 后面写入 Java，所以文件中是 HelloJava。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-091",
+  "kp": "Java·线程与同步",
+  "type": "single",
+  "stem": "下列关于线程的叙述中，正确的是（    ）",
+  "options": [
+   "一个进程只能有一个线程",
+   "main 方法运行在主线程中",
+   "线程对象一 new 就立即运行",
+   "线程结束后可以再次调用 start() 重新运行"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "一个进程可以包含多个线程；Java 程序启动时，main 方法在主线程中执行；新建的线程要调用 start() 才进入就绪状态，获得 CPU 后才运行；线程结束后不能再次 start()。线程生命周期中通常包含新建、就绪、运行、阻塞、死亡等状态。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-092",
+  "kp": "Java·线程与同步",
+  "type": "single",
+  "stem": "Java 中创建线程的两种基本方式是（    ）",
+  "options": [
+   "继承 Thread 类，或实现 Runnable 接口",
+   "继承 Runnable 接口，或实现 Thread 类",
+   "只能继承 Thread 类",
+   "只能实现 Runnable 接口"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "一种方式是继承 Thread 类并重写 run()；另一种方式是实现 Runnable 接口并重写 run()，再交给 Thread 启动。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-093",
+  "kp": "Java·线程与同步",
+  "type": "single",
+  "stem": "已知 Thread t = new Thread(target);，要让线程开始执行，应调用（    ）",
+  "options": [
+   "t.run()",
+   "t.start()",
+   "t.sleep()",
+   "target.start()"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "t.start() 才会启动新线程，由 JVM 安排执行 run()；t.run() 只是普通方法调用，不会创建新线程。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-094",
+  "kp": "Java·线程与同步",
+  "type": "single",
+  "stem": "下列关于线程优先级和线程同步的说法，正确的是（    ）",
+  "options": [
+   "线程默认优先级是 1",
+   "线程优先级范围是 0～10",
+   "线程默认优先级是 5",
+   "两个线程可以同时进入同一个 synchronized 方法"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "线程优先级范围是 1～10，默认是 5；synchronized 方法使用对象锁，同一对象的同步方法同一时间只能有一个线程进入，其他线程需要等待。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-095",
+  "kp": "Java·线程与同步",
+  "type": "judge",
+  "stem": "新建的线程对象如果不调用 start() 方法，就不会获得 CPU 资源开始运行。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "线程对象创建后处于新建状态，不调用 start() 不会进入就绪状态，也就不会获得 CPU 运行。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-096",
+  "kp": "Java·线程与同步",
+  "type": "judge",
+  "stem": "两个线程调用同一个对象的同一个 synchronized 方法时，一个线程进入后，另一个线程必须等待。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "同一个对象的 synchronized 方法使用同一个对象锁，一个线程持有锁时，另一个线程必须等待锁释放。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-097",
+  "kp": "Java·线程与同步",
+  "type": "short",
+  "stem": "补全代码，使子线程 speakElephant 输出 30 句“大象”，主线程输出 15 句“主人”。\npublic class App2 {\n    public static void main(String[] args) {\n        Thread speakElephant;\n        ElephantTarget elephant;\n        elephant = new ElephantTarget();\n        speakElephant = ____________;   // 创建线程，目标对象是 elephant\n        ____________;                   // 启动线程\n        for (int i = 1; i <= 15; i++) {\n            System.out.print(\"主人\" + i + \"  \");\n        }\n    }\n}\nclass ____________ {                  // 实现 Runnable 接口\n    ____________ {                    // 线程要执行的方法\n        for (int i = 1; i <= 30; i++) {\n            System.out.print(\"大象\" + i + \"  \");\n        }\n    }\n}",
+  "options": null,
+  "answer": "参考答案：new Thread(elephant)；speakElephant.start()；ElephantTarget implements Runnable；public void run()\n解析：把实现 Runnable 接口的 elephant 作为目标对象传给 Thread 构造方法，得到线程对象；调用 start() 启动新线程；ElephantTarget 类实现 Runnable 接口，并重写 public void run()。",
+  "analysis": "把实现 Runnable 接口的 elephant 作为目标对象传给 Thread 构造方法，得到线程对象；调用 start() 启动新线程；ElephantTarget 类实现 Runnable 接口，并重写 public void run()。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach110-098",
+  "kp": "Java·线程与同步",
+  "type": "short",
+  "stem": "程序输出什么？真正执行代码的线程共有几个？\npublic class E {\n    public static void main(String[] args) {\n        Target target = new Target();\n        Thread thread = new Thread(target);\n        target.run();\n    }\n}\nclass Target implements Runnable {\n    public void run() {\n        System.out.println(\"ok\");\n    }\n}",
+  "options": null,
+  "answer": "参考答案：输出 ok；只有主线程 1 个线程。\n解析：代码只创建了 Thread 对象 thread，没有调用 thread.start()，所以没有启动新线程；target.run() 只是主线程中一次普通方法调用，因此程序只有主线程，输出 ok。",
+  "analysis": "代码只创建了 Thread 对象 thread，没有调用 thread.start()，所以没有启动新线程；target.run() 只是主线程中一次普通方法调用，因此程序只有主线程，输出 ok。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ }
+]

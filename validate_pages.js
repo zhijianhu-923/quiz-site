@@ -295,7 +295,7 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   const rn = runPage("notes.html?dm", "?subject=" + encodeURIComponent("离散数学"), [
     bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
   ]);
-  assert.strictEqual(rn.byId["doc-tabs"].children.length, 1, "离散数学 1 篇文档");
+  assert.strictEqual(rn.byId["doc-tabs"].children.length, 2, "离散数学 2 篇文档（复习提纲 + 90题题库并列 tab）");
   assert.ok(rn.byId["toc"].children.length > 5, "离散数学目录已生成（" + rn.byId["toc"].children.length + " 项）");
   assert.ok(rn.byId["doc-content"].children.length > 50, "离散数学正文已渲染");
   /* 集合基数公式含大量竖线，须作为普通段落渲染，不得被误判为表格拆格 */
@@ -745,7 +745,7 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
 
 /* ---------- 20. 试卷来源标签：Java 45 题打标、首页标签筛选、答题页过滤与签名隔离 ---------- */
 {
-  const TAG = "java25年试卷b";
+  const TAG = "试卷b";
   const ctx = vm.createContext({});
   vm.runInContext(bankCode, ctx);
   const all = vm.runInContext("QUESTIONS", ctx);
@@ -762,9 +762,9 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   const javaUnits = subOpts.filter(c => c.value && c.value.startsWith("Java||"));
   assert.strictEqual(javaUnits.length, 2, "题库下拉将 Java 展开为两个独立单元");
   assert.ok(javaUnits.some(c => c.value === "Java||" + TAG && c.textContent.includes("45 题")),
-    "Java · java25年试卷b（45 题）为独立选项");
-  assert.ok(javaUnits.some(c => c.value === "Java||java第1-6章基础练习" && c.textContent.includes("105 题")),
-    "Java · java第1-6章基础练习（105 题）为独立选项");
+    "Java · 试卷b（45 题）为独立选项");
+  assert.ok(javaUnits.some(c => c.value === "Java||1-10章基础练习" && c.textContent.includes("98 题")),
+    "Java · 1-10章基础练习（98 题）为独立选项");
   assert.ok(!subOpts.some(c => c.textContent.includes("全部标签")), "不再出现「全部标签」混刷入口");
   /* 选择某单元后学科与标签同时持久化，下次进入无需手动重选 */
   vm.runInContext("setSubject('Java', '" + TAG + "')", rIdx.sandbox);
@@ -969,38 +969,38 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   console.log("数据结构阶段测试二校验通过（32 题=20 单选+7 填空+5 简答、答案核对、同义判分、20 单选洗牌稳定、双标签隔离、组卷总分 100）");
 }
 
-/* ---------- 23. Java 第1~6章基础练习：105 题、答案核对、同义判分、与 java25年试卷b 双标签隔离 ---------- */
+/* ---------- 23. Java 1-10章基础练习：98 题、答案核对、同义判分、与试卷b 双标签隔离 ---------- */
 {
-  const TAG = "java第1-6章基础练习", TAG_B = "java25年试卷b";
+  const TAG = "1-10章基础练习", TAG_B = "试卷b";
   const cc = vm.createContext({}); vm.runInContext(bankCode + "\n" + commonCode, cc);
   const all = vm.runInContext("QUESTIONS", cc);
   const check = vm.runInContext("checkAnswer", cc);
   const shuffle = vm.runInContext("shuffleOptions", cc);
-  const add = all.filter(q => q.id.startsWith("javach16-"));
+  const add = all.filter(q => q.id.startsWith("javach110-"));
   const byType = {}; add.forEach(q => byType[q.type] = (byType[q.type] || 0) + 1);
-  assert.strictEqual(add.length, 105, "Java 第1~6章基础练习 105 题");
-  assert.strictEqual(byType.judge, 43, "判断题 43 题");
-  assert.strictEqual(byType.single, 30, "单选题 30 题");
-  assert.strictEqual(byType.blank, 21, "填空题 21 题");
-  assert.strictEqual(byType.short, 11, "阅读程序题按简答入库 11 题");
-  assert.ok(add.every(q => q.tag === TAG), "105 题全部带独立标签 " + TAG);
-  assert.strictEqual(all.filter(q => q.tag === TAG_B).length, 45, "java25年试卷b 仍精确 45 题，未混入新题");
-  const qOf = no => add.find(q => q.id === "javach16-" + String(no).padStart(3, "0"));
-  /* 答案核对（含阅读程序题实测结果，题 54 以参考答案册 6；1.5 为准） */
-  assert.strictEqual(check(qOf(1), [1]), true, "1 判断：源文件不必有 public 类 → 错");
-  assert.strictEqual(check(qOf(2), [0]), true, "2 单选：源文件扩展名 .java → A");
-  assert.strictEqual(check(qOf(10), [2]), true, "10 单选：char c=65535 合法 → C");
-  assert.strictEqual(check(qOf(13), [2]), true, "13 单选：5.0/2+10 结果 double → C");
-  assert.ok(qOf(21).answer.includes("参考答案：ac") && qOf(21).answer.includes("解析"), "21 阅读：自评答案含输出 ac 与解析");
-  assert.ok(qOf(54).answer.includes("参考答案：6；1.5") && qOf(54).answer.includes("1.5"), "54 阅读：实测 6 与 1.5（非简版笔误 5.0）");
-  /* 填空同义判分 */
-  assert.strictEqual(check(qOf(3), ["1", "public"]), true, "3 填空：1；public");
-  assert.strictEqual(check(qOf(12), ["3.14f"]), true, "12 填空：3.14f 判对");
-  assert.strictEqual(check(qOf(12), ["(float)3.14"]), true, "12 填空：(float)3.14 同义判对");
-  assert.strictEqual(check(qOf(24), ["double"]), true, "24 填空：double 同义判对");
-  assert.strictEqual(check(qOf(92), ["public", "static", "final"]), true, "92 填空：接口常量三修饰符");
-  assert.strictEqual(check(qOf(104), ["setTitle"]), true, "104 填空：setTitle 判对");
-  /* 30 道单选洗牌后正确答案文本不变且判分正确 */
+  assert.strictEqual(add.length, 98, "Java 1-10章及B卷剩余考点基础练习 98 题");
+  assert.strictEqual(byType.single, 58, "单选题 58 题");
+  assert.strictEqual(byType.judge, 20, "判断题 20 题");
+  assert.strictEqual(byType.blank, 9, "填空题 9 题");
+  assert.strictEqual(byType.short, 11, "读程序/简答题 11 题");
+  assert.ok(add.every(q => q.tag === TAG), "98 题全部带独立标签 " + TAG);
+  assert.strictEqual(all.filter(q => q.tag === TAG_B).length, 45, "试卷b 仍精确 45 题，未混入新题");
+  assert.strictEqual(all.filter(q => q.id.startsWith("javach16-")).length, 0, "旧 1-6 章 105 题已移除");
+  const qOf = no => add.find(q => q.id === "javach110-" + String(no).padStart(3, "0"));
+  /* 答案核对（与答案解析卷逐题对应） */
+  assert.strictEqual(check(qOf(1), [1]), true, "1-1 单选：Java 特点 B");
+  assert.strictEqual(check(qOf(2), [0]), true, "1-2 单选：JDK → A");
+  assert.strictEqual(check(qOf(7), [1]), true, "1-7 判断：源文件不必有 public 类 → 错");
+  assert.strictEqual(check(qOf(8), [0]), true, "1-8 判断：javac 生成 .class → 对");
+  assert.strictEqual(check(qOf(9), ["void", "I"]), true, "1-9 填空：void；I");
+  assert.ok(qOf(10).answer.includes("Hello Java") && qOf(10).answer.includes("Test.java"), "1-10 阅读：输出 Hello Java、文件名 Test.java");
+  assert.ok(qOf(90).answer.includes("HelloJava"), "10-10 阅读：FileWriter 追加输出 HelloJava");
+  assert.ok(qOf(98).answer.includes("输出 ok") && qOf(98).answer.includes("1 个线程"), "B-8 阅读：输出 ok、仅主线程 1 个");
+  /* 填空判分 */
+  assert.strictEqual(check(qOf(9), ["void", "I"]), true, "1-9 填空判对");
+  assert.strictEqual(check(qOf(9), ["int", "I"]), false, "1-9 填空错填判错");
+  assert.strictEqual(check(qOf(29), ["5", "continue"]), true, "3-9 填空：5；continue");
+  /* 58 道单选洗牌后正确答案文本不变且判分正确 */
   add.filter(q => q.type === "single").forEach(q => {
     const origAnsText = q.options[q.answer[0]];
     for (let k = 0; k < 6; k++) {
@@ -1010,45 +1010,45 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
       assert.strictEqual(check(s, [(s.answer[0] + 1) % s.options.length]), false, q.id + " 洗牌后错选判错");
     }
   });
-  /* 首页：Java 拆成两个独立单元（java25年试卷b 45 / java第1-6章基础练习 105） */
-  const rIdx = runPage("index.html?java-ch16-sub", "", [
+  /* 首页：Java 拆成两个独立单元（试卷b 45 / 1-10章基础练习 98） */
+  const rIdx = runPage("index.html?java-ch110-sub", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
   const javaUnits = rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("Java||"));
   assert.strictEqual(javaUnits.length, 2, "首页题库下拉 Java 含两个独立单元");
-  assert.ok(javaUnits.some(c => c.value === "Java||" + TAG && c.textContent.includes("105 题")) &&
+  assert.ok(javaUnits.some(c => c.value === "Java||" + TAG && c.textContent.includes("98 题")) &&
     javaUnits.some(c => c.value === "Java||" + TAG_B && c.textContent.includes("45 题")),
     "两份 Java 试卷各自独立，题量准确");
-  /* 答题页：按新标签过滤 105 题；按旧标签过滤仍 45 题，题卡徽章与续答签名隔离 */
+  /* 答题页：按新标签过滤 98 题；按试卷b 过滤仍 45 题，题卡徽章与续答签名隔离 */
   const p = new URLSearchParams();
   p.set("mode", "practice"); p.set("subject", "Java"); p.set("tag", TAG);
-  const r = runPage("exam.html?java-ch16-exam", "?" + p.toString(), [
+  const r = runPage("exam.html?java-ch110-exam", "?" + p.toString(), [
     bankCode, commonCode, ...inlineOf(read("exam.html"))
   ]);
-  assert.strictEqual(vm.runInContext("state.session", r.sandbox).length, 105, "答题页按新标签过滤得 105 题");
+  assert.strictEqual(vm.runInContext("state.session", r.sandbox).length, 98, "答题页按新标签过滤得 98 题");
   assert.ok(r.created.filter(c => c.className === "q-card").every(c => c.innerHTML.includes('class="tag paper-tag">' + TAG)),
     "新题卡显示独立来源标签徽章");
   const sigNew = vm.runInContext("sessionSig()", r.sandbox);
   const pB = new URLSearchParams();
   pB.set("mode", "practice"); pB.set("subject", "Java"); pB.set("tag", TAG_B);
-  const rB = runPage("exam.html?java-ch16-examB", "?" + pB.toString(), [
+  const rB = runPage("exam.html?java-ch110-examB", "?" + pB.toString(), [
     bankCode, commonCode, ...inlineOf(read("exam.html"))
   ]);
-  assert.strictEqual(vm.runInContext("state.session", rB.sandbox).length, 45, "按 java25年试卷b 过滤仍得 45 题");
+  assert.strictEqual(vm.runInContext("state.session", rB.sandbox).length, 45, "按试卷b 过滤仍得 45 题");
   assert.notStrictEqual(sigNew, vm.runInContext("sessionSig()", rB.sandbox), "两份 Java 试卷断点续答签名不同，互不误恢复");
   const pE = new URLSearchParams();
   pE.set("mode", "exam"); pE.set("subject", "Java"); pE.set("tag", TAG); pE.set("duration", "30");
-  const rE = runPage("exam.html?java-ch16-paper", "?" + pE.toString(), [
+  const rE = runPage("exam.html?java-ch110-paper", "?" + pE.toString(), [
     bankCode, commonCode, ...inlineOf(read("exam.html"))
   ]);
   assert.strictEqual(Object.values(vm.runInContext("state.exam", rE.sandbox).paper).reduce((a, b) => a + b, 0), 100,
-    "Java 第1~6章试卷组卷总分 100");
-  console.log("Java 第1~6章基础练习校验通过（105 题=43 判断+30 单选+21 填空+11 阅读、答案实测核对、同义判分、30 单选洗牌稳定、双标签隔离、组卷总分 100）");
+    "Java 1-10章试卷组卷总分 100");
+  console.log("Java 1-10章基础练习校验通过（98 题=58 单选+20 判断+9 填空+11 阅读、答案逐题核对、填空判分、58 单选洗牌稳定、双标签隔离、组卷总分 100）");
 }
 
 /* ---------- 24. 独立题库单元隔离：Java 两套试卷的进度/错题/统计/考试记录/重置互不干扰 + 旧数据迁移 ---------- */
 {
-  const T1 = "java25年试卷b", T2 = "java第1-6章基础练习";
+  const T1 = "试卷b", T2 = "1-10章基础练习";
   const env = makeEnv("");
   vm.createContext(env.sandbox);
   [bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))]
@@ -1069,7 +1069,7 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   assert.strictEqual(vm.runInContext("scopeKey()", S), "Java::" + T2, "单元2存储键不同");
   assert.strictEqual(vm.runInContext("subjectRecords()['" + q1.id + "']", S), undefined, "单元2看不到单元1的作答记录");
   assert.strictEqual(vm.runInContext("subjectStats().sessions.length", S), 0, "单元2无单元1的考试记录");
-  assert.strictEqual(vm.runInContext("scopeBank().length", S), 105, "单元2题库仅 105 题");
+  assert.strictEqual(vm.runInContext("scopeBank().length", S), 98, "单元2题库仅 98 题");
   vm.runInContext('subjectRecords()["' + q2.id + '"] = {done:true, correct:true}; saveRecords();' +
     ' recordAnswer("' + q2.id + '", true); recordSession(20, 18, 90, 90);', S);
   assert.strictEqual(vm.runInContext("subjectStats().sessions.length", S), 1, "单元2独立记 1 场考试");
@@ -1176,14 +1176,22 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   /* 选项标注数应 ≤ 带答案题数（每题至多标注 1 个正确选项） */
   assert.ok(optCorrect.length <= 260, "正确选项标注数不超过带答案题数（" + optCorrect.length + " ≤ 260）");
 
-  /* 离散数学文档：（D）格式答案同样高亮 */
+  /* 离散数学文档：已统一为操作系统样式「N、题干【X】」+ 每行「- A、」选项，答案徽章与正确选项均高亮 */
   const rDm = runPage("notes.html?dm-ans", "?subject=" + encodeURIComponent("离散数学"), [
     bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
   ]);
   const dmBlocks = rDm.byId["doc-content"].children;
-  const dmBadge = dmBlocks.filter(el => el.tagName === "p" && el.innerHTML.includes('<span class="doc-ans">（') &&
-    /[A-D]/.test(el.textContent));
-  assert.ok(dmBadge.length >= 5, "离散数学（X）答案高亮（≥5 处，实际 " + dmBadge.length + "）");
+  const dmBadge = dmBlocks.filter(el => el.tagName === "p" && el.innerHTML.includes('<span class="doc-ans">【') &&
+    /【[A-D]】/.test(el.textContent));
+  assert.ok(dmBadge.length >= 20, "离散数学【X】答案徽章高亮（≥20 处，实际 " + dmBadge.length + "）");
+  const dmAllLi = [];
+  dmBlocks.forEach(el => {
+    if (el.tagName === "ul" && Array.isArray(el.children)) {
+      el.children.forEach(li => { if (li && li.tagName === "li") dmAllLi.push(li); });
+    }
+  });
+  const dmOptCorrect = dmAllLi.filter(li => li.classList && li.classList.contains("doc-opt-correct"));
+  assert.ok(dmOptCorrect.length >= 20, "离散数学正确选项被标注高亮（≥20 处，实际 " + dmOptCorrect.length + "）");
   /* 公式行 |A∪B∪C|=|A|+|B|+|C|... 不被答案高亮误伤（无【X】/（X）标记，innerHTML 不含 doc-ans） */
   const formulaP = dmBlocks.find(el => el.tagName === "p" && /\|A∪B∪C\|=\|A\|/.test(el.textContent || ""));
   assert.ok(formulaP && !formulaP.innerHTML.includes("doc-ans"), "容斥原理公式行不被答案高亮误伤");
@@ -1191,7 +1199,7 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   assert.ok(!dmBlocks.some(el => el.innerHTML.includes('doc-ans">（1）') || el.innerHTML.includes('doc-ans">（2）')),
     "数字括号（1）（2）不误判为答案徽章");
 
-  console.log("学科文档答案补全与高亮校验通过（操作系统20题补全、抽检8题答案正确、【X】/（X）徽章渲染、正确选项 li.doc-opt-correct 标注、公式与数字括号不误伤、textContent 保留供搜索）");
+  console.log("学科文档答案补全与高亮校验通过（操作系统20题补全、抽检8题答案正确、【X】徽章渲染、正确选项 li.doc-opt-correct 标注、公式与数字括号不误伤、textContent 保留供搜索）");
 }
 
 /* ---------- 26. 数据结构/Java 题库整合文档与答案行高亮 ---------- */
@@ -1203,10 +1211,10 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   const ds1c = c.KNOWLEDGE_DOCS["数据结构"][0].content;
   const ds2c = c.KNOWLEDGE_DOCS["数据结构"][1].content;
   const jac  = c.KNOWLEDGE_DOCS["Java"][0].content;
-  /* 数据结构一 65 题、二 32 题、Java 105 题（题号连续 1..N） */
+  /* 数据结构一 65 题、二 32 题、Java 98 题（题号连续 1..N） */
   assert.ok(ds1c.includes("1、") && ds1c.includes("65、"), "数据结构一题号 1..65 连续");
   assert.ok(ds2c.includes("1、") && ds2c.includes("32、"), "数据结构二题号 1..32 连续");
-  assert.ok(jac.includes("1、") && jac.includes("105、"), "Java 题号 1..105 连续");
+  assert.ok(jac.includes("1、") && jac.includes("98、"), "Java 题号 1..98 连续");
   /* 单选/判断题题干含【X】答案标记；填空题含「答案：」行；简答题含「参考答案：」行 */
   assert.ok(/【[A-D]+】/.test(ds1c), "数据结构一单选题【X】答案标记");
   assert.ok(/答案：/.test(ds1c), "数据结构一填空题「答案：」行");
@@ -1244,19 +1252,111 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   ]);
   const jaBlocks = rJa.byId["doc-content"].children;
   assert.ok(jaBlocks.length > 150, "Java 文档正文已渲染（" + jaBlocks.length + " 块）");
-  /* 判断题选项「A、正确」「B、错误」存在，且错误答案题（如 javach16-001 答案B）的 B 选项被标注 */
+  /* 判断题选项「A、正确」「B、错误」存在，且正确选项（如 1-7 答案B）被标注 */
   const jaLi = [];
   jaBlocks.forEach(el => { if (el.tagName === "ul" && Array.isArray(el.children)) el.children.forEach(li => jaLi.push(li)); });
   const jaOpt = jaLi.filter(li => li.classList && li.classList.contains("doc-opt-correct"));
-  assert.ok(jaOpt.length >= 40, "Java 正确选项标注（≥40，实际 " + jaOpt.length + "）");
+  assert.ok(jaOpt.length >= 70, "Java 正确选项标注（≥70，实际 " + jaOpt.length + "）");
   /* Java 填空/简答答案行高亮 */
   const jaAnsLine = jaBlocks.filter(el => el.tagName === "p" && el.className === "doc-ans-line");
-  assert.ok(jaAnsLine.length >= 25, "Java 答案行高亮（≥25，实际 " + jaAnsLine.length + "）");
+  assert.ok(jaAnsLine.length >= 20, "Java 答案行高亮（≥20，实际 " + jaAnsLine.length + "）");
   /* Java 知识点章节标题（h3，由 ## 渲染）存在 */
   const jaH3 = jaBlocks.filter(el => el.tagName === "h3");
   assert.ok(jaH3.length >= 10, "Java 知识点章节标题（≥10，实际 " + jaH3.length + "）");
 
   console.log("数据结构/Java 题库整合文档校验通过（数据结构2篇+Java1篇、题号连续、三题型答案标记、选项标注、答案行高亮、章节标题、KP_ANCHORS 19+12）");
+}
+
+/* ---------- 27. 全学科习题文档统一样式（按操作系统样式答案+选项高亮） ---------- */
+{
+  const notesHtml = read("notes.html");
+  /* 统一样式 CSS：正确选项仅高亮、无勾号、不改变 list-style/padding/margin（选项对齐不移位） */
+  assert.ok(/\.doc-content li\.doc-opt-correct\s*\{[^}]*background/.test(notesHtml), "正确选项高亮样式存在");
+  assert.ok(!/li\.doc-opt-correct::before/.test(notesHtml), "正确选项无 ::before 勾号/符号（不移位）");
+  assert.ok(!/li\.doc-opt-correct\s*\{[^}]*list-style-position\s*:\s*inside/.test(notesHtml), "正确选项不改 list-style-position（圆点对齐）");
+  assert.ok(/\.doc-content p\.doc-ans-line\s*\{[^}]*background/.test(notesHtml), "答案行高亮样式存在");
+
+  /* 逐学科渲染校验：凡含习题的学科，题干【X】徽章 + 正确选项标注 + 答案行高亮三者齐全 */
+  const subs = ["操作系统", "离散数学", "数据结构", "Java"];
+  const summary = [];
+  subs.forEach(sub => {
+    const r = runPage("notes.html?uniform-" + encodeURIComponent(sub), "?subject=" + encodeURIComponent(sub), [
+      bankCode, docsCode, commonCode, ...inlineOf(notesHtml)
+    ]);
+    const blocks = r.byId["doc-content"].children;
+    const badge = blocks.filter(el => el.tagName === "p" && el.innerHTML.includes('<span class="doc-ans">【'));
+    const li = [];
+    blocks.forEach(el => { if (el.tagName === "ul" && Array.isArray(el.children)) el.children.forEach(x => { if (x && x.tagName === "li") li.push(x); }); });
+    const opt = li.filter(x => x.classList && x.classList.contains("doc-opt-correct"));
+    const ansLine = blocks.filter(el => el.tagName === "p" && el.className === "doc-ans-line");
+    assert.ok(badge.length >= 20, sub + " 题干【X】徽章（≥20，实际 " + badge.length + "）");
+    assert.ok(opt.length >= 20, sub + " 正确选项 doc-opt-correct 标注（≥20，实际 " + opt.length + "）");
+    /* 操作系统答案以题干徽章+选项标注为主，仅 1 处独立答案行；其余学科填空题含大量「答案：」行 */
+    const minAnsLine = sub === "操作系统" ? 1 : 5;
+    assert.ok(ansLine.length >= minAnsLine, sub + " 答案行 doc-ans-line 高亮（≥" + minAnsLine + "，实际 " + ansLine.length + "）");
+    summary.push(sub + " 徽章" + badge.length + "/选项" + opt.length + "/答案行" + ansLine.length);
+  });
+
+  /* Web 前端三篇为纯知识点小结，无习题，不应出现答案徽章或选项标注 */
+  const rWeb = runPage("notes.html?uniform-web", "?subject=" + encodeURIComponent("Web 前端技术"), [
+    bankCode, docsCode, commonCode, ...inlineOf(notesHtml)
+  ]);
+  const webBlocks = rWeb.byId["doc-content"].children;
+  assert.ok(!webBlocks.some(el => (el.innerHTML || "").includes("doc-ans") || (el.innerHTML || "").includes("doc-opt-correct")),
+    "Web 前端文档无习题、无答案/选项高亮");
+
+  /* 离散数学文档数据层：已无遗留同行选项行、无旧（X）题干答案格式 */
+  const dmContent = (() => { const x = vm.createContext({}); vm.runInContext(docsCode + ";this.KNOWLEDGE_DOCS=KNOWLEDGE_DOCS;", x); return x.KNOWLEDGE_DOCS["离散数学"][0].content; })();
+  assert.ok(!/^【选择/.test(dmContent.split("\n").map(s => s.trim()).join("\n")), "离散数学无遗留【选择题】标签");
+  assert.ok(!/A[.、]\s+.*[BCD][.、]\s/.test(dmContent), "离散数学无遗留同行挤排选项（已逐行 bullet 化）");
+
+  console.log("全学科习题文档统一样式校验通过（" + summary.join("；") + "；Web 前端无习题；正确选项无勾号不移位）");
+}
+
+/* ---------- 28. 离散数学 90 题章节练习题库文档（两份 docx 合并） ---------- */
+{
+  const c = (() => { const x = vm.createContext({}); vm.runInContext(docsCode + ";this.KNOWLEDGE_DOCS=KNOWLEDGE_DOCS;", x); return x; })();
+  assert.strictEqual(c.KNOWLEDGE_DOCS["离散数学"].length, 2, "离散数学 2 篇文档（复习提纲 + 90题题库并列）");
+  const doc = c.KNOWLEDGE_DOCS["离散数学"][1];
+  assert.ok(/90题/.test(doc.title) && doc.type === "md", "第二篇为 90 题题库 md 文档");
+  const ls = doc.content.split("\n");
+  /* 题号 1..90 连续、54 单选【X】徽章、36 填空/综合答案行、90 解析行、9 章节标题 */
+  const qNums = ls.map(l => (l.trim().match(/^(\d{1,3})、/) || [])[1]).filter(Boolean).map(Number);
+  assert.strictEqual(qNums.length, 90, "题库 90 道题");
+  assert.ok(qNums.every((n, i) => n === i + 1), "题号 1..90 连续");
+  const content = doc.content;
+  assert.strictEqual((content.match(/【[A-D]】/g) || []).length, 54, "54 道单选题题干【X】徽章");
+  assert.strictEqual((content.match(/^答案：/gm) || []).length, 36, "36 道填空/综合题「答案：」行");
+  assert.strictEqual((content.match(/^解析：/gm) || []).length, 90, "90 条解析行");
+  assert.strictEqual((content.match(/^## 第[1-9]章/gm) || []).length, 9, "9 个章节标题");
+  /* 渲染层：默认加载第 0 篇（复习提纲），URL doc=1 直达 90 题题库 */
+  const r = runPage("notes.html?dm90", "?subject=" + encodeURIComponent("离散数学") + "&doc=1", [
+    bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
+  ]);
+  assert.strictEqual(r.byId["doc-tabs"].children.length, 2, "文档页显示 2 个并列 tab");
+  const activeTab = r.byId["doc-tabs"].children.filter(t => t.className && t.className.includes("active"));
+  assert.ok(activeTab.length === 1 && /90题/.test(activeTab[0].textContent), "doc=1 选中 90 题库 tab");
+  const blocks = r.byId["doc-content"].children;
+  const badge = blocks.filter(el => el.tagName === "p" && el.innerHTML.includes('<span class="doc-ans">【'));
+  assert.strictEqual(badge.length, 54, "渲染 54 个题干【X】绿色徽章");
+  const li = [];
+  blocks.forEach(el => { if (el.tagName === "ul" && Array.isArray(el.children)) el.children.forEach(x => { if (x && x.tagName === "li") li.push(x); }); });
+  const opt = li.filter(x => x.classList && x.classList.contains("doc-opt-correct"));
+  assert.strictEqual(opt.length, 54, "渲染 54 个正确选项高亮（每题至多 1 个）");
+  const ansLine = blocks.filter(el => el.tagName === "p" && el.className === "doc-ans-line");
+  assert.strictEqual(ansLine.length, 36, "渲染 36 个「答案：」绿色高亮行");
+  /* 关键回归：第3题「P(A)」含半角 (A) 数学记号，正确答案【B】，应标注 B 选项而非 A */
+  const q3 = blocks.find(el => el.tagName === "p" && /^3、下列关于幂集 P\(A\)/.test(el.textContent || ""));
+  assert.ok(q3 && q3.innerHTML.includes('<span class="doc-ans">【B】</span>'), "第3题【B】徽章正确（半角 P(A) 不误判）");
+  const q3Opt = opt.find(x => /^B[、.．]\s*若 A⊆B/.test(x.textContent || ""));
+  assert.ok(q3Opt, "第3题正确选项「B、若 A⊆B，则 P(A)⊆P(B)」被标注（非 A）");
+  const q3Wrong = opt.find(x => /^A[、.．]\s*∅∉P\(A\)/.test(x.textContent || ""));
+  assert.ok(!q3Wrong, "第3题错误选项「A、∅∉P(A)」不被标注");
+  /* 抽检答案与答案卷一致：1-1=B、2-1=A、9-10 */
+  assert.ok(blocks.some(el => el.tagName === "p" && /^1、设全集 U=\{1,2,3,4,5\}，A=\{1,3\}.*【B】/.test(el.textContent || "")), "1-1 答案 B 与答案卷一致");
+  assert.ok(blocks.some(el => el.tagName === "p" && /^11、某班有 45 名学生.*【A】/.test(el.textContent || "")), "原卷2-1（第11题）答案 A 与答案卷一致");
+
+  console.log("离散数学 90 题章节练习题库校验通过（2 篇并列 tab、题号 1..90、54 徽章+54 正确选项+36 答案行+90 解析、P(A) 半角括号不误判、抽检答案与答案卷一致）");
 }
 
 console.log("\n全部页面级运行时验证通过：三个页面真实执行无错误，渲染与跨页数据均正常");

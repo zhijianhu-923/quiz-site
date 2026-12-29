@@ -466,8 +466,8 @@ if (!docsList) {
         p.innerHTML = highlightAns(escapeHtml(line));
         box.appendChild(p);
         reg(i, 1, p, line);
-        /* 提取题干答案字母（【X】/（X）/(X)，X∈A-D），供后续选项列表标注正确项；提取失败置空避免误沿用 */
-        const am = line.match(/[【(（]\s*([A-Da-d])\s*[】)）]/);
+        /* 提取题干答案字母（优先【X】/（X）徽章，避免 P(A) 等半角数学括号误判），供后续选项列表标注正确项；提取失败置空避免误沿用 */
+        const am = line.match(/【\s*([A-Da-d])\s*】/) || line.match(/（\s*([A-Da-d])\s*）/);
         curAns = am ? am[1].toUpperCase() : null;
         i++;
         continue;
