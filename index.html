@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考前刷题 · 主页</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <h1>📝 考前刷题<span id="cur-subject" style="font-size:13px;color:var(--muted);font-weight:normal;margin-left:8px;"></span></h1>
+    <div class="top-stats">
+      <span>题库共 <b id="stat-total">0</b> 题</span>
+      <span>已做 <b id="stat-done">0</b> 题</span>
+      <span>正确率 <b id="stat-acc">--</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 控制面板 -->
+  <div class="panel">
+    <div class="row">
+      <label>题库：</label>
+      <select id="subject-select"></select>
+    </div>
+    <div class="row">
+      <label>模式：</label>
+      <button id="mode-practice" class="active">练习模式（即时判定）</button>
+      <button id="mode-exam">试卷模式（计时 · 满分100）</button>
+      <button id="mode-wrong">错题本（<span id="wrong-count">0</span>）</button>
+      <label style="margin-left:8px;">数量：</label>
+      <select id="count-select">
+        <option value="all">全部（试卷最多 100 题）</option>
+        <option value="10">10 题</option>
+        <option value="20">20 题</option>
+        <option value="30">30 题</option>
+        <option value="50">50 题</option>
+      </select>
+      <span id="duration-box" style="display:none;">
+        <label style="margin-left:8px;">时长：</label>
+        <select id="duration-select">
+          <option value="15">15 分钟</option>
+          <option value="30">30 分钟</option>
+          <option value="45">45 分钟</option>
+          <option value="60" selected>60 分钟</option>
+          <option value="90">90 分钟</option>
+          <option value="120">120 分钟</option>
+        </select>
+      </span>
+      <button id="btn-shuffle">乱序</button>
+    </div>
+    <div class="row">
+      <label>题型：</label>
+      <select id="type-filter">
+        <option value="all">全部题型</option>
+        <option value="single">单选</option>
+        <option value="multiple">多选</option>
+        <option value="judge">判断</option>
+        <option value="blank">填空</option>
+        <option value="calc">计算题</option>
+        <option value="short">简答</option>
+      </select>
+      <label style="margin-left:8px;">难度：</label>
+      <select id="diff-filter">
+        <option value="all">全部难度</option>
+        <option value="1">简单</option>
+        <option value="2">中等</option>
+        <option value="3">困难</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>知识点：</label>
+      <div class="kp-tree" id="kp-tree"></div>
+    </div>
+    <div class="row" id="row-docs">
+      <label id="docs-toggle" style="cursor:pointer;user-select:none;">文档：<span id="docs-arrow">▾</span></label>
+      <div class="subject-tabs" id="doc-links"></div>
+    </div>
+    <div class="row">
+      <button id="btn-start" class="primary">开始刷题</button>
+      <button id="btn-reset">重置进度（清空记录与统计）</button>
+      <button id="btn-stats">数据统计</button>
+      <button id="btn-import">导入题库 JSON</button>
+    </div>
+  </div>
+
+  <div id="result-area"></div>
+</div>
+
+<!-- 导入弹层 -->
+<div class="mask" id="import-mask">
+  <div class="modal">
+    <h3>导入题库</h3>
+    <div class="tip">
+      支持两种方式：① 粘贴题目 JSON 数组到下方文本框；② 点击"选择文件"导入 .json 文件（文件内容为题目数组）。
+      每题字段：<code>id</code> 编号、<code>kp</code> 知识点、<code>type</code>（single/multiple/judge/blank/short/calc）、<code>stem</code> 题干、
+      <code>options</code> 选项数组（填空/简答/计算为 null）、<code>answer</code>（单选/判断为 [下标]，多选为 [下标,...]，填空为 ["答案文本"]，简答/计算为参考答案文本字符串）、
+      <code>analysis</code> 解析、<code>difficulty</code>（1~3）。导入的题目会与现有题库合并（id 重复则覆盖）。
+    </div>
+    <textarea id="import-text" placeholder='[{"id":"x-001","kp":"知识点","type":"single","stem":"...","options":["A","B","C","D"],"answer":[0],"analysis":"...","difficulty":1}]'></textarea>
+    <div class="btns" style="margin-top:12px;">
+      <button id="btn-import-file">选择文件</button>
+      <input type="file" id="importFile" accept=".json,.js,.txt">
+      <button id="btn-import-cancel">取消</button>
+      <button id="btn-import-ok" class="primary">导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- 统计弹层 -->
+<div class="mask" id="stats-mask">
+  <div class="modal" style="max-width:760px;">
+    <h3>数据统计（<span id="stats-subject-name"></span>）</h3>
+    <div id="stats-content"></div>
+    <div class="btns" style="margin-top:14px;">
+      <button id="btn-legacy-clear" style="display:none">清除历史记录</button>
+      <button id="btn-stats-reset">重置本学科进度</button>
+      <button id="btn-stats-close" class="primary">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/question_bank.js"></script>
+<script src="data/knowledge_docs.js"></script>
+<script src="common.js"></script>
+<script>
+/* ================= 全局状态（主页只负责配置与跳转，答题在 exam.html 界面进行） ================= */
+const CFG_KEY = "quiz_site_cfg_v1";
+let state = {
+  mode: "practice",      // practice | exam | wrong
+  filterKps: null,       // 选中的知识点叶子集合（null = 全部）
+  filterType: "all",
+  filterDiff: "all",
+  count: "all",
+  shuffled: false
+};
+
+/* 恢复上次的选择（模式/题型/难度/数量/乱序/时长） */
+(function restoreCfg() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CFG_KEY));
+    if (!c || typeof c !== "object") return;
+    if (["practice", "exam", "wrong"].includes(c.mode)) state.mode = c.mode;
+    if (["all", "single", "multiple", "judge", "blank", "short", "calc"].includes(c.filterType)) state.filterType = c.filterType;
+    if (["all", "1", "2", "3"].includes(String(c.filterDiff))) state.filterDiff = String(c.filterDiff);
+    if (["all", "10", "20", "30", "50"].includes(String(c.count))) state.count = String(c.count);
+    state.shuffled = !!c.shuffled;
+  } catch (e) {}
+})();
+
+function saveCfg() {
+  try {
+    localStorage.setItem(CFG_KEY, JSON.stringify({
+      mode: state.mode, filterType: state.filterType, filterDiff: state.filterDiff,
+      count: state.count, shuffled: state.shuffled,
+      duration: $("duration-select").value
+    }));
+  } catch (e) {}
+}
+
+/* ================= 知识点树数据：只渲染当前学科的章节 → 知识点叶子 ================= */
+function kpTree() {
+  const knownKps = new Set(bank.map(q => q.kp));
+  if (typeof SUBJECTS !== "undefined" && Array.isArray(SUBJECTS) && SUBJECTS.length) {
+    const sub = SUBJECTS.find(s => s.name === activeSubject);
+    if (sub) {
+      return (sub.children || [])
+        .map(ch => ({ name: ch.name, children: (ch.children || []).filter(kp => knownKps.has(kp)) }))
+        .filter(ch => ch.children.length);
+    }
+    /* activeSubject === "未归类"：收集所有未挂树的知识点 */
+    const known = new Set(SUBJECTS.flatMap(s => (s.children || []).flatMap(ch => ch.children || [])));
+    const unknown = [...new Set(bank.map(q => q.kp))].filter(kp => !known.has(kp));
+    return [{ name: "未归类", children: unknown }];
+  }
+  return [...knownKps].map(kp => ({ name: kp, children: [kp] }));
+}
+
+function renderKpTree() {
+  const box = $("kp-tree");
+  box.innerHTML = "";
+  const scope = scopeBank();
+  const countOf = kp => scope.filter(q => q.kp === kp).length;
+  const isSel = kp => !!(state.filterKps && state.filterKps.has(kp));
+
+  /* "全部知识点"根节点：点击恢复全量 */
+  const rootLine = document.createElement("div");
+  rootLine.className = "tree-root" + (state.filterKps === null ? " active" : "");
+  rootLine.textContent = "全部知识点（本题库共 " + scope.length + " 题）";
+  rootLine.onclick = () => { state.filterKps = null; renderKpTree(); };
+  box.appendChild(rootLine);
+
+  const bindArrow = (headEl, bodyEl) => {
+    headEl.querySelector(".arrow").onclick = e => {
+      e.stopPropagation();
+      bodyEl.classList.toggle("collapsed");
+      headEl.querySelector(".arrow").textContent = bodyEl.classList.contains("collapsed") ? "▸" : "▾";
+    };
+  };
+
+  kpTree().forEach(ch => {
+    const subEl = document.createElement("div");
+    subEl.className = "tree-subject";
+
+    const leaves = ch.children || [];
+    const chEl = document.createElement("div");
+    chEl.className = "tree-chapter";
+
+    const chHead = document.createElement("div");
+    chHead.className = "tree-head";
+    const chTotal = leaves.reduce((s, k) => s + countOf(k), 0);
+    chHead.innerHTML = '<span class="arrow">▾</span>' +
+      '<span class="tree-name">' + escapeHtml(ch.name) + '</span>' +
+      '<span class="tree-count">' + chTotal + ' 题</span>';
+    const chBody = document.createElement("div");
+    chBody.className = "tree-body";
+    bindArrow(chHead, chBody);
+
+    /* 章节名点击：全选 / 取消全选该章节下的知识点 */
+    chHead.querySelector(".tree-name").onclick = () => {
+      if (!state.filterKps) state.filterKps = new Set();
+      const allSel = leaves.every(k => state.filterKps.has(k));
+      leaves.forEach(k => allSel ? state.filterKps.delete(k) : state.filterKps.add(k));
+      if (!state.filterKps.size) state.filterKps = null;
+      renderKpTree();
+    };
+
+    leaves.forEach(kp => {
+      const leaf = document.createElement("div");
+      leaf.className = "tree-leaf" + (isSel(kp) ? " active" : "");
+      /* 有文档锚点的知识点显示「📄」跳转链接，点击直达文档中该知识点位置 */
+      const anc = (typeof KP_ANCHORS !== "undefined" && KP_ANCHORS[activeSubject]) ? KP_ANCHORS[activeSubject][kp] : null;
+      leaf.innerHTML = '<span class="tree-name">' + escapeHtml(kp) + '</span>' +
+        (anc ? '<a class="kp-doc-link" href="notes.html?subject=' + encodeURIComponent(activeSubject) +
+              '&doc=' + anc.doc + '&kp=' + encodeURIComponent(kp) +
+              '" title="查看知识点文档中「' + escapeHtml(kp) + '」的位置">📄</a>' : "") +
+        '<span class="tree-count">' + countOf(kp) + ' 题</span>';
+      if (anc) leaf.querySelector(".kp-doc-link").onclick = e => e.stopPropagation();   // 不触发叶子筛选
+      leaf.onclick = () => {
+        if (!state.filterKps) state.filterKps = new Set();
+        if (state.filterKps.has(kp)) {
+          state.filterKps.delete(kp);
+          if (!state.filterKps.size) state.filterKps = null;
+        } else {
+          state.filterKps.add(kp);
+        }
+        renderKpTree();
+      };
+      chBody.appendChild(leaf);
+    });
+
+    chEl.appendChild(chHead);
+    chEl.appendChild(chBody);
+    subEl.appendChild(chEl);
+    box.appendChild(subEl);
+  });
+
+  const selInfo = document.createElement("div");
+  selInfo.className = "tree-selinfo";
+  selInfo.textContent = (state.filterKps && state.filterKps.size)
+    ? "已选 " + state.filterKps.size + " 个知识点（可多选叠加）"
+    : "当前范围：全部知识点（点章节名可整章选入）";
+  box.appendChild(selInfo);
+}
+
+/* ================= 跳转到答题界面（exam.html） ================= */
+function jumpToQuiz() {
+  saveCfg();
+  const params = new URLSearchParams();
+  params.set("mode", state.mode);
+  params.set("subject", activeSubject);
+  if (state.filterKps && state.filterKps.size) params.set("kps", [...state.filterKps].join(","));
+  if (state.filterType !== "all") params.set("type", state.filterType);
+  if (state.filterDiff !== "all") params.set("diff", state.filterDiff);
+  if (activeTag) params.set("tag", activeTag);
+  params.set("count", state.count);
+  if (state.mode === "exam") params.set("duration", $("duration-select").value);
+  if (state.shuffled) params.set("shuffle", "1");
+  window.location.href = "exam.html?" + params.toString();
+}
+
+/* ================= 导入题库 ================= */
+function doImport(list) {
+  if (!Array.isArray(list)) { alert("导入失败：内容不是 JSON 数组。"); return; }
+  let okCount = 0, skipCount = 0;
+  const map = new Map(bank.map(q => [q.id, q]));
+  list.forEach((raw, i) => {
+    const q = normalizeQuestion(raw, i);
+    if (q) { map.set(q.id, q); okCount++; } else skipCount++;
+  });
+  bank = [...map.values()];
+  saveBank(bank);
+  kpSubjectMapCache = null;   // 学科映射随题库变化重建
+  $("import-mask").classList.remove("show");
+  $("import-text").value = "";
+  renderSubjectTabs(); renderTopStats(); renderKpTree();
+  alert("导入完成：有效 " + okCount + " 题，无法识别跳过 " + skipCount + " 题。当前题库共 " + bank.length + " 题。");
+}
+
+/* ================= 事件绑定 ================= */
+function setMode(mode) {
+  state.mode = mode;
+  $("mode-practice").classList.toggle("active", mode === "practice");
+  $("mode-exam").classList.toggle("active", mode === "exam");
+  $("mode-wrong").classList.toggle("active", mode === "wrong");
+  const dbox = $("duration-box");
+  if (dbox) dbox.style.display = mode === "exam" ? "" : "none";
+  $("btn-start").textContent = mode === "exam" ? "开始考试（跳转答题界面）" : "开始刷题（跳转答题界面）";
+  saveCfg();
+}
+
+$("mode-practice").onclick = () => setMode("practice");
+$("mode-exam").onclick = () => setMode("exam");
+$("mode-wrong").onclick = () => setMode("wrong");
+$("count-select").onchange = e => { state.count = e.target.value; saveCfg(); };
+$("type-filter").onchange = e => { state.filterType = e.target.value; saveCfg(); };
+$("diff-filter").onchange = e => { state.filterDiff = e.target.value; saveCfg(); };
+$("duration-select").onchange = () => saveCfg();
+$("btn-shuffle").onclick = e => {
+  state.shuffled = !state.shuffled;
+  e.target.classList.toggle("active", state.shuffled);
+  saveCfg();
+};
+$("btn-start").onclick = jumpToQuiz;
+
+/* 文档入口收起/展开：点击「文档：」标签切换链接区显示 */
+$("docs-toggle").onclick = () => {
+  const box = $("doc-links");
+  const willShow = box.style.display === "none";
+  box.style.display = willShow ? "" : "none";
+  $("docs-arrow").textContent = willShow ? "▾" : "▸";
+};
+
+$("btn-import").onclick = () => $("import-mask").classList.add("show");
+$("btn-import-cancel").onclick = () => $("import-mask").classList.remove("show");
+$("btn-import-ok").onclick = () => {
+  const text = $("import-text").value.trim();
+  if (!text) { alert("请先粘贴题目 JSON 数组，或选择文件导入。"); return; }
+  let list;
+  try { list = JSON.parse(text); }
+  catch (e) { alert("JSON 解析失败：" + e.message); return; }
+  doImport(list);
+};
+$("btn-import-file").onclick = () => $("importFile").click();
+$("importFile").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let list;
+    try { list = JSON.parse(reader.result); }
+    catch (err) { alert("文件内容不是合法 JSON：" + err.message); return; }
+    doImport(list);
+  };
+  reader.readAsText(f, "utf-8");
+  e.target.value = "";
+};
+$("import-mask").onclick = e => { if (e.target === $("import-mask")) $("import-mask").classList.remove("show"); };
+
+/* ================= 数据统计弹层（按学科隔离） ================= */
+function renderStatsModal() {
+  const box = $("stats-content");
+  $("stats-subject-name").textContent = scopeName();
+  const st = subjectStats();
+  const byQ = st.byQ, sess = st.sessions;
+  const attempts = Object.values(byQ).reduce((s, x) => s + x.attempts, 0);
+  const correctCnt = Object.values(byQ).reduce((s, x) => s + x.correct, 0);
+  const acc = attempts ? Math.round(correctCnt / attempts * 100) : null;
+  const err = attempts !== null && acc !== null ? 100 - acc : null;
+  const sessAvg = sess.length ? Math.round(sess.reduce((s, x) => s + x.rate, 0) / sess.length) : null;
+
+  let html = '<div class="stat-summary">' +
+    '<div class="stat-card"><div class="num">' + sess.length + '</div><div class="lbl">考试次数（试卷交卷）</div></div>' +
+    '<div class="stat-card"><div class="num">' + (sessAvg === null ? "--" : sessAvg + "%") + '</div><div class="lbl">场均得分率</div></div>' +
+    '<div class="stat-card"><div class="num">' + attempts + '</div><div class="lbl">累计答题次数</div></div>' +
+    '<div class="stat-card"><div class="num">' + (acc === null ? "--" : acc + "%") + '</div><div class="lbl">总正确率</div></div>' +
+    '<div class="stat-card"><div class="num">' + (err === null ? "--" : err + "%") + '</div><div class="lbl">总错误率</div></div>' +
+    '</div>';
+
+  html += '<div class="stat-section">最近考试记录（最多显示 10 场）</div>';
+  if (!sess.length) {
+    html += '<div class="stat-empty">当前题库暂无考试记录。在试卷模式答题后点击"交卷评分"即可生成一场记录。</div>';
+  } else {
+    const hasScore = sess.some(s => s.score !== undefined);
+    html += '<table class="stat-table"><tr><th>场次</th><th>时间</th><th>题数</th><th>答对</th>' + (hasScore ? '<th>得分</th>' : "") + '<th>得分率</th></tr>';
+    sess.slice(-10).reverse().forEach((s, i) => {
+      html += '<tr><td>' + (sess.length - i) + '</td><td>' + fmtTime(s.t) + '</td><td>' + s.total + '</td><td>' + s.right + '</td>' +
+        (hasScore ? '<td>' + (s.score !== undefined ? s.score : "--") + '</td>' : "") +
+        '<td>' + s.rate + '%</td></tr>';
+    });
+    html += '</table>';
+  }
+
+  /* 按知识点累计（仅当前题库单元） */
+  const byKp = {};
+  scopeBank().forEach(q => {
+    const stq = byQ[q.id];
+    if (!stq) return;
+    const e = byKp[q.kp] = byKp[q.kp] || { attempts: 0, correct: 0 };
+    e.attempts += stq.attempts; e.correct += stq.correct;
+  });
+  const kpRows = Object.entries(byKp).sort((a, b) => b[1].attempts - a[1].attempts);
+  html += '<div class="stat-section">按知识点统计（累计）</div>';
+  if (!kpRows.length) {
+    html += '<div class="stat-empty">暂无答题数据。开始刷题后自动汇总。</div>';
+  } else {
+    html += '<table class="stat-table"><tr><th>知识点</th><th>答题次数</th><th>答对</th><th>正确率</th><th>错误率</th></tr>';
+    kpRows.forEach(([kp, e]) => {
+      const r = Math.round(e.correct / e.attempts * 100);
+      html += '<tr><td style="text-align:left">' + escapeHtml(kp) + '</td><td>' + e.attempts + '</td><td>' + e.correct + '</td><td>' + r + '%</td><td>' + (100 - r) + '%</td></tr>';
+    });
+    html += '</table>';
+  }
+
+  /* 历史混合考试记录（学科隔离前产生，无法归属学科，单独陈列） */
+  const legacy = stats._legacy && stats._legacy.sessions.length ? stats._legacy : null;
+  const legacyBtn = $("btn-legacy-clear");
+  if (legacyBtn) legacyBtn.style.display = legacy ? "" : "none";
+  if (legacy) {
+    const times = legacy.sessions.map(s => s.t);
+    html += '<div class="stat-section">历史考试记录（学科隔离前，共 ' + legacy.sessions.length + ' 场）</div>';
+    html += '<table class="stat-table"><tr><th>时间</th><th>题数</th><th>答对</th><th>正确率</th></tr>';
+    legacy.sessions.slice(-5).reverse().forEach(s => {
+      html += '<tr><td>' + fmtTime(s.t) + '</td><td>' + s.total + '</td><td>' + s.right + '</td><td>' + s.rate + '%</td></tr>';
+    });
+    html += '</table>';
+    html += '<div class="legacy-tip">以上为学科隔离升级前的混合考试记录，时间 ' + fmtTime(Math.min(...times)) + ' ~ ' + fmtTime(Math.max(...times)) + '，无法按学科拆分，可点击下方"清除历史记录"删除。</div>';
+  }
+  box.innerHTML = html;
+}
+
+/* 进度重置：只清空当前题库单元的作答记录（含错题本）与统计数据，不影响同科其他试卷单元 */
+function resetAllProgress() {
+  if (!confirm("确定重置「" + scopeName() + "」的进度吗？将清空该题库的作答记录、错题本、考试记录与统计正确率，此操作不可恢复。")) return;
+  const key = scopeKey();
+  records[key] = {};
+  stats[key] = emptyStats();
+  saveRecords();
+  saveStats();
+  renderTopStats();
+  renderKpTree();
+}
+$("btn-reset").onclick = resetAllProgress;
+
+$("btn-stats").onclick = () => { renderStatsModal(); $("stats-mask").classList.add("show"); };
+$("btn-stats-close").onclick = () => $("stats-mask").classList.remove("show");
+$("stats-mask").onclick = e => { if (e.target === $("stats-mask")) $("stats-mask").classList.remove("show"); };
+$("btn-stats-reset").onclick = () => { resetAllProgress(); renderStatsModal(); };
+$("btn-legacy-clear").onclick = () => {
+  if (!confirm("确定清除学科隔离前的历史考试记录吗？此操作不可恢复。")) return;
+  stats._legacy = { sessions: [], byQ: {} };
+  saveStats();
+  renderStatsModal();
+};
+
+/* ================= 知识点文档入口（跳转 notes.html 文档页） ================= */
+function renderDocLinks() {
+  const box = $("doc-links");
+  const row = $("row-docs");
+  box.innerHTML = "";
+  const has = typeof KNOWLEDGE_DOCS !== "undefined" && KNOWLEDGE_DOCS &&
+    Object.keys(KNOWLEDGE_DOCS).some(sub => (KNOWLEDGE_DOCS[sub] || []).length);
+  row.style.display = has ? "" : "none";
+  if (!has) return;
+  subjectList().forEach(s => {
+    const docs = KNOWLEDGE_DOCS[s.name];
+    if (!docs || !docs.length) return;
+    const a = document.createElement("a");
+    a.className = "subject-tab" + (activeSubject === s.name ? " active" : "");
+    a.href = "notes.html?subject=" + encodeURIComponent(s.name);
+    a.style.textDecoration = "none";
+    a.textContent = "📄 " + s.name + "（" + docs.length + " 篇）";
+    box.appendChild(a);
+  });
+}
+
+/* ================= 题库单元切换（下拉收纳，记住上次选择） =================
+ * 每个单元 = 学科 + 来源标签，作为独立题库：题目、进度、错题本、统计、考试记录、
+ * 重置全部互相隔离。带标签的学科（如 Java 两份试卷）在下拉中展开为多个并列条目。 */
+function unitValue(u) { return u.subject + "||" + u.tag; }
+function currentUnitValue() { return activeSubject + "||" + activeTag; }
+function renderSubjectTabs() {
+  const sel = $("subject-select");
+  sel.innerHTML = "";
+  bankUnits().forEach(u => {
+    const opt = document.createElement("option");
+    opt.value = unitValue(u);
+    opt.textContent = u.name + "（" + u.count + " 题）";
+    sel.appendChild(opt);
+  });
+  sel.value = currentUnitValue();
+  sel.onchange = () => {
+    const [sub, tag] = sel.value.split("||");
+    setSubject(sub, tag || "");
+  };
+}
+function setSubject(name, tag) {
+  setActiveSubject(name);              // 持久化，两页共用
+  setActiveTag(tag || "");             // 持久化当前题库单元
+  state.filterKps = null;              // 切换单元时重置知识点筛选
+  saveCfg();                           // 记住选择，下次进入无需手动选
+  renderSubjectTabs();
+  renderTopStats();
+  renderKpTree();
+  renderDocLinks();
+}
+
+/* ================= 初始化 ================= */
+(function initSubject() {
+  const units = bankUnits();
+  const cur = currentUnitValue();
+  if (!units.some(u => unitValue(u) === cur)) {
+    const first = units[0];
+    setActiveSubject(first.subject, false);
+    setActiveTag(first.tag, false);
+  }
+})();
+setMode(state.mode);
+$("count-select").value = state.count;
+$("type-filter").value = state.filterType;
+$("diff-filter").value = state.filterDiff;
+$("btn-shuffle").classList.toggle("active", state.shuffled);
+try {
+  const c = JSON.parse(localStorage.getItem(CFG_KEY));
+  if (c && c.duration && $("duration-select").querySelector('option[value="' + c.duration + '"]')) {
+    $("duration-select").value = c.duration;
+  }
+} catch (e) {}
+renderSubjectTabs();
+renderTopStats();
+renderKpTree();
+renderDocLinks();
+</script>
+</body>
+</html>
