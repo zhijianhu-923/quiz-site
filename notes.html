@@ -138,6 +138,18 @@
     background: linear-gradient(135deg, #fff3d6, #ffe6b0);
     color: #b06a00; border-color: #f0d28a;
   }
+  /* 例题正确选项高亮：与题干答案徽章同色系，整行绿色徽章 + ✓ 前缀，醒目区分正确项 */
+  .doc-content li.doc-opt-correct {
+    list-style-position: inside;
+    background: linear-gradient(135deg, #e8fbe8, #d4f1d4);
+    color: #1a7a3a; font-weight: 700;
+    border: 1px solid #b6e4b6; border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(26, 122, 58, .10);
+    padding: 4px 10px; margin: 3px 0;
+  }
+  .doc-content li.doc-opt-correct::before {
+    content: "✓ "; color: #1a7a3a; font-weight: 800;
+  }
   @media (max-width: 820px) { .toc { display: none; } .doc-content { padding: 22px 18px; } }
 </style>
 </head>
@@ -359,6 +371,7 @@ if (!docsList) {
     };
     let i = 0, anchorSeq = 0;
     let hCount = 0;
+    let curAns = null;   /* 当前例题答案字母（大写），供紧随其后的选项列表标注正确项 */
     while (i < lines.length) {
       const raw = lines[i];
       const line = raw.trim();
@@ -400,7 +413,13 @@ if (!docsList) {
           if (!t) { i++; continue; }
           if (!/^ •\s*|^•\s*|^[-*]\s+/.test(t)) break;
           const li = document.createElement("li");
-          li.textContent = t.replace(/^( •\s*|•\s*|[-*]\s+)/, "");
+          const txt = t.replace(/^( •\s*|•\s*|[-*]\s+)/, "");
+          li.textContent = txt;
+          /* 选项行形如 "A、…"：若字母与题干答案一致，标注为正确选项 */
+          const om = txt.match(/^([A-Da-d])\s*[、.．]/);
+          if (curAns && om && om[1].toUpperCase() === curAns) {
+            li.className = "doc-opt-correct";
+          }
           ul.appendChild(li);
           ulText += (ulText ? "\n" : "") + li.textContent;
           i++;
@@ -444,6 +463,9 @@ if (!docsList) {
         p.innerHTML = highlightAns(escapeHtml(line));
         box.appendChild(p);
         reg(i, 1, p, line);
+        /* 提取题干答案字母（【X】/（X）/(X)，X∈A-D），供后续选项列表标注正确项；提取失败置空避免误沿用 */
+        const am = line.match(/[【(（]\s*([A-Da-d])\s*[】)）]/);
+        curAns = am ? am[1].toUpperCase() : null;
         i++;
         continue;
       }
