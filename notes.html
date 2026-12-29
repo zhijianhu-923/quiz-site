@@ -138,17 +138,12 @@
     background: linear-gradient(135deg, #fff3d6, #ffe6b0);
     color: #b06a00; border-color: #f0d28a;
   }
-  /* 例题正确选项高亮：与题干答案徽章同色系，整行绿色徽章 + ✓ 前缀，醒目区分正确项 */
+  /* 例题正确选项高亮：仅背景+内描边，不改动 list-style/padding/margin，圆点与文字与其他选项完全对齐 */
   .doc-content li.doc-opt-correct {
-    list-style-position: inside;
     background: linear-gradient(135deg, #e8fbe8, #d4f1d4);
     color: #1a7a3a; font-weight: 700;
-    border: 1px solid #b6e4b6; border-radius: 6px;
-    box-shadow: 0 1px 2px rgba(26, 122, 58, .10);
-    padding: 4px 10px; margin: 3px 0;
-  }
-  .doc-content li.doc-opt-correct::before {
-    content: "✓ "; color: #1a7a3a; font-weight: 800;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #b6e4b6;
   }
   @media (max-width: 820px) { .toc { display: none; } .doc-content { padding: 22px 18px; } }
 </style>
