@@ -145,6 +145,14 @@
     border-radius: 6px;
     box-shadow: inset 0 0 0 1px #b6e4b6;
   }
+  /* 填空题/简答题答案行高亮：「答案：/参考答案：」开头整段绿色背景，与选项徽章同色系，不改变段落布局 */
+  .doc-content p.doc-ans-line {
+    background: linear-gradient(135deg, #e8fbe8, #d4f1d4);
+    color: #1a7a3a; font-weight: 600;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #b6e4b6;
+    padding: 4px 10px; margin: 4px 0;
+  }
   @media (max-width: 820px) { .toc { display: none; } .doc-content { padding: 22px 18px; } }
 </style>
 </head>
@@ -466,9 +474,10 @@ if (!docsList) {
       }
 
       /* 普通段落（集合基数公式含紧贴符号的竖线，左对齐避免换行时被两端拉伸）；
-       * 含答案标记【X】/（X）时一并高亮 */
+       * 含答案标记【X】/（X）时一并高亮；「答案：/参考答案：」开头整段绿色高亮 */
       const p = document.createElement("p");
       if (/^\|[^ ]/.test(line) && /[^ ]\|$/.test(line) && !isTableRow(line)) p.className = "formula";
+      else if (/^(参考答案|答案)[：:]/.test(line)) p.className = "doc-ans-line";
       p.innerHTML = highlightAns(escapeHtml(line));
       box.appendChild(p);
       reg(i, 1, p, line);
