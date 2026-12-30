@@ -1,0 +1,1917 @@
+[
+ {
+  "id": "ds110-001",
+  "kp": "DS·数据结构基本概念",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "数据结构主要研究的三方面内容是（　　）",
+  "options": [
+   "数据元素的逻辑结构、存储结构和数据运算",
+   "数据的输入、处理和输出",
+   "程序的控制结构、数据结构和函数",
+   "数据的采集、传输和存储"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "数据结构 = 逻辑结构 + 存储结构 + 数据运算，三者缺一不可。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-002",
+  "kp": "DS·逻辑结构与存储结构",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "下列逻辑结构中，属于线性结构的是（　　）",
+  "options": [
+   "家谱",
+   "地铁线路图",
+   "队列",
+   "一篮水果（只有集合关系）"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "线性结构是一对一的关系，队列属于线性结构；家谱是树形结构，地铁线路图是图形结构，只有集合关系的是集合结构。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-003",
+  "kp": "DS·逻辑结构与存储结构",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "下列各项中，不属于数据存储结构（物理结构）的是（　　）",
+  "options": [
+   "顺序存储",
+   "链式存储",
+   "散列存储",
+   "树形存储"
+  ],
+  "answer": [
+   3
+  ],
+  "analysis": "存储结构有顺序、链式、索引、散列四种；树形属于逻辑结构，不是存储结构。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-004",
+  "kp": "DS·数据结构基本概念",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "关于抽象数据类型（ADT），下列说法正确的是（　　）",
+  "options": [
+   "ADT 包含数据对象、数据关系和基本操作，与具体存储结构无关",
+   "ADT 就是程序中的结构体定义",
+   "ADT 必须先规定用哪种存储方式",
+   "ADT 只包含数据的存储方式"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "ADT 从逻辑层面描述数据对象、数据关系与基本操作，不涉及具体存储实现。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-005",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "下列各项中，不是算法必须具备的特性的是（　　）",
+  "options": [
+   "有穷性",
+   "确定性",
+   "可行性",
+   "可移植性"
+  ],
+  "answer": [
+   3
+  ],
+  "analysis": "算法五个特性是有穷性、确定性、可行性、输入、输出；可移植性不是算法特性。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-006",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "某算法的时间复杂度为 T(n) = 3n^2 + 2n + 100，则其时间复杂度表示为（　　）",
+  "options": [
+   "O(3n^2)",
+   "O(n^2)",
+   "O(2n)",
+   "O(100)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "取最高次项 3n^2，再去掉系数 3，得 O(n^2)。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-007",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "下列程序段的时间复杂度为（　　）\ni = 1;\nwhile (i <= n) i = i * 2;",
+  "options": [
+   "O(n)",
+   "O(n^2)",
+   "O(log2 n)",
+   "O(2^n)"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "i 按 1、2、4、8……翻倍增长，执行约 log2 n 次，故为 O(log2 n)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-008",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "若算法只使用几个临时变量，不需要额外数组，则其空间复杂度为（　　）",
+  "options": [
+   "O(n)",
+   "O(log2 n)",
+   "O(1)",
+   "O(n^2)"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "只使用常数个辅助变量时，辅助空间不随 n 增长，记为 O(1)，也称原地工作。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-009",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的程序段用来统计循环的执行次数，从而分析时间复杂度。请把 ①～③ 处补充完整。\nint i = 1, count = 0;\nwhile (i <= n) {\ncount++;\ni = ①______;          // i 每轮翻倍\n}\n// 循环结束时 count 约为 ②______（用 n 表示）\n// 该程序段的时间复杂度为 ③______",
+  "options": null,
+  "answer": [
+   "i * 2",
+   "log2 n",
+   "O(log2 n)"
+  ],
+  "analysis": "i 从 1 开始每轮乘 2，依次为 1、2、4、8……，当 i>n 时结束。2 的多少次方超过 n，循环就大约执行多少次，因此 count 约为 log2 n，时间复杂度为 O(log2 n)。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-010",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数计算 1+2+…+n，请把 ①～③ 处补充完整。\nint sum(int n) {\nint s = 0, i;\nfor (i = 1; ①______; i++)\ns = ②______;\nreturn s;\n}\n// 该函数的时间复杂度为 ③______",
+  "options": null,
+  "answer": [
+   "i <= n",
+   "s + i",
+   "O(n)"
+  ],
+  "analysis": "for 循环让 i 从 1 取到 n，共执行 n 次；每次把 i 累加到 s 中，所以填 s + i。循环次数与 n 成正比，时间复杂度为 O(n)。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-011",
+  "kp": "DS·线性表的定义与性质",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "线性表是（　　）",
+  "options": [
+   "由 n 个相同类型数据元素组成的有限序列",
+   "由 n 个不同类型数据元素组成的有限序列",
+   "由 n 个相同类型数据元素组成的无限序列",
+   "由 n 个数据项组成的无序集合"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "线性表是由 n（n≥0）个相同类型数据元素组成的有限序列。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-012",
+  "kp": "DS·顺序表",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "顺序表的特点是（　　）",
+  "options": [
+   "可以通过下标直接访问任一元素，时间复杂度为 O(1)",
+   "插入、删除不需要移动元素",
+   "必须通过指针逐个访问",
+   "存储空间可以不连续"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "顺序表用连续存储单元依次存放元素，逻辑相邻即物理相邻，因此支持随机存取。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-013",
+  "kp": "DS·顺序表",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "在长度为 n 的顺序表的第 i 个位置（1 ≤ i ≤ n+1）插入一个元素，需要向后移动的元素个数是（　　）",
+  "options": [
+   "n-i",
+   "n-i+1",
+   "i",
+   "i-1"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "第 i 个到第 n 个元素都要后移一位，共 n-i+1 个。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-014",
+  "kp": "DS·链表（单链·双链·循环）",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "与顺序表相比，单链表的主要优点是（　　）",
+  "options": [
+   "可以随机存取",
+   "插入、删除元素时不需要移动其他元素",
+   "占用存储空间更少",
+   "查找效率更高"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "链表通过修改指针完成插入和删除，不需要移动元素；但不能随机存取。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-015",
+  "kp": "DS·链表（单链·双链·循环）",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "在单链表中设置头结点的主要目的是（　　）",
+  "options": [
+   "节省存储空间",
+   "使首元结点与其他结点的插入、删除操作统一，简化边界处理",
+   "加快查找速度",
+   "便于实现随机存取"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "头结点不存有效数据，它的存在使首元结点不再特殊，插入和删除的代码可以统一处理。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-016",
+  "kp": "DS·链表（单链·双链·循环）",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "与单链表相比，双链表的主要优点是（　　）",
+  "options": [
+   "可以从任一结点方便地找到它的直接前驱",
+   "可以随机存取",
+   "插入、删除不需要修改指针",
+   "不需要头结点"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "双链表每个结点有 prior 和 next 两个指针，既能找后继也能找前驱，删除当前结点时不必先找前驱。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-017",
+  "kp": "DS·链表（单链·双链·循环）",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "用头插法建立单链表，得到的结点顺序与输入顺序（　　）",
+  "options": [
+   "相同",
+   "相反",
+   "部分相同",
+   "不确定"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "头插法每次把新结点插在头结点之后，先输入的结点被推到后面，因此结果与输入顺序相反。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-018",
+  "kp": "DS·线性表的定义与性质",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "广义表 A = (a, (b, c)) 的长度和深度分别为（　　）",
+  "options": [
+   "2 和 2",
+   "3 和 2",
+   "2 和 3",
+   "4 和 2"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "最外层有 a 和 (b, c) 两个元素，长度 2；括号最多套 2 层，深度 2。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-019",
+  "kp": "DS·顺序表",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数在顺序表 L 的第 i 个位置插入元素 x（位置从 1 开始计数，1≤i≤L->length+1）。请把 ①～③ 处补充完整。\n#define MaxSize 100\ntypedef struct {\nint data[MaxSize];\nint length;\n} SqList;\nint list_insert(SqList *L, int i, int x) {\nint j;\nif (L->length >= MaxSize) return 0;        // 表满\nif (i < 1 || i > ①______) return 0;        // 位置不合法\nfor (j = L->length; j >= i; j--)           // 从后往前挪\nL->data[j] = L->data[j - 1];\nL->data[i - 1] = ②______;\n③______;\nreturn 1;\n}",
+  "options": null,
+  "answer": [
+   "L->length + 1",
+   "x",
+   "L->length++"
+  ],
+  "analysis": "合法插入位置是 1 到 length+1。插入前先把第 i 到第 length 个元素依次后移一位（循环从 length 到 i），再在 data[i-1] 中放入 x，最后表长加 1。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-020",
+  "kp": "DS·链表（单链·双链·循环）",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数在单链表中 p 结点之后插入一个值为 x 的新结点。请把 ①～③ 处补充完整（注意两步指针操作的先后顺序）。\ntypedef struct Node {\nint data;\nstruct Node *next;\n} Node;\nvoid insert_after(Node *p, int x) {\nNode *s = (Node *)malloc(sizeof(Node));   // 申请新结点\nif (s == NULL) return;\ns->data = ①______;\ns->next = ②______;                        // 先接上 p 原来的后继\n③______ = s;                              // 再让 p 指向 s\n}",
+  "options": null,
+  "answer": [
+   "x",
+   "p->next",
+   "p->next"
+  ],
+  "analysis": "必须先把 p 原来的后继保存到 s->next 中，再令 p->next=s；若先写 p->next=s，就会丢失原来 p 后面的整条链。因此 ②、③ 都填 p->next。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-021",
+  "kp": "DS·栈与出栈序列",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "栈的操作特点是（　　）",
+  "options": [
+   "先进先出",
+   "后进先出",
+   "可在任意位置插入和删除",
+   "只能读取不能修改"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "栈是只能在表的一端（栈顶）进行插入和删除的线性表，后进先出（LIFO）。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-022",
+  "kp": "DS·栈与出栈序列",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "顺序栈（top 初值为 -1）的进栈操作，正确的语句是（　　）",
+  "options": [
+   "S[top++] = x;",
+   "S[++top] = x;",
+   "S[top] = x; top++;",
+   "S[--top] = x;"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "先让 top 加 1 指向新的栈顶，再放入元素 x，写作 S[++top] = x;",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-023",
+  "kp": "DS·栈与出栈序列",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "若入栈序列为 1、2、3，则下列序列中不可能出现的出栈序列是（　　）",
+  "options": [
+   "1，2，3",
+   "1，3，2",
+   "2，3，1",
+   "3，1，2"
+  ],
+  "answer": [
+   3
+  ],
+  "analysis": "若 3 先出栈，说明 1、2、3 已全部进栈，此时栈顶下面是 2，下一个出栈的只能是 2，不可能是 1。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-024",
+  "kp": "DS·栈与出栈序列",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "3 个不同元素依次进栈，可能的出栈序列共有（　　）种",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "n 个不同元素出栈序列数为 C(2n,n)/(n+1)，n=3 时为 20/4 = 5 种。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-025",
+  "kp": "DS·栈的应用（表达式求值）",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "下列应用中，不需要用到栈的是（　　）",
+  "options": [
+   "括号匹配",
+   "表达式求值",
+   "递归调用",
+   "图的广度优先搜索"
+  ],
+  "answer": [
+   3
+  ],
+  "analysis": "图的广度优先搜索使用队列；括号匹配、表达式求值、递归调用都要使用栈。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-026",
+  "kp": "DS·队列与循环队列",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "循环队列判断队空的条件是（　　）",
+  "options": [
+   "front == rear",
+   "(rear + 1) % MaxSize == front",
+   "rear == 0",
+   "front == 0"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "循环队列中 front == rear 表示队空；为了区分队满，通常多留一个空位。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-027",
+  "kp": "DS·队列与循环队列",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "循环队列判断队满的条件是（多留一个空位）（　　）",
+  "options": [
+   "front == rear",
+   "(rear + 1) % MaxSize == front",
+   "rear == MaxSize - 1",
+   "front == rear + 1"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "队尾 rear 再走一步就到队头 front 时，认为队满，即 (rear + 1) % MaxSize == front。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-028",
+  "kp": "DS·队列与循环队列",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "循环队列中元素个数（队长）的计算公式是（　　）",
+  "options": [
+   "rear - front",
+   "(rear - front + MaxSize) % MaxSize",
+   "(front - rear + MaxSize) % MaxSize",
+   "rear + front"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "队长 = (rear - front + MaxSize) % MaxSize；加 MaxSize 是为了防止 rear < front 时出现负数。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-029",
+  "kp": "DS·栈与出栈序列",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面是顺序栈的进栈和出栈函数（top 初值为 -1，空栈条件为 top==-1）。请把 ①～③ 处补充完整。\n#define MaxSize 100\ntypedef struct {\nint data[MaxSize];\nint top;\n} SqStack;\nint push(SqStack *S, int x) {\nif (S->top == ①______) return 0;          // 栈满\nS->data[②______] = x;                     // 先移动栈顶，再放元素\nreturn 1;\n}\nint pop(SqStack *S, int *x) {\nif (S->top == -1) return 0;               // 栈空\n*x = S->data[③______];                    // 先取元素，再移动栈顶\nreturn 1;\n}",
+  "options": null,
+  "answer": [
+   "MaxSize - 1",
+   "++S->top",
+   "S->top--"
+  ],
+  "analysis": "顺序栈下标范围是 0～MaxSize-1，top==MaxSize-1 时栈满。进栈要 top 先加 1 再放元素，即 S[++top]=x；出栈要先取 S[top] 再让 top 减 1，即 x=S[top--]。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-030",
+  "kp": "DS·队列与循环队列",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面是循环队列的入队、出队和求队长函数（采用“多留一个空位”判断队满）。请把 ①～③ 处补充完整。\n#define MaxSize 10\ntypedef struct {\nint data[MaxSize];\nint front, rear;\n} SqQueue;\nint enqueue(SqQueue *Q, int x) {\nif ((Q->rear + 1) % MaxSize == ①______) return 0;   // 队满\nQ->data[Q->rear] = x;\nQ->rear = (Q->rear + 1) % MaxSize;\nreturn 1;\n}\nint dequeue(SqQueue *Q, int *x) {\nif (Q->front == ②______) return 0;                  // 队空\n*x = Q->data[Q->front];\nQ->front = (Q->front + 1) % MaxSize;\nreturn 1;\n}\nint queue_length(SqQueue *Q) {\nreturn (Q->rear - Q->front + ③______) % MaxSize;    // 队长\n}",
+  "options": null,
+  "answer": [
+   "Q->front",
+   "Q->rear",
+   "MaxSize"
+  ],
+  "analysis": "循环队列少用一个单元来区分队空、队满：front==rear 时队空；(rear+1)%MaxSize==front 时队满。入队放在 rear 处再让 rear 后移，出队取 front 处再让 front 后移；队长=(rear-front+MaxSize)%MaxSize。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-031",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "散列表（哈希表）的基本思想是（　　）",
+  "options": [
+   "通过关键字与存储位置之间的函数关系直接计算地址",
+   "把关键字按大小排列后折半查找",
+   "把关键字逐个比较查找",
+   "用链表把关键字按顺序连接"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "散列表通过散列函数 H(key) 由关键字直接算出存储地址，理想情况下查找时间复杂度为 O(1)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-032",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "采用除留余数法 H(k) = k mod p 时，p 一般取（　　）",
+  "options": [
+   "任意正整数",
+   "不大于表长的最大质数",
+   "表长的 2 倍",
+   "大于表长的最小奇数"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "p 通常取不大于表长的最大质数，这样散列结果分布较均匀、冲突较少。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-033",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "在散列表中，若两个不同的关键字经过散列函数计算得到相同的地址，则称它们（　　）",
+  "options": [
+   "同义词",
+   "同构体",
+   "等价类",
+   "同余数"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "不同关键字得到同一散列地址的现象称为冲突，这些关键字互称为同义词。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-034",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "线性探测法解决冲突时，探测增量 di 通常取（　　）",
+  "options": [
+   "1，2，3，4，……",
+   "1，-1，4，-4，……",
+   "1，2，4，8，……",
+   "0，1，2，3，……"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "线性探测法依次探测 H+1、H+2、H+3……直到找到空位，简单但容易产生堆积。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-035",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "二次探测法解决冲突时，探测增量 di 通常取（　　）",
+  "options": [
+   "1，2，3，4，……",
+   "1，-1，4，-4，9，-9，……",
+   "1，2，4，8，……",
+   "0，1，2，3，……"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "二次探测法的探测序列是 1^2，-1^2，2^2，-2^2，……，即 1，-1，4，-4，9，-9，……，可以减轻堆积。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-036",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "链地址法（拉链法）处理冲突的基本做法是（　　）",
+  "options": [
+   "将所有同义词结点链接在同一个单链表中",
+   "把冲突的关键字直接丢弃",
+   "把关键字重新排序",
+   "把散列表改成顺序表"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "链地址法把散列地址相同的所有关键字放在一个单链表里，散列表中存各链表的头指针。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-037",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "散列表的装填因子 α 定义为（　　）",
+  "options": [
+   "表长与元素个数之比",
+   "表中已装元素个数与表长之比",
+   "冲突次数与查找次数之比",
+   "散列函数与表长之比"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "α = n / m，其中 n 为表中已装入的元素个数，m 为散列表的表长。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-038",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "散列表的平均查找长度 ASL 是指（　　）",
+  "options": [
+   "查找成功时平均需要比较的关键字次数",
+   "散列表的长度",
+   "冲突关键字的个数",
+   "散列函数的计算结果"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "ASL 是把每个元素的查找比较次数相加再除以元素个数，反映平均查找代价。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-039",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的程序用除留余数法和线性探测法实现散列表的插入、查找，并计算装填因子（表长为 M，0 表示空位）。请把 ①～③ 处补充完整。\n#define M 11\nint table[M];                          // 初值全为 0，0 表示空位\nvoid insert(int key) {\nint pos = ①______;                 // 散列函数 H(key)\nwhile (table[pos] != 0)            // 位置被占用，发生冲突\npos = (②______) % M;           // 线性探测\ntable[pos] = key;\n}\nint search(int key) {\nint pos = key % M;\nwhile (table[pos] != 0) {\nif (table[pos] == key) return 1;\npos = (pos + 1) % M;\n}\nreturn 0;                          // 遇到空位：查找失败\n}\ndouble load_factor(int n) {\nreturn ③______;                    // 装填因子 = n / M\n}",
+  "options": null,
+  "answer": [
+   "key % M",
+   "pos + 1",
+   "(double)n / M"
+  ],
+  "analysis": "除留余数法 H(key)=key%M；发生冲突时线性探测依次检查 (pos+1)%M、(pos+2)%M……直到找到空位。装填因子 α=已装元素个数 n / 表长 M，计算时先把 n 转成 double，避免整数除法。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-040",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的程序用链地址法（拉链法）处理冲突。请把 ①～③ 处补充完整。\n#define M 11\ntypedef struct Node {\nint key;\nstruct Node *next;\n} Node;\nNode *bucket[M];                       // M 条单链表的表头\nvoid insert(int key) {\nint h = key % M;\nNode *s = (Node *)malloc(sizeof(Node));\ns->key = key;\ns->next = ①______;                 // 头插到第 h 号桶\n②______ = s;\n}\nint search(int key) {\nint h = key % M;\nfor (Node *p = bucket[h]; p != NULL; p = ③______)\nif (p->key == key) return 1;\nreturn 0;\n}",
+  "options": null,
+  "answer": [
+   "bucket[h]",
+   "bucket[h]",
+   "p->next"
+  ],
+  "analysis": "第 h 号桶是一条单链表的表头，所有散列地址为 h 的同义词都插到这条链上。插入用头插法：s->next=bucket[h]; bucket[h]=s；查找时沿 next 逐个比较。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-041",
+  "kp": "DS·二叉树性质",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "树中一个结点的度是指（　　）",
+  "options": [
+   "该结点拥有的子树（孩子）个数",
+   "该结点所在的层次",
+   "该结点到根的路径长度",
+   "该结点的祖先个数"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "结点的度是它拥有的孩子（子树）个数，度为 0 的结点称为叶子。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-042",
+  "kp": "DS·二叉树性质",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "一棵二叉树中有 5 个度为 2 的结点，则它的叶子结点数为（　　）",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "叶子结点数 n0 = n2 + 1 = 5 + 1 = 6。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-043",
+  "kp": "DS·二叉树性质",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "一棵完全二叉树共有 20 个结点，则它的深度为（　　）",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "20"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "深度 = floor(log2 n) + 1 = floor(log2 20) + 1 = 4 + 1 = 5。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-044",
+  "kp": "DS·二叉树性质",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "完全二叉树按层编号（根为 1），编号为 5 的结点的双亲、左孩子、右孩子编号分别是（　　）",
+  "options": [
+   "2，10，11",
+   "2，9，10",
+   "3，10，11",
+   "2，10，12"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "结点 i 的双亲为 floor(i/2)，左孩子为 2i，右孩子为 2i+1；i=5 得 2、10、11。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-045",
+  "kp": "DS·二叉树性质",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "在一棵有 n 个结点的二叉链表中，空指针域的个数为（　　）",
+  "options": [
+   "n-1",
+   "n",
+   "n+1",
+   "2n"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "共有 2n 个指针域，其中 n-1 个指向孩子，空指针数 = 2n - (n-1) = n+1。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-046",
+  "kp": "DS·二叉树遍历",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "同一棵二叉树（A 为根，B 为左孩子，C 为右孩子），其后序遍历序列是（　　）",
+  "options": [
+   "ABC",
+   "BAC",
+   "BCA",
+   "CBA"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "后序遍历顺序为“左—右—根”，即 B、C、A。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-047",
+  "kp": "DS·二叉树遍历",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "已知一棵二叉树的先序序列为 ABDECF，中序序列为 DBEAFC，则它的后序序列为（　　）",
+  "options": [
+   "DEBFCA",
+   "DEBCFA",
+   "DBEFCA",
+   "FCDEBA"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "先序第一个 A 是根；中序中 A 左边 D、B、E 为左子树，右边 F、C 为右子树；递归得后序 D、E、B、F、C、A。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-048",
+  "kp": "DS·树形结构基本概念",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "将树转换为二叉树通常采用的方法是（　　）",
+  "options": [
+   "左孩子右兄弟表示法",
+   "先序加中序法",
+   "按层编号法",
+   "二叉链表法"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "“左孩子右兄弟”：左指针指向第一个孩子，右指针指向下一个兄弟。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-049",
+  "kp": "DS·二叉树性质",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数统计二叉树中叶子结点的个数。请把 ①～③ 处补充完整。\ntypedef struct BTNode {\nchar data;\nstruct BTNode *lchild, *rchild;\n} BTNode;\nint count_leaf(BTNode *T) {\nif (T == ①______) return 0;                          // 空树\nif (T->lchild == NULL && ②______ == NULL) return 1; // 左右都空：叶子\nreturn count_leaf(T->lchild) + ③______;\n}",
+  "options": null,
+  "answer": [
+   "NULL",
+   "T->rchild",
+   "count_leaf(T->rchild)"
+  ],
+  "analysis": "空树返回 0；左、右孩子都为空时是叶子，返回 1；否则叶子数等于左子树的叶子数加右子树的叶子数，所以递归调用 count_leaf(T->rchild)。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-050",
+  "kp": "DS·二叉树性质",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数求二叉树的深度（空树深度记为 0）。请把 ①～③ 处补充完整。\nint depth(BTNode *T) {\nif (T == NULL) return 0;\nint L = depth(T->lchild);          // 左子树深度\nint R = depth(①______);            // 右子树深度\nreturn (L > R ? ②______ : R) + ③______;\n}",
+  "options": null,
+  "answer": [
+   "T->rchild",
+   "L",
+   "1"
+  ],
+  "analysis": "二叉树的深度等于左、右子树深度的较大值加 1；空树深度为 0。因此先递归求右子树深度 depth(T->rchild)，较大值取 L 或 R，最后加 1。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-051",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "在二叉检索树中，若左子树非空，则左子树上所有结点的关键字都（　　）根结点的关键字",
+  "options": [
+   "小于",
+   "大于",
+   "等于",
+   "无限制"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "二叉检索树（二叉排序树）规定：左子树所有关键字小于根，右子树所有关键字大于根。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-052",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "对二叉检索树进行（　　）遍历，可以得到按关键字递增的有序序列",
+  "options": [
+   "先序",
+   "中序",
+   "后序",
+   "层序"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "中序遍历按“左—根—右”访问，恰好是从小到大的顺序。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-053",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "向二叉检索树中插入新结点时，新结点总是（　　）",
+  "options": [
+   "作为叶子结点插入",
+   "作为根结点插入",
+   "替换某个已有结点",
+   "插入到任意位置"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "按查找路径一直走到空指针处，把新结点作为该位置的叶子插入。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-054",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "删除二叉检索树中的叶子结点时，应（　　）",
+  "options": [
+   "直接删除，并把其双亲的相应指针置空",
+   "用中序前驱代替它的值",
+   "用中序后继代替它的值",
+   "不能删除"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "叶子结点没有孩子，直接删除并把双亲的相关指针置空即可。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-055",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "删除的结点只有一个孩子时，正确的处理方法是（　　）",
+  "options": [
+   "用其孩子结点顶替它的位置",
+   "直接删除，不管孩子",
+   "把它变成叶子结点",
+   "用根结点顶替"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "让该结点的孩子直接接替它原来的位置，即用孩子顶替。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-056",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "删除的结点有两个孩子时，可以（　　）来替换它的值",
+  "options": [
+   "用中序前驱（左子树中最大结点）或中序后继（右子树中最小结点）",
+   "用根结点",
+   "用左孩子",
+   "用右孩子"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "用中序前驱或中序后继的关键字替换该结点的值，再删除那个前驱或后继结点。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-057",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "二叉检索树的查找效率主要取决于（　　）",
+  "options": [
+   "树的形态（高度）",
+   "结点个数",
+   "关键字的大小",
+   "遍历方式"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "比较次数与树高有关：形态均匀时约为 O(log2 n)，退化成单支树时为 O(n)。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-058",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "含有 n 个结点的二叉检索树，最坏情况下的查找时间复杂度为（　　）",
+  "options": [
+   "O(log2 n)",
+   "O(n)",
+   "O(n log2 n)",
+   "O(1)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "当二叉检索树退化为单支树时，树高为 n，查找最坏需要比较 n 次，为 O(n)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-059",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数在二叉检索树 T 中查找关键字 k，找到返回结点指针，找不到返回 NULL。请把 ①～③ 处补充完整。\ntypedef struct BSTNode {\nint key;\nstruct BSTNode *lchild, *rchild;\n} BSTNode;\nBSTNode *search(BSTNode *T, int k) {\nwhile (T != NULL && T->key != k) {\nif (k < T->key)\nT = ①______;              // 小往左\nelse\nT = ②______;              // 大往右\n}\nreturn ③______;                  // 找到或走到空\n}",
+  "options": null,
+  "answer": [
+   "T->lchild",
+   "T->rchild",
+   "T"
+  ],
+  "analysis": "二叉检索树左子树的关键字都小于根，右子树的关键字都大于根。k 小于当前结点关键字就往左孩子找，大于就往右孩子找；循环结束时 T 要么指向找到的结点，要么为 NULL（查找失败），直接返回 T。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-060",
+  "kp": "DS·AVL树与查找",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数向二叉检索树 T 中插入关键字 k（假设树中无重复关键字）。请把 ①～③ 处补充完整。\nBSTNode *insert(BSTNode *T, int k) {\nif (T == NULL) {\nBSTNode *s = (BSTNode *)malloc(sizeof(BSTNode));\ns->key = k;\ns->lchild = s->rchild = ①______;\nreturn s;\n}\nif (k < T->key)\nT->lchild = ②______;          // 插到左子树\nelse if (k > T->key)\nT->rchild = insert(T->rchild, k);\nreturn ③______;                  // 返回子树根\n}",
+  "options": null,
+  "answer": [
+   "NULL",
+   "insert(T->lchild, k)",
+   "T"
+  ],
+  "analysis": "新结点一定插在空位置上，所以新结点的左右指针先置 NULL；k 小于当前结点就递归插入左子树，并把结果接回 T->lchild；最后返回当前子树的根 T。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-061",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "一棵树的带权路径长度 WPL 是指（　　）",
+  "options": [
+   "树中所有叶子结点的权值与其到根结点的路径长度乘积之和",
+   "所有结点的权值之和",
+   "叶子结点的权值之和",
+   "所有边权之和"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "WPL = Σ（叶子结点的权值 × 该叶子到根的路径长度）。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-062",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Huffman 树（最优二叉树）是（　　）的二叉树",
+  "options": [
+   "带权路径长度 WPL 最小",
+   "深度最小",
+   "结点数最少",
+   "路径长度最大"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "在给定叶子权值的所有二叉树中，WPL 最小的二叉树称为 Huffman 树或最优二叉树。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-063",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "构造 Huffman 树时，每次从森林中选取（　　）合并",
+  "options": [
+   "权值最小的两棵树",
+   "权值最大的两棵树",
+   "深度最大的两棵树",
+   "任意两棵树"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "每次选权值最小的两棵树合并，新树根的权值为两者之和，重复 n-1 次。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-064",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "n 个叶子结点的 Huffman 树共有（　　）个结点",
+  "options": [
+   "2n-1",
+   "2n",
+   "2n+1",
+   "n"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "每次合并两棵树得到一个新结点，共合并 n-1 次，总结点数 = n + (n-1) = 2n-1。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-065",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Huffman 编码中，从根到叶子的路径上约定左分支为 0、右分支为 1，则每个字符的编码是（　　）",
+  "options": [
+   "该路径上分支标号组成的 0/1 序列",
+   "该叶子的权值",
+   "该叶子到根的路径长度",
+   "从叶子到根反序排列的 0/1 序列"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "从根出发走到该字符对应的叶子，依次记下左 0 右 1，就得到它的 Huffman 编码。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-066",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Huffman 编码中，出现频率越高的字符，其编码（　　）",
+  "options": [
+   "越短",
+   "越长",
+   "不变",
+   "与其他字符相同"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "出现频率高的字符权值大，在 Huffman 树中离根更近，路径短，编码也就更短。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-067",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "任意一个字符的编码都不是另一个字符编码的前缀，这种编码称为（　　）",
+  "options": [
+   "前缀编码",
+   "等长编码",
+   "顺序编码",
+   "二进制编码"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Huffman 编码就是前缀编码，解码时不会产生歧义，不需要分隔符。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-068",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "权值集合为 {2, 3, 4}，构造 Huffman 树，其 WPL 为（　　）",
+  "options": [
+   "12",
+   "14",
+   "16",
+   "24"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "WPL = 4×1 + 2×2 + 3×2 = 4 + 4 + 6 = 14（合并过程 2+3=5，5+4=9）。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-069",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数求二叉树的带权路径长度 WPL（叶子结点带权 weight）。请把 ①～③ 处补充完整。\ntypedef struct HTNode {\nchar data;\nint weight;\nstruct HTNode *lchild, *rchild;\n} HTNode;\nint WPL(HTNode *T, int depth) {\nif (T == NULL) return 0;\nif (T->lchild == NULL && T->rchild == NULL)      // 叶子\nreturn T->weight * ①______;\nreturn WPL(T->lchild, depth + 1) + WPL(②______, ③______);\n}",
+  "options": null,
+  "answer": [
+   "depth",
+   "T->rchild",
+   "depth + 1"
+  ],
+  "analysis": "WPL 等于每个叶子的权乘以其到根的路径长度（这里 depth 是从根到该结点的边数）。到叶子时返回 weight*depth；非叶子则递归求左、右子树，每往下一层 depth 加 1。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-070",
+  "kp": "DS·哈夫曼树与带权路径长度",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数从 Huffman 树根出发，按“左 0 右 1”得到各字符的编码（code 数组存路径上的 0/1，len 为当前编码长度）。请把 ①～③ 处补充完整。\nvoid get_code(HTNode *T, char code[], int len) {\nif (T == NULL) return;\nif (T->lchild == NULL && T->rchild == NULL) {   // 叶子\ncode[len] = '\\0';\nprintf(\"%c: %s\\n\", T->data, code);\nreturn;\n}\ncode[len] = '0';\nget_code(T->lchild, code, ①______);            // 往左走\ncode[len] = '1';\nget_code(②______, code, ③______);              // 往右走\n}",
+  "options": null,
+  "answer": [
+   "len + 1",
+   "T->rchild",
+   "len + 1"
+  ],
+  "analysis": "向左子树走时路径位是 0，向右子树走时路径位是 1；每走一步编码长度加 1，所以递归调用时传 len+1。到达叶子时在 code[len] 处补结束符并输出，得到该字符的 Huffman 编码。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-071",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "含有 4 个顶点的无向完全图的边数为（　　）",
+  "options": [
+   "4",
+   "6",
+   "8",
+   "12"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "n 个顶点的无向完全图有 n(n-1)/2 条边，4×3/2 = 6。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-072",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "无向图中所有顶点的度数之和等于（　　）",
+  "options": [
+   "边数 e",
+   "2e",
+   "e/2",
+   "n+e"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "每条无向边对两个端点的度数各贡献 1，因此所有顶点的度数之和等于边数的 2 倍。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-073",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "包含图中全部顶点的一个极小连通子图称为（　　）",
+  "options": [
+   "生成树",
+   "连通分量",
+   "子图",
+   "路径"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "连通图的生成树是包含全部顶点、边数为 n-1 的极小连通子图。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-074",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "n 个顶点的连通图的生成树含有（　　）条边",
+  "options": [
+   "n-1",
+   "n",
+   "n+1",
+   "2n"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "生成树包含 n 个顶点且连通无回路，边数必为 n-1。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-075",
+  "kp": "DS·图的邻接矩阵",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "无向图的邻接矩阵一定是（　　）",
+  "options": [
+   "对称矩阵",
+   "对角矩阵",
+   "稀疏矩阵",
+   "单位矩阵"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "无向图中边 (i, j) 与 (j, i) 相同，因此邻接矩阵关于主对角线对称。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-076",
+  "kp": "DS·图的邻接矩阵",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "下列图的存储方式中，适合存储稀疏图的是（　　）",
+  "options": [
+   "邻接矩阵",
+   "邻接表",
+   "顺序表",
+   "散列表"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "邻接表只存储实际存在的边，空间为 O(n+e)，适合边数远少于 n^2 的稀疏图。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-077",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "图的深度优先搜索通常借助（　　）实现",
+  "options": [
+   "栈（或递归）",
+   "队列",
+   "散列表",
+   "数组"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "DFS 一条路走到黑，走不通就回溯，正好符合栈的后进先出特性（可用递归实现）。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-078",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "图的广度优先搜索通常借助（　　）实现",
+  "options": [
+   "栈（或递归）",
+   "队列",
+   "散列表",
+   "数组"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "BFS 按层访问，先访问的先扩展，符合队列先进先出的特性。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-079",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数在邻接矩阵 G 上从顶点 u 出发做深度优先遍历（DFS）。请把 ①～③ 处补充完整。\n#define N 100\nvoid DFS(int G[][N], int n, int u, int visited[]) {\nvisited[u] = ①______;             // 给 u 打勾\nprintf(\"%d \", u);\nfor (int v = 0; v < n; v++)\nif (G[u][v] != 0 && ②______)  // 有边且未访问\nDFS(G, n, ③______, visited);\n}",
+  "options": null,
+  "answer": [
+   "1",
+   "!visited[v]",
+   "v"
+  ],
+  "analysis": "访问一个顶点后立刻把 visited[u] 置 1，避免重复访问；沿邻接矩阵第 u 行找所有有边的顶点 v，若 v 未访问就递归从 v 继续深搜。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-080",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数在邻接矩阵 G 上从顶点 s 出发做广度优先遍历（BFS），用数组 q 充当队列。请把 ①～③ 处补充完整。\n#define N 100\nvoid BFS(int G[][N], int n, int s, int visited[]) {\nint q[N], front = 0, rear = 0;\nvisited[s] = 1;\nq[rear++] = s;\nwhile (front < ①______) {\nint u = q[front++];            // 出队\nprintf(\"%d \", u);\nfor (int v = 0; v < n; v++)\nif (G[u][v] != 0 && ②______) {  // 有边且未访问\n③______;                    // 给 v 打勾\nq[rear++] = v;              // v 入队\n}\n}\n}",
+  "options": null,
+  "answer": [
+   "rear",
+   "!visited[v]",
+   "visited[v] = 1"
+  ],
+  "analysis": "队列非空（front < rear）时循环：出队一个顶点 u 并访问，再把它所有相邻且未访问的顶点 v 的 visited 置 1 后入队。每个顶点最多入队一次；邻接矩阵上 BFS 的时间复杂度为 O(n^2)。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-081",
+  "kp": "DS·最小生成树",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "连通网的最小生成树是指（　　）",
+  "options": [
+   "边权值之和最小的生成树",
+   "边数最少的生成树",
+   "顶点数最少的生成树",
+   "深度最小的树"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "在连通网的所有生成树中，各边权值之和最小的那棵生成树称为最小生成树。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-082",
+  "kp": "DS·最小生成树",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Kruskal 算法每次从剩余边中选取（　　）的边",
+  "options": [
+   "权值最小",
+   "权值最大",
+   "任意",
+   "与已选边相连"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Kruskal 先把所有边按权值从小到大排序，再依次挑选权值最小且不构成回路的边。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-083",
+  "kp": "DS·最小生成树",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Prim 算法每次选择的是（　　）的边",
+  "options": [
+   "连接已选顶点集合 U 与未选顶点集合 V-U 中权值最小",
+   "整个图中权值最小",
+   "连接两个未选顶点",
+   "连接两个已选顶点"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Prim 从某个顶点出发，每次选择连接 U 与 V-U 的权值最小的边，把新顶点并入 U。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-084",
+  "kp": "DS·最小生成树",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Prim 算法的时间复杂度为（　　）",
+  "options": [
+   "O(n^2)",
+   "O(e log2 e)",
+   "O(n+e)",
+   "O(e)"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Prim 算法以顶点为单位扩展，时间复杂度为 O(n^2)，适合稠密图。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-085",
+  "kp": "DS·最小生成树",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Kruskal 算法的时间复杂度为（　　）",
+  "options": [
+   "O(n^2)",
+   "O(e log2 e)",
+   "O(n)",
+   "O(e)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Kruskal 的主要开销在于对 e 条边排序，时间复杂度为 O(e log2 e)，适合稀疏图。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-086",
+  "kp": "DS·最短路径",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Dijkstra 算法用于求（　　）",
+  "options": [
+   "单源最短路径",
+   "所有顶点对之间的最短路径",
+   "最小生成树",
+   "拓扑序列"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Dijkstra 算法求的是从某一源点到其余各顶点的最短路径（单源最短路径）。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-087",
+  "kp": "DS·最短路径",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Dijkstra 算法要求图中的边权（　　）",
+  "options": [
+   "不能为负数",
+   "必须为 0",
+   "必须相等",
+   "必须为整数"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "Dijkstra 基于贪心策略，若存在负权边，已确定的最短距离可能被推翻，因此要求边权非负。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-088",
+  "kp": "DS·最短路径",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "Dijkstra 算法每一轮从未确定的顶点中选取（　　）的顶点加入集合 S",
+  "options": [
+   "dist 值最小",
+   "dist 值最大",
+   "编号最小",
+   "入度最小"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "每轮选当前距离值 dist 最小的未确定顶点加入 S，然后用它去松弛（更新）其他顶点的距离。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-089",
+  "kp": "DS·最小生成树",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数用 Prim 算法求连通网的最小生成树边权之和（邻接矩阵 G 存放各边权值，从顶点 0 开始）。请把 ①～③ 处补充完整。\n#define N 100\n#define INF 32767\nint prim(int G[][N], int n) {\nint lowcost[N], visited[N] = {0};\nint total = 0;\nfor (int i = 0; i < n; i++) lowcost[i] = G[0][i];\nvisited[0] = 1;\nfor (int k = 1; k < n; k++) {            // 选 n-1 条边\nint min = INF, u = -1;\nfor (int i = 0; i < n; i++)\nif (!visited[i] && lowcost[i] < min) {\nmin = lowcost[i];\n①______ = i;                 // 记下选中的顶点\n}\nvisited[u] = 1;\ntotal += ②______;                  // 累加选中的边权\nfor (int i = 0; i < n; i++)         // 更新 U 到 U 外的距离\nif (!visited[i] && G[u][i] < lowcost[i])\nlowcost[i] = ③______;\n}\nreturn total;\n}",
+  "options": null,
+  "answer": [
+   "u",
+   "min",
+   "G[u][i]"
+  ],
+  "analysis": "Prim 算法每轮在未选顶点中挑 lowcost 最小者 u（对应从已选集合到 U 外的最短边），把 u 加入已选集合，边权和累加 min；再用 u 到各未选顶点的边权 G[u][i] 更新 lowcost。共做 n-1 轮。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-090",
+  "kp": "DS·最短路径",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数用 Dijkstra 算法求源点 s 到其余各点的最短路径长度（邻接矩阵 G，INF 表示不连通）。请把 ①～③ 处补充完整。\n#define N 100\n#define INF 32767\nvoid dijkstra(int G[][N], int n, int s, int dist[]) {\nint done[N] = {0};\nfor (int i = 0; i < n; i++) dist[i] = G[s][i];\ndist[s] = 0;\ndone[s] = 1;\nfor (int k = 1; k < ①______; k++) {         // 再做 n-1 轮\nint u = -1;\nfor (int i = 0; i < n; i++)             // 未确定中 dist 最小者\nif (!done[i] && (u == -1 || dist[i] < dist[u]))\nu = i;\ndone[u] = 1;\nfor (int v = 0; v < n; v++)             // 松弛\nif (!done[v] && ②______)\ndist[v] = ③______;\n}\n}",
+  "options": null,
+  "answer": [
+   "n",
+   "dist[u] + G[u][v] < dist[v]",
+   "dist[u] + G[u][v]"
+  ],
+  "analysis": "源点 s 已确定，其余 n-1 个顶点逐轮确定。每轮从未确定的顶点中选 dist 最小的 u；再对每个未确定的顶点 v 检查经过 u 是否更短（dist[u]+G[u][v]<dist[v]），是则更新 dist[v]。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-091",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "有向无回路图（DAG）是指（　　）",
+  "options": [
+   "不含回路的有向图",
+   "不含边的图",
+   "无向图",
+   "含环的有向图"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "DAG 是 Directed Acyclic Graph 的缩写，指不含回路的有向图。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-092",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "在 AOV 网中，顶点表示（　　）",
+  "options": [
+   "活动",
+   "活动之间的先后关系",
+   "权值",
+   "路径"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "AOV 网是用顶点表示活动、用有向弧表示活动之间先后关系的有向无回路图。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-093",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "在 AOV 网中，有向弧 <u, v> 表示（　　）",
+  "options": [
+   "活动 u 必须先于活动 v 进行",
+   "活动 u 和 v 同时进行",
+   "u 是 v 的权值",
+   "活动 v 必须先于活动 u 进行"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "弧 <u, v> 表示活动 u 是活动 v 的前提，即 u 必须先于 v 完成。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-094",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "拓扑排序中，每次被选中输出的顶点是（　　）",
+  "options": [
+   "入度为 0 的顶点",
+   "出度为 0 的顶点",
+   "度最大的顶点",
+   "入度为 1 的顶点"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "入度为 0 表示没有顶点指向它，即它没有必须排在它前面的活动，可以优先输出。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-095",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "拓扑排序输出一个顶点后，需要做的操作是（　　）",
+  "options": [
+   "删除该顶点及其所有出边，并把相关顶点的入度减 1",
+   "删除该顶点的所有入边",
+   "把相关顶点入度加 1",
+   "什么都不用做"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "输出顶点后，删去它发出的所有弧，并将弧头的入度减 1，使新的入度 0 顶点暴露出来。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-096",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "对有向图进行拓扑排序，若输出的顶点数少于 n，则说明（　　）",
+  "options": [
+   "图中存在回路",
+   "图是连通图",
+   "图是 DAG",
+   "图没有顶点"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "如果输出完所有入度为 0 的顶点后仍有顶点剩余，说明剩余顶点相互制约，图中存在回路。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-097",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "关于拓扑序列，下列说法正确的是（　　）",
+  "options": [
+   "同一时刻有多个入度为 0 的顶点时，拓扑序列可能不唯一",
+   "任何有向图的拓扑序列都唯一",
+   "拓扑序列只能用深度优先搜索求",
+   "DAG 的拓扑序列一定唯一"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "当某一步存在多个入度为 0 的顶点时，选择不同的顶点会得到不同的拓扑序列。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-098",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "拓扑排序算法的时间复杂度为（　　）",
+  "options": [
+   "O(n)",
+   "O(n+e)",
+   "O(n^2)",
+   "O(e log2 e)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "每个顶点和每条弧各被处理一次，时间复杂度为 O(n+e)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-099",
+  "kp": "DS·图的基本概念与连通性",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数用邻接矩阵实现拓扑排序（indeg 为各顶点入度数组），返回输出的顶点个数。请把 ①～③ 处补充完整。\n#define N 100\nint topo(int G[][N], int n, int indeg[]) {\nint q[N], front = 0, rear = 0, count = 0;\nfor (int i = 0; i < n; i++)\nif (①______) q[rear++] = i;         // 入度为 0 的入队\nwhile (front < rear) {\nint u = q[front++];\nprintf(\"%d \", u);\ncount++;\nfor (int v = 0; v < n; v++)\nif (G[u][v] != 0) {              // 存在弧 u→v\nindeg[v]--;\nif (②______) q[rear++] = v;  // v 入度变为 0\n}\n}\nreturn ③______;                         // 若等于 n 则无环\n}",
+  "options": null,
+  "answer": [
+   "indeg[i] == 0",
+   "indeg[v] == 0",
+   "count"
+  ],
+  "analysis": "先把所有入度为 0 的顶点入队；每次出队一个顶点 u 输出，并删掉 u 的所有出边（邻点 v 的入度减 1）；当 v 的入度变成 0 时入队。最后返回输出顶点数 count，若 count 等于 n 说明图无环，否则有环。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-100",
+  "kp": "DS·图的邻接矩阵",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数用邻接表实现拓扑排序（indeg 为各顶点入度，已事先统计好；stack 用作栈）。请把 ①～③ 处补充完整。\n#define N 100\ntypedef struct ArcNode {\nint adjvex;\nstruct ArcNode *nextarc;\n} ArcNode;\ntypedef struct VNode {\nint data;\nArcNode *firstarc;\n} VNode;\nint topo_list(VNode G[], int n, int indeg[]) {\nint stack[N], top = 0, count = 0;\nfor (int i = 0; i < n; i++)\nif (indeg[i] == 0) stack[top++] = i;\nwhile (top > 0) {\nint u = stack[--top];\ncount++;\nfor (ArcNode *p = G[u].firstarc; p != NULL; p = p->nextarc) {\nint v = p->adjvex;\nindeg[v] = ①______;            // 删掉弧 u→v\nif (②______) stack[top++] = v;  // v 入度变为 0\n}\n}\nreturn ③______;                        // 等于 n 说明排序成功\n}",
+  "options": null,
+  "answer": [
+   "indeg[v] - 1",
+   "indeg[v] == 0",
+   "count"
+  ],
+  "analysis": "邻接表存的是每个顶点的出边。输出 u 后，沿 G[u].firstarc 遍历它发出的每条弧 u→v，把 v 的入度减 1；减到 0 就把 v 入栈。最后返回输出顶点数 count，用来判断是否还有顶点未输出。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-101",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "排序的稳定性是指（　　）",
+  "options": [
+   "关键字相等的元素排序前后相对次序不变",
+   "排序算法的时间复杂度不变",
+   "排序后关键字一定递增",
+   "排序算法不会改变原数组"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "若两个关键字相等的元素在排序前后的相对位置不变，则该排序方法是稳定的。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-102",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "直接插入排序在最坏情况下的时间复杂度为（　　）",
+  "options": [
+   "O(n)",
+   "O(n log2 n)",
+   "O(n^2)",
+   "O(2^n)"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "初始逆序时，第 i 个元素要比较并移动 i-1 次，总次数约为 n^2/2，时间复杂度 O(n^2)。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-103",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "快速排序的平均时间复杂度为（　　）",
+  "options": [
+   "O(n)",
+   "O(n log2 n)",
+   "O(n^2)",
+   "O(log2 n)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "快速排序通过一趟划分把序列分成两部分并递归，平均情况下每次比较均衡，时间复杂度为 O(n log2 n)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-104",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "快速排序的最坏情况发生在（　　）",
+  "options": [
+   "初始序列已按关键字有序（正序或逆序）",
+   "序列随机排列",
+   "数据量很小",
+   "存在较多相等元素"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "当初始序列有序时，取第一个元素为基准，每趟划分只能分出一个元素，递归深度为 n，时间复杂度退化为 O(n^2)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-105",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "简单选择排序的关键字比较次数与初始序列无关，其比较次数为（　　）",
+  "options": [
+   "n",
+   "n(n-1)/2",
+   "n log2 n",
+   "n^2"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "第 i 趟要在剩余 n-i 个元素中选出最小者，需比较 n-i 次，总比较次数 = n(n-1)/2，与初始排列无关。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-106",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "堆排序的时间复杂度和空间复杂度分别为（　　）",
+  "options": [
+   "O(n log2 n)、O(1)",
+   "O(n^2)、O(1)",
+   "O(n log2 n)、O(n)",
+   "O(n)、O(log2 n)"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "堆排序的时间复杂度为 O(n log2 n)，只需要常数个辅助变量，空间复杂度为 O(1)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-107",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "归并排序的时间复杂度和空间复杂度分别为（　　）",
+  "options": [
+   "O(n log2 n)、O(n)",
+   "O(n log2 n)、O(1)",
+   "O(n^2)、O(n)",
+   "O(n)、O(log2 n)"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "归并排序的时间复杂度为 O(n log2 n)，合并时需要与原数组同样大小的辅助数组，空间复杂度为 O(n)。",
+  "difficulty": 1
+ },
+ {
+  "id": "ds110-108",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "single",
+  "stem": "基数排序的基本思想是（　　）",
+  "options": [
+   "按关键字的各位进行分配和收集，从最低位开始（LSD）",
+   "通过比较相邻元素交换排序",
+   "以基准元素划分序列后递归排序",
+   "每次选择最小元素放到前面"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "基数排序不比较关键字大小，而是按个位、十位、百位……依次把元素分配到各桶中再收集，从最低位开始。",
+  "difficulty": 2
+ },
+ {
+  "id": "ds110-109",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数用冒泡排序把数组 a[0..n-1] 按升序排列，并在一趟没有交换时提前结束。请把 ①～④ 处补充完整。\nvoid bubble_sort(int a[], int n) {\nint i, j, flag;\nfor (i = 0; i < n - 1; i++) {\nflag = 0;\nfor (j = 0; j < ①______; j++) {\nif (a[j] > a[j + 1]) {\nint t = a[j];\na[j] = ②______;\na[j + 1] = ③______;\nflag = 1;\n}\n}\nif (④______) break;                   // 一次都没换：已有序\n}\n}",
+  "options": null,
+  "answer": [
+   "n - 1 - i",
+   "a[j + 1]",
+   "t",
+   "flag == 0"
+  ],
+  "analysis": "第 i 趟（i 从 0 起）结束后，最后 i 个元素已经排好，所以本趟只需比较到下标 n-1-i。交换时用临时变量 t 保存 a[j]，然后 a[j]=a[j+1]，a[j+1]=t。如果一趟下来没有任何交换（flag==0），说明序列已有序，可提前结束。",
+  "difficulty": 3
+ },
+ {
+  "id": "ds110-110",
+  "kp": "DS·算法与时间复杂度",
+  "tag": "考纲基础题110题",
+  "type": "blank",
+  "stem": "下面的函数用直接插入排序把数组 a[0..n-1] 按升序排列。请把 ①～③ 处补充完整。\nvoid insertion_sort(int a[], int n) {\nint i, j, t;\nfor (i = 1; i < ①______; i++) {\nt = a[i];                     // 待插入的元素\nj = i - 1;\nwhile (j >= 0 && ②______) {    // 前面比 t 大的右移\na[j + 1] = a[j];\nj--;\n}\na[③______] = t;                // 放进空位\n}\n}",
+  "options": null,
+  "answer": [
+   "n",
+   "a[j] > t",
+   "j + 1"
+  ],
+  "analysis": "从下标 1 开始，依次把 a[i] 插入前面已排好的有序区。while 的条件是 j>=0 且 a[j]>t：只要前一个元素比 t 大，就把它后移一位并让 j 减 1；循环停下时 j+1 就是空位，把 t 放进去。",
+  "difficulty": 3
+ }
+]

@@ -322,6 +322,9 @@ button.active {
 .tag.diff-3 { background: var(--bad-weak); color: var(--bad); border-color: #f8d0d0; }
 .tag.score { background: linear-gradient(135deg, #fff3d6, #ffe6b0); color: #a3600a; border-color: #f6d28a; }
 .tag.paper-tag { background: linear-gradient(135deg, #eaf0ff, #dfe8ff); color: var(--primary-deep); border-color: #c9d7ff; font-weight: 700; }
+/* 疑似有误题目特殊标记：橙红警示标签 + 卡片左侧警示条 */
+.tag.err-tag { background: linear-gradient(135deg, #fff1e6, #ffe0cc); color: #b34700; border-color: #f2b889; font-weight: 800; }
+.q-card.err-card { box-shadow: inset 3px 0 0 #e8712e, var(--sh-1); }
 .q-stem {
   font-size: 16.5px; line-height: 1.8; margin-bottom: 16px;
   white-space: pre-wrap; font-weight: 600; color: var(--text);

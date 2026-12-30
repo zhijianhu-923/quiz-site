@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识点文档 · 考前刷题</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 文档页专属样式（与全局「墨蓝纸感」视觉统一） */
+  /* 全局 .panel 的 overflow:hidden 会创建非滚动裁剪容器，使内部 .toc 的 sticky 失效；
+   * 文档页解除裁剪，让目录相对浏览器视口固定，滑到文档最低端仍可见、便于随时跳转 */
+  .panel { overflow: visible; }
+  .docs-wrap { display: flex; gap: 20px; align-items: flex-start; }
+  .doc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .doc-tab {
+    padding: 7px 17px; border-radius: 999px; border: 1px solid var(--border-strong);
+    font-size: 14px; font-weight: 600; cursor: pointer; background: var(--paper); color: var(--text-soft);
+    user-select: none; box-shadow: var(--sh-1);
+    transition: transform .16s var(--ease), box-shadow .16s, border-color .16s, color .16s, background .16s;
+  }
+  .doc-tab:hover { border-color: var(--primary-2); color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+  .doc-tab.active {
+    background: linear-gradient(135deg, var(--primary-2), var(--primary) 60%, var(--primary-deep));
+    border-color: var(--primary); color: #fff; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(58, 86, 200, .28), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+
+  .toc {
+    flex: 0 0 236px; position: sticky; top: 16px; z-index: 2;
+    background: linear-gradient(180deg, var(--primary-soft), var(--paper));
+    border: 1px solid var(--border); border-radius: var(--r);
+    padding: 14px 12px; max-height: calc(100vh - 40px); overflow-y: auto;
+    box-shadow: var(--sh-1);
+  }
+  .toc::-webkit-scrollbar { width: 5px; }
+  .toc::-webkit-scrollbar-thumb { background: #cfd9ec; border-radius: 5px; }
+  .toc h4 {
+    margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--primary-deep);
+    padding-left: 9px; border-left: 3px solid var(--primary-2);
+  }
+  .toc a {
+    display: block; padding: 7px 10px; font-size: 13px; color: var(--text-soft);
+    text-decoration: none; border-radius: var(--r-sm); line-height: 1.5; cursor: pointer;
+    transition: background .14s, color .14s, padding-left .14s var(--ease);
+  }
+  .toc a:hover { background: #e6ecff; color: var(--primary-deep); padding-left: 14px; }
+  .toc a.l3 { padding-left: 24px; color: var(--muted); font-size: 12.5px; }
+  .toc a.l3:hover { padding-left: 28px; }
+
+  .doc-content {
+    position: relative; overflow: hidden;
+    flex: 1; min-width: 0; background: var(--paper); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 30px 34px; line-height: 1.9; font-size: 15px;
+    box-shadow: var(--sh-2);
+  }
+  .doc-content::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary-deep), var(--primary-2) 55%, var(--accent));
+  }
+  /* 字体统一样式：文档内容所有元素强制共用同一字体栈，杜绝混排字体不一致 */
+  .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4,
+  .doc-content p, .doc-content li, .doc-content td, .doc-content th,
+  .doc-content table, .doc-content div, .doc-content span {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    font-size: 15px; font-weight: normal; letter-spacing: normal;
+  }
+  .doc-content p { margin: 8px 0; white-space: pre-wrap; word-break: break-word; text-align: justify; }
+  .doc-content p.formula { text-align: left; }
+  /* 标题仅通过字号/颜色/加粗区分层级，字体本身保持统一 */
+  .doc-content h2 { font-size: 19px; font-weight: bold; margin: 28px 0 11px; color: var(--primary-deep); }
+  .doc-content h3 { font-size: 16px; font-weight: bold; margin: 22px 0 9px; color: var(--primary); }
+  .doc-content h4 { font-size: 15px; margin: 16px 0 6px; color: var(--muted); }
+  .doc-content h1.doc-title {
+    margin: 0 0 22px; font-size: 24px; font-weight: bold; color: var(--ink);
+    border-bottom: 2px solid var(--primary); padding-bottom: 13px;
+  }
+  .doc-content p.q-num { font-weight: 700; margin-top: 18px; color: var(--text); }
+  .doc-content li { margin: 4px 0; color: var(--muted); }
+  .doc-content ul { margin: 6px 0 12px; padding-left: 22px; }
+  .doc-content table { border-collapse: separate; border-spacing: 0; margin: 12px 0; width: 100%; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+  .doc-content td, .doc-content th { border: 1px solid var(--border); padding: 7px 12px; }
+  .doc-content th { font-weight: bold; background: linear-gradient(180deg, var(--primary-soft), var(--primary-weak)); color: var(--primary-deep); }
+  .doc-content tr:hover td { background: #fafbff; }
+  .doc-code { background: #f4f7fd; border: 1px solid var(--border); border-left: 3px solid var(--primary-2); border-radius: var(--r-sm); padding: 11px 15px; font-family: Consolas, monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 9px 0; }
+  /* 知识点锚点定位：提示条 + 目标块高亮 */
+  .doc-content div.kp-tip {
+    display: inline-block; background: var(--primary-weak); color: var(--primary-deep);
+    border: 1px solid #dfe6ff; font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: 8px; margin: 6px 0 2px;
+  }
+  .doc-content .kp-target {
+    background: #fff7d6; outline: 2px solid #f0b429; border-radius: 6px;
+    padding: 6px 10px; margin-left: -10px; margin-right: -10px;
+  }
+  /* 文档内搜索跳转栏 */
+  .doc-search {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    background: var(--paper); border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+    padding: 7px 10px; box-shadow: var(--sh-1);
+  }
+  .doc-search .ds-icon { font-size: 15px; flex: 0 0 auto; }
+  .doc-search .ds-mode {
+    flex: 0 0 auto; border: 1px solid var(--primary-2); background: var(--primary-weak);
+    color: var(--primary-deep); font-size: 12px; font-weight: 700; border-radius: 999px;
+    padding: 3px 10px; cursor: pointer; white-space: nowrap; user-select: none;
+    transition: background .14s, color .14s, border-color .14s;
+  }
+  .doc-search .ds-mode:hover { background: #e2eaff; }
+  .doc-search.mode-goto .ds-mode { background: linear-gradient(135deg, var(--primary-2), var(--primary)); color: #fff; border-color: var(--primary); }
+  .doc-search .ds-input {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+    font-size: 14px; color: var(--text); font-family: inherit; padding: 3px 2px;
+  }
+  .doc-search .ds-input::placeholder { color: var(--muted); }
+  .doc-search .ds-count { font-size: 12.5px; color: var(--muted); white-space: nowrap; min-width: 56px; text-align: right; }
+  .doc-search .ds-count.has-hit { color: var(--primary); font-weight: 700; }
+  .doc-search .ds-count.no-hit { color: #d64545; font-weight: 700; }
+  .doc-search .ds-btn {
+    flex: 0 0 auto; width: 28px; height: 28px; border: 1px solid var(--border);
+    border-radius: 6px; background: var(--primary-soft); color: var(--primary-deep);
+    font-size: 14px; font-weight: 700; cursor: pointer; line-height: 1;
+    transition: background .14s, border-color .14s, transform .14s;
+  }
+  .doc-search .ds-btn:hover:not(:disabled) { background: #e2eaff; border-color: var(--primary-2); transform: translateY(-1px); }
+  .doc-search .ds-btn:disabled { opacity: .4; cursor: default; }
+  .doc-search .ds-clear { background: transparent; color: var(--muted); }
+  /* 搜索命中块高亮 */
+  .doc-content .search-hit { background: #eef3ff; border-radius: 5px; }
+  .doc-content .search-current {
+    background: #fff2b8; outline: 2px solid #f0b429; border-radius: 6px;
+    padding: 6px 10px; margin-left: -10px; margin-right: -10px;
+  }
+  /* 例题答案高亮：把题干中的【X】/（X）答案标记做成绿色徽章，空答案【 】橙色提示缺失 */
+  .doc-content .doc-ans {
+    display: inline-block; background: linear-gradient(135deg, #e8fbe8, #d4f1d4);
+    color: #1a7a3a; font-weight: 700; padding: 0 6px; margin: 0 1px;
+    border-radius: 5px; border: 1px solid #b6e4b6;
+    box-shadow: 0 1px 2px rgba(26, 122, 58, .12);
+    letter-spacing: .5px;
+  }
+  .doc-content .doc-ans.doc-ans-empty {
+    background: linear-gradient(135deg, #fff3d6, #ffe6b0);
+    color: #b06a00; border-color: #f0d28a;
+  }
+  /* 例题正确选项高亮：仅背景+内描边，不改动 list-style/padding/margin，圆点与文字与其他选项完全对齐 */
+  .doc-content li.doc-opt-correct {
+    background: linear-gradient(135deg, #e8fbe8, #d4f1d4);
+    color: #1a7a3a; font-weight: 700;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #b6e4b6;
+  }
+  /* 填空题/简答题答案行高亮：「答案：/参考答案：」开头整段绿色背景，与选项徽章同色系，不改变段落布局 */
+  .doc-content p.doc-ans-line {
+    background: linear-gradient(135deg, #e8fbe8, #d4f1d4);
+    color: #1a7a3a; font-weight: 600;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #b6e4b6;
+    padding: 4px 10px; margin: 4px 0;
+  }
+  /* 「我的答案」作答区：蓝色系，与绿色「参考答案」区分；段落布局与答案行一致，不造成选项式移位 */
+  .doc-content p.doc-myans-line {
+    background: linear-gradient(135deg, #e8f2ff, #d6e8ff);
+    color: #1a5fa8; font-weight: 600;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #b6d4f6;
+    padding: 4px 10px; margin: 4px 0;
+  }
+  .doc-content p.doc-myans-body {
+    background: linear-gradient(135deg, #f0f7ff, #e3f0ff);
+    color: #24527d;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #d0e4fa;
+    padding: 2px 10px; margin: 2px 0;
+  }
+  .doc-content .doc-code.doc-myans-code {
+    background: linear-gradient(135deg, #f0f7ff, #e3f0ff);
+    border-left-color: #6aa5e8;
+    color: #1e4a82;
+  }
+  @media (max-width: 820px) { .toc { display: none; } .doc-content { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <h1>📖 知识点文档<span id="cur-subject" style="font-size:13px;color:var(--muted);font-weight:normal;margin-left:8px;"></span></h1>
+    <div class="top-stats">
+      <a class="btn-link" href="index.html">← 返回主页</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="panel">
+    <div class="doc-tabs" id="doc-tabs"></div>
+    <div class="doc-search" id="doc-search">
+      <span class="ds-icon">🔍</span>
+      <button type="button" class="ds-mode" id="ds-mode" title="点击切换：查找（Ctrl+F）/ 定位标题（Ctrl+G）">查找</button>
+      <input type="text" id="ds-input" class="ds-input" placeholder="Ctrl+F 查找内容 · Ctrl+G 定位标题，输入关键词自动跳转…" autocomplete="off">
+      <span class="ds-count" id="ds-count"></span>
+      <button type="button" class="ds-btn" id="ds-prev" title="上一处">↑</button>
+      <button type="button" class="ds-btn" id="ds-next" title="下一处">↓</button>
+      <button type="button" class="ds-btn ds-clear" id="ds-clear" title="清空搜索">×</button>
+    </div>
+    <div id="doc-body" class="docs-wrap">
+      <div class="toc" id="toc"><h4>目录</h4></div>
+      <div class="doc-content" id="doc-content"></div>
+    </div>
+  </div>
+</div>
+
+<script src="data/question_bank.js"></script>
+<script src="data/knowledge_docs.js"></script>
+<script src="common.js"></script>
+<script>
+/* $ 与 escapeHtml 由 common.js 提供 */
+
+/* 解析学科参数与知识点锚点参数（doc 文档序号，kp 知识点名——来自首页知识点树的「📄」跳转） */
+const urlParams = new URLSearchParams(location.search);
+const subject = urlParams.get("subject") || "";
+const kpParam = urlParams.get("kp") || "";
+const qParam = urlParams.get("q") || "";
+let startDoc = parseInt(urlParams.get("doc"), 10);
+if (!Number.isInteger(startDoc) || startDoc < 0) startDoc = 0;
+$("cur-subject").textContent = subject || "";
+
+const docsList = (typeof KNOWLEDGE_DOCS !== "undefined" && KNOWLEDGE_DOCS[subject]) || null;
+if (!docsList) {
+  $("doc-body").innerHTML = '<div class="doc-content">未找到学科「' + escapeHtml(subject || "（未指定）") +
+    '」的知识点文档。<br><br><a href="index.html">← 返回主页</a></div>';
+} else {
+  /* 顶部文档切换标签（URL doc 参数指定初始文档，供知识点跳转直达） */
+  let curDoc = Math.min(startDoc, docsList.length - 1);
+  const tabsBox = $("doc-tabs");
+  docsList.forEach((d, i) => {
+    const el = document.createElement("span");
+    el.className = "doc-tab" + (i === curDoc ? " active" : "");
+    el.textContent = d.title;
+    el.onclick = () => {
+      curDoc = i;
+      tabsBox.querySelectorAll(".doc-tab").forEach((t, ti) => t.classList.toggle("active", ti === i));
+      renderDoc(d);
+      const kw = $("ds-input").value;
+      if (kw) runSearch(kw, 0);
+      window.scrollTo({ top: 0 });
+    };
+    tabsBox.appendChild(el);
+  });
+
+  /* 标题判定：返回层级（1=h2 2=h3 3=h4）或 0=普通行 */
+  function headingLevel(line, type) {
+    if (type === "md") {
+      const m = line.match(/^(#{1,4})\s+(.*)/);
+      /* 仅 # 与 ## 作为标题收录目录；###+ 为 PDF 表格/示意图碎片，降级为普通文本 */
+      if (m && m[1].length <= 2) return { lv: m[1].length, text: m[2] };
+      return null;
+    }
+    /* docx 纯文本：一、二、… 为章；（一）（二）… 为节；"1. xxx" 为小节 */
+    let m;
+    if ((m = line.match(/^([一二三四五六七八九十]+)、\s*(.+)$/))) return { lv: 1, text: m[2] ? line : line, full: line };
+    if ((m = line.match(/^（([一二三四五六七八九十]+)）\s*(.*)$/))) return { lv: 2, text: m[2] || line, full: line };
+    if ((m = line.match(/^(\d{1,2})[\.、]\s*(.+)$/))) return { lv: 3, text: m[2], full: line };
+    return null;
+  }
+
+  /* ================= 文档内搜索跳转（查找 / 定位双模式） ================= */
+  let searchBlocks = [];      // 当前文档可搜索块 [{ el, text, isHeading }]
+  let searchHits = [];        // 命中的块下标
+  let searchIdx = -1;         // 当前命中游标
+  let searchMode = "find";    // "find" 全文查找 | "goto" 仅标题定位
+
+  function clearSearch() {
+    searchHits = [];
+    searchIdx = -1;
+    if (typeof searchBlocks.forEach === "function") {
+      searchBlocks.forEach(b => b.el.classList && b.el.classList.remove("search-hit", "search-current"));
+    }
+    const cnt = $("ds-count");
+    if (cnt) { cnt.textContent = ""; cnt.className = "ds-count"; }
+    const prev = $("ds-prev"), next = $("ds-next");
+    if (prev) prev.disabled = true;
+    if (next) next.disabled = true;
+  }
+
+  /* 切换查找/定位模式：查找=全文块，定位=仅目录标题块 */
+  function setSearchMode(mode) {
+    searchMode = mode === "goto" ? "goto" : "find";
+    const bar = $("doc-search"), tag = $("ds-mode"), input = $("ds-input");
+    if (bar) bar.classList.toggle("mode-goto", searchMode === "goto");
+    if (tag) tag.textContent = searchMode === "goto" ? "定位" : "查找";
+    if (input) input.placeholder = searchMode === "goto"
+      ? "定位标题：输入章节关键词，回车跳转…"
+      : "查找内容：输入关键词自动定位，回车下一处…";
+    if (input && input.value) runSearch(input.value, 0);
+  }
+
+  function focusSearch() {
+    const input = $("ds-input");
+    if (input) {
+      if (typeof input.focus === "function") input.focus();
+      if (typeof input.select === "function") input.select();
+    }
+  }
+
+  /* 全局快捷键：Ctrl/⌘+F 查找，Ctrl/⌘+G 定位标题（拦截浏览器默认查找） */
+  function handleShortcut(e) {
+    if (!e || !(e.ctrlKey || e.metaKey)) return false;
+    const k = String(e.key || "").toLowerCase();
+    if (k === "f") {
+      if (typeof e.preventDefault === "function") e.preventDefault();
+      setSearchMode("find");
+      focusSearch();
+      return true;
+    }
+    if (k === "g") {
+      if (typeof e.preventDefault === "function") e.preventDefault();
+      setSearchMode("goto");
+      focusSearch();
+      return true;
+    }
+    return false;
+  }
+  if (typeof document.addEventListener === "function") {
+    document.addEventListener("keydown", handleShortcut);
+  }
+
+  /* 在文档中查找关键词并定位；dir=0 首次匹配，1 下一处，-1 上一处 */
+  function runSearch(keyword, dir) {
+    const kw = String(keyword || "").trim().toLowerCase();
+    const cnt = $("ds-count");
+    const box = $("doc-search");
+    if (box) box.style.display = "flex";
+    if (!kw) { clearSearch(); return; }
+    if (dir === 0) {                       // 关键词变化：重新计算命中集合
+      searchHits = [];
+      searchBlocks.forEach((b, idx) => {
+        if (searchMode === "goto" && !b.isHeading) return;   // 定位模式仅匹配标题
+        if (String(b.text).toLowerCase().includes(kw)) searchHits.push(idx);
+      });
+      searchIdx = searchHits.length ? 0 : -1;
+    } else if (searchHits.length) {        // 上/下一条：循环移动
+      searchIdx = (searchIdx + dir + searchHits.length) % searchHits.length;
+    }
+    /* 更新高亮：全部命中淡底，当前命中强高亮 */
+    searchBlocks.forEach(b => b.el.classList && b.el.classList.remove("search-hit", "search-current"));
+    if (searchHits.length) {
+      searchHits.forEach(idx => searchBlocks[idx].el.classList.add("search-hit"));
+      const cur = searchBlocks[searchHits[searchIdx]].el;
+      cur.classList.add("search-current");
+      if (typeof cur.scrollIntoView === "function") cur.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (cnt) {
+      cnt.textContent = searchHits.length ? (searchIdx + 1) + " / " + searchHits.length : "无匹配";
+      cnt.className = "ds-count " + (searchHits.length ? "has-hit" : "no-hit");
+    }
+    const prev = $("ds-prev"), next = $("ds-next");
+    const has = searchHits.length > 1;
+    if (prev) prev.disabled = !has;
+    if (next) next.disabled = !has;
+  }
+
+  /* 例题答案高亮：输入已 escapeHtml 的安全字符串，把【X】/【 】/（X）包裹为徽章 span。
+   * 【X】（X∈A-D）→ 绿色答案徽章；【 】空白 → 橙色「缺失」提示。
+   * escapeHtml 不转义中文方括号【】与全角圆括号（），正则可安全匹配。 */
+  function highlightAns(safe) {
+    if (!safe) return safe;
+    safe = safe.replace(/【\s*([A-D]?)\s*】/g, (m, x) =>
+      '<span class="doc-ans' + (x ? '' : ' doc-ans-empty') + '">【' + (x || '？') + '】</span>');
+    safe = safe.replace(/（\s*([A-Da-d])\s*）/g, (m, x) =>
+      '<span class="doc-ans">（' + x.toUpperCase() + '）</span>');
+    return safe;
+  }
+
+  /* 渲染一篇文档：标题分级 + 列表 + 目录锚点 + 搜索块登记 */
+  function renderDoc(doc) {
+    const box = $("doc-content");
+    const toc = $("toc");
+    box.innerHTML = "";
+    toc.innerHTML = "<h4>目录</h4>";
+    searchBlocks = [];              // 重置当前文档的搜索块
+    clearSearch();
+
+    const title = document.createElement("h1");
+    title.className = "doc-title";
+    title.textContent = doc.title;
+    box.appendChild(title);
+    searchBlocks.push({ el: title, text: doc.title, isHeading: true });
+
+    const lines = doc.content.split("\n");
+    /* 行号 → 渲染元素映射（供知识点锚点定位：每个内容块登记其覆盖的行区间） */
+    const lineEl = [];
+    const mark = (from, n, el) => { for (let k = from; k < from + n && k < lines.length; k++) lineEl[k] = el; };
+    /* 登记可搜索块：DOM 桩下容器 textContent 不含子元素文本，故显式拼接块内文本 */
+    const reg = (from, n, el, text, isHeading) => {
+      mark(from, n, el);
+      searchBlocks.push({ el, text: text || "", isHeading: !!isHeading });
+    };
+    let i = 0, anchorSeq = 0;
+    let hCount = 0;
+    let curAns = null;   /* 当前例题答案字母（大写），供紧随其后的选项列表标注正确项 */
+    let inMyAns = false; /* 是否处于「我的答案：」作答块内，供其后各行统一蓝色作答样式 */
+    while (i < lines.length) {
+      const raw = lines[i];
+      const line = raw.trim();
+      if (!line) { i++; continue; }
+
+      /* 围栏代码块（```…```）：整块原样保留缩进与代码内容，不参与标题/列表/答案解析 */
+      if (/^```/.test(line) && doc.type === "md") {
+        const from = i;
+        i++;
+        const buf = [];
+        while (i < lines.length && !/^```/.test(lines[i].trim())) {
+          buf.push(lines[i]);   // 保留原始缩进
+          i++;
+        }
+        if (i < lines.length) i++;
+        const pre = document.createElement("div");
+        pre.className = inMyAns ? "doc-code doc-myans-code" : "doc-code";
+        pre.textContent = buf.join("\n");
+        box.appendChild(pre);
+        reg(from, i - from, pre, buf.join("\n"));
+        continue;
+      }
+
+      const h = headingLevel(line, doc.type);
+      if (h) {
+        inMyAns = false;
+        /* 目录里收录一二级标题 */
+        if (h.lv <= 2) {
+          const id = "h-" + (++anchorSeq);
+          const el = document.createElement("h" + (h.lv + 1));   // h2/h3
+          el.id = id;
+          el.textContent = (h.full || h.text).replace(/^#+\s*/, "");
+          box.appendChild(el);
+          reg(i, 1, el, el.textContent, true);
+          const a = document.createElement("a");
+          a.href = "#" + id;
+          a.textContent = el.textContent;
+          if (h.lv === 2) a.className = "l3";
+          toc.appendChild(a);
+          hCount++;
+        } else {
+          const el = document.createElement("h4");
+          el.textContent = (h.full || h.text).replace(/^#+\s*/, "");
+          box.appendChild(el);
+          reg(i, 1, el, el.textContent, true);
+        }
+        i++;
+        continue;
+      }
+
+      /* 连续 bullet 合并为列表（docx 提取的 " • " 前缀） */
+      if (/^ •\s*|^•\s*|^[-*]\s+/.test(line)) {
+        const ul = document.createElement("ul");
+        const from = i;
+        let ulText = "";
+        while (i < lines.length) {
+          const t = lines[i].trim();
+          if (!t) { i++; continue; }
+          if (!/^ •\s*|^•\s*|^[-*]\s+/.test(t)) break;
+          const li = document.createElement("li");
+          const txt = t.replace(/^( •\s*|•\s*|[-*]\s+)/, "");
+          li.textContent = txt;
+          /* 选项行形如 "A、…"：若字母与题干答案一致，标注为正确选项 */
+          const om = txt.match(/^([A-Da-d])\s*[、.．]/);
+          if (curAns && om && om[1].toUpperCase() === curAns) {
+            li.className = "doc-opt-correct";
+          }
+          ul.appendChild(li);
+          ulText += (ulText ? "\n" : "") + li.textContent;
+          i++;
+        }
+        box.appendChild(ul);
+        reg(from, i - from, ul, ulText);
+        continue;
+      }
+
+      /* 表格行（text 与 md 文档通用：标准 Markdown 表格以 "| " 开头、" |" 结尾）。
+       * 首尾竖线内侧必须有空格，避免把离散数学的集合基数公式
+       * "|A∪B∪C|=|A|+|B|+..." 误判为表格并逐竖线拆格导致错位。 */
+      const isTableRow = s => /^\|\s.*\s\|$/.test(s);
+      if (isTableRow(line)) {
+        const tbl = document.createElement("table");
+        const from = i;
+        let tblText = "";
+        while (i < lines.length && isTableRow(lines[i].trim())) {
+          const cells = lines[i].trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+          if (!cells.every(c => /^[-: ]*$/.test(c))) {   // 跳过分隔行
+            const tr = document.createElement("tr");
+            cells.forEach(c => {
+              const td = document.createElement(cells[0] === c && tr.children.length === 0 ? "th" : "td");
+              td.textContent = c;
+              tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+            tblText += (tblText ? "\n" : "") + cells.join(" ");
+          }
+          i++;
+        }
+        box.appendChild(tbl);
+        reg(from, i - from, tbl, tblText);
+        continue;
+      }
+
+      /* 题目行（"12、题干…"）：加粗独立成段，题干中的【X】/（X）答案高亮 */
+      if (/^\d{1,3}、/.test(line)) {
+        inMyAns = false;
+        const p = document.createElement("p");
+        p.className = "q-num";
+        p.innerHTML = highlightAns(escapeHtml(line));
+        box.appendChild(p);
+        reg(i, 1, p, line);
+        /* 提取题干答案字母（优先【X】/（X）徽章，避免 P(A) 等半角数学括号误判），供后续选项列表标注正确项；提取失败置空避免误沿用 */
+        const am = line.match(/【\s*([A-Da-d])\s*】/) || line.match(/（\s*([A-Da-d])\s*）/);
+        curAns = am ? am[1].toUpperCase() : null;
+        i++;
+        continue;
+      }
+
+      /* 普通段落（集合基数公式含紧贴符号的竖线，左对齐避免换行时被两端拉伸）；
+       * 含答案标记【X】/（X）时一并高亮；「答案：/参考答案：」开头整段绿色高亮；
+       * 「我的答案：」开头及其作答块各行蓝色高亮，与参考答案区分 */
+      const p = document.createElement("p");
+      if (/^我的答案[：:]/.test(line)) { p.className = "doc-myans-line"; inMyAns = true; }
+      else if (/^(参考答案|答案)[：:]/.test(line)) { p.className = "doc-ans-line"; inMyAns = false; }
+      else if (inMyAns) p.className = "doc-myans-body";
+      else if (/^\|[^ ]/.test(line) && /[^ ]\|$/.test(line) && !isTableRow(line)) p.className = "formula";
+      p.innerHTML = highlightAns(escapeHtml(line));
+      box.appendChild(p);
+      reg(i, 1, p, line);
+      i++;
+    }
+
+    /* 知识点锚点定位：URL 带 kp 参数且映射指向当前文档时，在对应位置插入提示并高亮、滚动定位 */
+    if (kpParam && typeof KP_ANCHORS !== "undefined" && KP_ANCHORS[subject] && KP_ANCHORS[subject][kpParam]) {
+      const anc = KP_ANCHORS[subject][kpParam];
+      if (anc.doc === curDoc) {
+        let l = Math.min(anc.line, lines.length - 1);
+        while (l < lineEl.length && !lineEl[l]) l++;    // 空行向后找最近的渲染块
+        const el = lineEl[l];
+        if (el) {
+          el.classList.add("kp-target");
+          const tip = document.createElement("div");
+          tip.className = "kp-tip";
+          tip.textContent = "◎ 知识点「" + kpParam + "」在文档中的位置（来自首页知识点树跳转）";
+          el.before(tip);
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    if (!hCount) {
+      toc.innerHTML = "<h4>目录</h4><div style='font-size:12px;color:var(--muted);'>本篇为连续文本，无章节标题</div>";
+    }
+  }
+
+  renderDoc(docsList[curDoc]);
+
+  /* 绑定搜索栏交互：实时查找、回车下一处、Shift+回车上一处、清空 */
+  const dsInput = $("ds-input");
+  dsInput.addEventListener("input", () => runSearch(dsInput.value, 0));
+  dsInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      runSearch(dsInput.value, e.shiftKey ? -1 : 1);
+    } else if (e.key === "Escape") {
+      dsInput.value = "";
+      clearSearch();
+    }
+  });
+  $("ds-prev").addEventListener("click", () => runSearch(dsInput.value, -1));
+  $("ds-next").addEventListener("click", () => runSearch(dsInput.value, 1));
+  $("ds-clear").addEventListener("click", () => { dsInput.value = ""; clearSearch(); dsInput.focus(); });
+  $("ds-mode").addEventListener("click", () => setSearchMode(searchMode === "goto" ? "find" : "goto"));
+  setSearchMode("find");
+
+  /* URL 带 q 参数时自动填入并定位（支持从外部直达搜索结果） */
+  if (qParam) {
+    dsInput.value = qParam;
+    runSearch(qParam, 0);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+{
+ "1": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "Java 源文件可以不包含 public 类；若有 public 类，最多一个且文件名必须与类名一致。"
+ },
+ "2": {
+  "type": "单选",
+  "answer": "A",
+  "analysis": "源代码保存为 .java 文件，编译后生成 .class 字节码文件。"
+ },
+ "3": {
+  "type": "填空",
+  "answer": "1；public",
+  "analysis": "一个源文件最多一个 public 类，且源文件名须与该 public 类名一致。"
+ },
+ "4": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "main 只是入口方法的名字，不是 Java 关键字。"
+ },
+ "5": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "main 的参数 args 是字符串数组 String[]，用于接收命令行参数。"
+ },
+ "6": {
+  "type": "阅读",
+  "answer": "args.length 为 3；args[0] 为 \"a\"",
+  "analysis": "命令行 java E a b c 传入 3 个字符串，依次存入 args[0]、args[1]、args[2]。"
+ },
+ "7": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "boolean 只有 true、false 两个值，不能用 0 或 1 代替。"
+ },
+ "8": {
+  "type": "单选",
+  "answer": "A",
+  "analysis": "1e2 是科学计数法浮点常量，默认 double；'a' 为 char，10 为 int，true 为 boolean。"
+ },
+ "9": {
+  "type": "填空",
+  "answer": "int；double",
+  "analysis": "Java 整型字面量默认 int 型，浮点字面量默认 double 型。"
+ },
+ "10": {
+  "type": "单选",
+  "answer": "C",
+  "analysis": "char 范围 0~65535 故 65535 合法；byte 最大 127；double 不能直接赋给 float；boolean 不能赋 1。"
+ },
+ "11": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "3.14 是 double 常量，直接赋给 float 会损失精度，编译不通过。"
+ },
+ "12": {
+  "type": "填空",
+  "answer": "3.14f（或 (float)3.14）",
+  "analysis": "加 f/F 后缀或强制类型转换后才能赋给 float 变量。"
+ },
+ "13": {
+  "type": "单选",
+  "answer": "C",
+  "analysis": "5.0/2 先得 double 型 2.5，再与 int 10 相加仍为 double（12.5）。"
+ },
+ "14": {
+  "type": "单选",
+  "answer": "C",
+  "analysis": "short 与 char 参与算术运算时均自动提升为 int，结果为 int。"
+ },
+ "15": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "两个 char 相加按其 Unicode 编码值做整数加法，结果是 int。"
+ },
+ "16": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "Java 声明数组时方括号内不能写长度，长度在创建数组时指定。"
+ },
+ "17": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "int [] a,b[]; 中 a 是一维数组，b 是二维数组。"
+ },
+ "18": {
+  "type": "填空",
+  "answer": "数组名.length；0",
+  "analysis": "用 length 属性获取数组长度，下标范围为 0 到 length-1。"
+ },
+ "19": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "else 总是与离它最近且尚未匹配的 if 配对，与缩进无关。"
+ },
+ "20": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "if 后的条件表达式必须是 boolean 型，不能是 int、char 等。"
+ },
+ "21": {
+  "type": "阅读",
+  "answer": "ac",
+  "analysis": "x=5 不满足 x>10，执行 else 使 y='a'；z='c'; 在 if-else 之外，总会执行。"
+ },
+ "22": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "case 后没有 break 时会继续落入下一个 case，直到遇到 break 或 switch 结束。"
+ },
+ "23": {
+  "type": "阅读",
+  "answer": "B",
+  "analysis": "n=2 直接进入 case 2 输出 B，随后 break 跳出 switch。"
+ },
+ "24": {
+  "type": "填空",
+  "answer": "float（或 double、long）",
+  "analysis": "switch 表达式支持 byte、short、char、int、String、枚举等，不支持 float/double/long。"
+ },
+ "25": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "while 的循环条件必须是 boolean 型数据。"
+ },
+ "26": {
+  "type": "单选",
+  "answer": "C",
+  "analysis": "do-while 先执行循环体再判断条件，至少执行一次；while、for 可能一次都不执行。"
+ },
+ "27": {
+  "type": "阅读",
+  "answer": "10",
+  "analysis": "for 循环累加 1+2+3+4=10。"
+ },
+ "28": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "continue 只跳过本次循环剩余语句；结束整个循环应使用 break。"
+ },
+ "29": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "break 立刻跳出当前循环或 switch 语句。"
+ },
+ "30": {
+  "type": "阅读",
+  "answer": "12",
+  "analysis": "i=3 时被 continue 跳过，实际累加 1+2+4+5=12。"
+ },
+ "31": {
+  "type": "填空",
+  "answer": "a.length",
+  "analysis": "for (int i=0; i<a.length; i++) 可安全遍历数组全部元素。"
+ },
+ "32": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "最大合法下标是 length-1，下标等于 length 会数组越界。"
+ },
+ "33": {
+  "type": "阅读",
+  "answer": "12",
+  "analysis": "依次累加数组元素 2+4+6=12。"
+ },
+ "34": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "教材基本概念：类是重要的数据类型，类声明的变量称为对象变量，简称对象。"
+ },
+ "35": {
+  "type": "填空",
+  "answer": "class；new",
+  "analysis": "class 定义类；new 分配对象实体并调用构造方法。"
+ },
+ "36": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "Cat cat; 是对象变量声明；int x; 是基本类型变量。"
+ },
+ "37": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "成员变量有默认值；局部变量没有默认值，使用前须显式赋值。"
+ },
+ "38": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "int 型成员变量默认值为 0；boolean 默认 false；引用类型默认 null。"
+ },
+ "39": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "访问修饰符只能修饰类成员，局部变量不能用 public、private 修饰。"
+ },
+ "40": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "构造方法名与类名相同且不能有返回类型，连 void 都不能写。"
+ },
+ "41": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "void Cat() 是普通方法；已有 Cat(int m) 后系统不提供默认无参构造，new Cat() 编译错。"
+ },
+ "42": {
+  "type": "填空",
+  "answer": "类名；没有（不能有）",
+  "analysis": "构造方法名必须与类名相同，并且不能有返回类型声明。"
+ },
+ "43": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "static 方法属于类，没有当前对象，不能使用 this。"
+ },
+ "44": {
+  "type": "单选",
+  "answer": "A",
+  "analysis": "this 代表当前对象，常用于区分同名的成员变量与局部变量。"
+ },
+ "45": {
+  "type": "阅读",
+  "answer": "5",
+  "analysis": "this.x 明确访问成员变量 5，而不是 show 方法内的局部变量 x=10。"
+ },
+ "46": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "基本类型参数传值，形参是实参的副本，修改形参不影响实参。"
+ },
+ "47": {
+  "type": "阅读",
+  "answer": "1",
+  "analysis": "a 的值 1 传给形参 x，方法内 x=99 只改副本，实参 a 仍为 1。"
+ },
+ "48": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "引用类型传引用：不能改变实参保存的引用，但可修改所引用对象的内容。"
+ },
+ "49": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "实例方法依赖具体对象，须用对象调用，不能用类名直接调用。"
+ },
+ "50": {
+  "type": "单选",
+  "answer": "C",
+  "analysis": "类方法（static）既可用类名调用，也可通过对象调用，推荐用类名。"
+ },
+ "51": {
+  "type": "填空",
+  "answer": "static",
+  "analysis": "static 修饰的成员变量属于类，称为类变量（静态变量）。"
+ },
+ "52": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "方法重载看参数列表（个数、类型、顺序），与返回值类型无关。"
+ },
+ "53": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "void f(double a) 与原方法参数类型不同，构成重载；仅返回类型或形参名不同不算。"
+ },
+ "54": {
+  "type": "阅读",
+  "answer": "6；1.5",
+  "analysis": "f(3) 匹配 int f(int) 得 3*2=6；f(3.0) 匹配 double f(double) 得 3.0/2=1.5。"
+ },
+ "55": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "局部变量不接受 public、protected、private 等访问修饰符。"
+ },
+ "56": {
+  "type": "单选",
+  "answer": "C",
+  "analysis": "private 修饰的成员只允许在本类内访问。"
+ },
+ "57": {
+  "type": "填空",
+  "answer": "import",
+  "analysis": "import java.util.*; 用于引入 java.util 包中的类。"
+ },
+ "58": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "new Cat[3] 只创建数组，元素默认值为 null，需逐个创建对象。"
+ },
+ "59": {
+  "type": "填空",
+  "answer": "int",
+  "analysis": "var 用于局部变量类型推断，右侧 10 为 int 字面量，故 x 为 int。"
+ },
+ "60": {
+  "type": "填空",
+  "answer": "extends",
+  "analysis": "子类声明 class B extends A 表示继承父类 A。"
+ },
+ "61": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "Java 只支持单继承，一个类只能直接继承一个父类。"
+ },
+ "62": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "protected 成员对本类、同包中的类以及所有子类可见。"
+ },
+ "63": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "instanceof 是关系运算符，运算结果为 boolean 型。"
+ },
+ "64": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "b 是 B 的对象，不是其子类 C 的实例，故结果为 false。"
+ },
+ "65": {
+  "type": "填空",
+  "answer": "true",
+  "analysis": "父类引用指向子类对象时，该对象仍是 A 的实例。"
+ },
+ "66": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "重写要求方法名与参数列表相同，返回类型须兼容（相同或子类型）。"
+ },
+ "67": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "同名同参方法返回类型由 float 改为 void 不兼容，编译错；其余为重载或正确重写。"
+ },
+ "68": {
+  "type": "阅读",
+  "answer": "6",
+  "analysis": "new B().f(3) 调用子类重写的方法，返回 3*2=6。"
+ },
+ "69": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "super(参数) 可调用父类构造方法，且须写在子类构造方法第一条语句。"
+ },
+ "70": {
+  "type": "填空",
+  "answer": "super",
+  "analysis": "super(); 用于调用父类无参构造方法。"
+ },
+ "71": {
+  "type": "单选",
+  "answer": "A",
+  "analysis": "上转型对象指父类引用指向子类对象，是实现多态的基础。"
+ },
+ "72": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "final 类不能被继承，因此不能有子类。"
+ },
+ "73": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "final 方法不能被子类重写。"
+ },
+ "74": {
+  "type": "单选",
+  "answer": "C",
+  "analysis": "final 与 static 可同时修饰同一方法；abstract 不能与 final、static、private 共存。"
+ },
+ "75": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "abstract 类中既可以有 abstract 方法，也可以有非 abstract 方法。"
+ },
+ "76": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "final 要求不可重写，abstract 要求必须重写，二者相互矛盾。"
+ },
+ "77": {
+  "type": "填空",
+  "answer": "abstract",
+  "analysis": "含有 abstract 方法的类必须声明为 abstract 类。"
+ },
+ "78": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "上转型对象调用被重写的方法时实际执行子类实现，体现多态。"
+ },
+ "79": {
+  "type": "单选",
+  "answer": "A",
+  "analysis": "非抽象子类继承抽象类时，必须重写其全部抽象方法。"
+ },
+ "80": {
+  "type": "填空",
+  "answer": "1；多",
+  "analysis": "一个类最多直接继承 1 个类，但可以实现多个接口。"
+ },
+ "81": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "接口常量隐含 public static final，必须显式指定初值。"
+ },
+ "82": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "接口中的方法默认隐含 public abstract 修饰符。"
+ },
+ "83": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "abstract 与 static 不能同时修饰方法，接口方法不能是 static 抽象方法。"
+ },
+ "84": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "非抽象类实现接口必须重写全部抽象方法，且方法访问权限为 public。"
+ },
+ "85": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "A 缺 public 降低权限；C 返回 double 不兼容；D 非抽象类不能有 abstract 方法。"
+ },
+ "86": {
+  "type": "填空",
+  "answer": "implements；多",
+  "analysis": "class X implements I1, I2 表示一个类实现多个接口。"
+ },
+ "87": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "抽象类实现接口可以不重写全部方法，留待具体子类完成。"
+ },
+ "88": {
+  "type": "单选",
+  "answer": "A",
+  "analysis": "继承该抽象类的非抽象子类须补齐尚未实现的接口方法。"
+ },
+ "89": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "接口变量可引用任何实现了该接口的类的对象，属于接口回调。"
+ },
+ "90": {
+  "type": "阅读",
+  "answer": "ok",
+  "analysis": "x 是接口 I 的引用并指向 C 的对象，x.f() 调用 C 重写的 f()。"
+ },
+ "91": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "一个类可以实现多个接口，以此弥补单继承的限制。"
+ },
+ "92": {
+  "type": "填空",
+  "answer": "public、static、final",
+  "analysis": "接口常量隐含这三个修饰符，且声明时必须赋初值。"
+ },
+ "93": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "函数接口指只有一个抽象方法的接口，可用 Lambda 表达式实现。"
+ },
+ "94": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "throws 在方法声明处声明异常，throw 用于抛出具体的异常对象。"
+ },
+ "95": {
+  "type": "填空",
+  "answer": "Exception",
+  "analysis": "自定义异常类通常继承 Exception 或其子类。"
+ },
+ "96": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "匿名类是没有名字的内部类，属于内部类。"
+ },
+ "97": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "新建线程须调用 start() 才进入就绪状态、有机会获得 CPU 资源。"
+ },
+ "98": {
+  "type": "填空",
+  "answer": "run；start",
+  "analysis": "Runnable 目标类重写 run() 定义任务，Thread 对象调用 start() 启动线程。"
+ },
+ "99": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "Java 线程默认优先级为 5，取值范围 1~10。"
+ },
+ "100": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "FileInputStream 按字节读取文件；按字符读取用 FileReader。"
+ },
+ "101": {
+  "type": "单选",
+  "answer": "B",
+  "analysis": "new FileOutputStream(\"hello.txt\", true) 中 true 表示追加写入，默认 false 会覆盖。"
+ },
+ "102": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "FileReader 按字符读取文件，适合处理文本文件。"
+ },
+ "103": {
+  "type": "判断",
+  "answer": "错",
+  "analysis": "JFrame 窗口默认不可见，需调用 setVisible(true) 显示。"
+ },
+ "104": {
+  "type": "填空",
+  "answer": "setTitle(String s)",
+  "analysis": "JFrame 的 setTitle 方法用于设置窗口标题。"
+ },
+ "105": {
+  "type": "判断",
+  "answer": "对",
+  "analysis": "监视 KeyEvent 的监视器必须实现 KeyListener 接口并注册到组件上。"
+ }
+}

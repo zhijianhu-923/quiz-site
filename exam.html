@@ -356,13 +356,14 @@ function renderAllQuestions() {
     /* 全局连续编号：不受分节影响，跨模块顺延（第一节末为 N，则第二节从 N+1 起） */
     const qNum = '<span class="q-num">' + (qi + 1) + '.</span> ';
     const card = document.createElement("div");
-    card.className = "q-card";
+    card.className = "q-card" + (q.flag ? " err-card" : "");
     card.dataset.qid = q.id;
     const rec = subjectRecords()[q.id];
     const score = examMode && state.exam ? state.exam.paper[q.id] : null;
     const multi = q.type === "multiple";
     let metaHtml =
       '<div class="q-meta">' +
+      (q.flag ? '<span class="tag err-tag" title="' + escapeHtml(q.flag) + '">⚠️ 疑似有误</span>' : "") +
       '<span class="tag">' + TYPE_NAME[q.type] + '</span>' +
       '<span class="tag diff-' + q.difficulty + '">' + DIFF_NAME[q.difficulty] + '</span>' +
       '<span class="tag gray">' + q.kp + '</span>' +

@@ -1,0 +1,1634 @@
+[
+ {
+  "id": "javach16-001",
+  "kp": "Java·源文件与程序结构",
+  "type": "judge",
+  "stem": "一个 Java 源文件中必须要有 public 类。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 源文件可以不包含 public 类；若有 public 类，最多一个且文件名必须与类名一致。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-002",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "Java 源文件的扩展名是（　　）。",
+  "options": [
+   ".java",
+   ".class",
+   ".txt",
+   ".exe"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "源代码保存为 .java 文件，编译后生成 .class 字节码文件。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-003",
+  "kp": "Java·源文件与程序结构",
+  "type": "blank",
+  "stem": "一个源文件最多只能有 ___ 个 public 类，且源文件名必须与 ___ 类的类名一致。",
+  "options": null,
+  "answer": [
+   "1",
+   "public"
+  ],
+  "analysis": "一个源文件最多一个 public 类，且源文件名须与该 public 类名一致。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-004",
+  "kp": "Java·源文件与程序结构",
+  "type": "judge",
+  "stem": "main 是 Java 语言规定的关键字。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "main 只是入口方法的名字，不是 Java 关键字。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-005",
+  "kp": "Java·源文件与程序结构",
+  "type": "single",
+  "stem": "public static void main(String args[]) 中 args 的类型是（　　）。",
+  "options": [
+   "int[]",
+   "String[]",
+   "char[]",
+   "String"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "main 的参数 args 是字符串数组 String[]，用于接收命令行参数。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-006",
+  "kp": "Java·源文件与程序结构",
+  "type": "short",
+  "stem": "执行 java E a b c 时，E 类 main 方法中的 args.length 和 args[0] 分别是什么？",
+  "options": null,
+  "answer": "参考答案：args.length 为 3；args[0] 为 \"a\"。\n解析：命令行 java E a b c 传入 3 个字符串，依次存入 args[0]、args[1]、args[2]。",
+  "analysis": "命令行 java E a b c 传入 3 个字符串，依次存入 args[0]、args[1]、args[2]。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-007",
+  "kp": "Java·数据类型与运算符",
+  "type": "judge",
+  "stem": "boolean 型变量的值只能是 true 或 false。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "boolean 只有 true、false 两个值，不能用 0 或 1 代替。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-008",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "下列常量中属于 double 型的是（　　）。",
+  "options": [
+   "1e2",
+   "'a'",
+   "10",
+   "true"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "1e2 是科学计数法浮点常量，默认 double；'a' 为 char，10 为 int，true 为 boolean。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-009",
+  "kp": "Java·数据类型与运算符",
+  "type": "blank",
+  "stem": "Java 的整型常量默认为 ___ 型，浮点型常量默认为 ___ 型。",
+  "options": null,
+  "answer": [
+   "int",
+   "double"
+  ],
+  "analysis": "Java 整型字面量默认 int 型，浮点字面量默认 double 型。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-010",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "下列变量声明或赋值能正确通过编译的是（　　）。",
+  "options": [
+   "float f = 3.14;",
+   "byte b = 128;",
+   "char c = 65535;",
+   "boolean yes = 1;"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "char 范围 0~65535 故 65535 合法；byte 最大 127；double 不能直接赋给 float；boolean 不能赋 1。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-011",
+  "kp": "Java·数据类型与运算符",
+  "type": "judge",
+  "stem": "float f = 3.14; 是正确的 float 变量声明。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "3.14 是 double 常量，直接赋给 float 会损失精度，编译不通过。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-012",
+  "kp": "Java·数据类型与运算符",
+  "type": "blank",
+  "stem": "要使 float f = 3.14; 通过编译，可把 3.14 写成 ___（写出一种即可）。",
+  "options": null,
+  "answer": [
+   "3.14f||(float)3.14"
+  ],
+  "analysis": "加 f/F 后缀或强制类型转换后才能赋给 float 变量。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-013",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "表达式 5.0/2+10 的结果类型是（　　）。",
+  "options": [
+   "int",
+   "float",
+   "double",
+   "short"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "5.0/2 先得 double 型 2.5，再与 int 10 相加仍为 double（12.5）。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-014",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "表达式 (short)10+'a' 的结果类型是（　　）。",
+  "options": [
+   "short",
+   "char",
+   "int",
+   "long"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "short 与 char 参与算术运算时均自动提升为 int，结果为 int。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-015",
+  "kp": "Java·数据类型与运算符",
+  "type": "judge",
+  "stem": "'苹'+'果' 的结果是 char 型数据。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "两个 char 相加按其 Unicode 编码值做整数加法，结果是 int。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-016",
+  "kp": "Java·数据类型与运算符",
+  "type": "judge",
+  "stem": "float a[20]; 是合法的一维数组声明。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 声明数组时方括号内不能写长度，长度在创建数组时指定。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-017",
+  "kp": "Java·数据类型与运算符",
+  "type": "single",
+  "stem": "int [] a,b[]; 声明的是（　　）。",
+  "options": [
+   "两个一维数组",
+   "一个一维数组 a 和一个二维数组 b",
+   "两个二维数组",
+   "编译错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "int [] a,b[]; 中 a 是一维数组，b 是二维数组。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-018",
+  "kp": "Java·数据类型与运算符",
+  "type": "blank",
+  "stem": "数组的长度通过 ___ 获取，数组下标从 ___ 开始。",
+  "options": null,
+  "answer": [
+   "数组名.length||length||.length",
+   "0"
+  ],
+  "analysis": "用 length 属性获取数组长度，下标范围为 0 到 length-1。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-019",
+  "kp": "Java·流程控制",
+  "type": "judge",
+  "stem": "if-else 语句中，else 总是与离它最近且尚未匹配的 if 配对。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "else 总是与离它最近且尚未匹配的 if 配对，与缩进无关。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-020",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "if 后括号内的条件表达式结果必须是（　　）型。",
+  "options": [
+   "int",
+   "boolean",
+   "char",
+   "double"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "if 后的条件表达式必须是 boolean 型，不能是 int、char 等。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-021",
+  "kp": "Java·流程控制",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nint x = 5;\nchar y = 'a', z = 'b';\nif (x > 10) {\n    y = 'A'; z = 'B';\n} else\n    y = 'a';\nz = 'c';\nSystem.out.println(\"\" + y + z);",
+  "options": null,
+  "answer": "参考答案：ac。\n解析：x=5 不满足 x>10，执行 else 使 y='a'；z='c'; 在 if-else 之外，总会执行。",
+  "analysis": "x=5 不满足 x>10，执行 else 使 y='a'；z='c'; 在 if-else 之外，总会执行。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-022",
+  "kp": "Java·流程控制",
+  "type": "judge",
+  "stem": "switch 语句中某个 case 后没有 break，会继续执行后面 case 中的语句。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "case 后没有 break 时会继续落入下一个 case，直到遇到 break 或 switch 结束。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-023",
+  "kp": "Java·流程控制",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nint n = 2;\nswitch (n) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\"); break;\n    case 3: System.out.print(\"C\");\n}",
+  "options": null,
+  "answer": "参考答案：B。\n解析：n=2 直接进入 case 2 输出 B，随后 break 跳出 switch。",
+  "analysis": "n=2 直接进入 case 2 输出 B，随后 break 跳出 switch。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-024",
+  "kp": "Java·流程控制",
+  "type": "blank",
+  "stem": "switch 后括号中的表达式不能是 ___ 型（写出一种即可）。",
+  "options": null,
+  "answer": [
+   "float||double||long"
+  ],
+  "analysis": "switch 表达式支持 byte、short、char、int、String、枚举等，不支持 float/double/long。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-025",
+  "kp": "Java·流程控制",
+  "type": "judge",
+  "stem": "while(表达式) 中的表达式的值必须是 boolean 型数据。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "while 的循环条件必须是 boolean 型数据。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-026",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "至少会执行一次循环体的循环语句是（　　）。",
+  "options": [
+   "while",
+   "for",
+   "do-while",
+   "以上都不是"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "do-while 先执行循环体再判断条件，至少执行一次；while、for 可能一次都不执行。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-027",
+  "kp": "Java·流程控制",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nint s = 0;\nfor (int i = 1; i <= 4; i++) {\n    s += i;\n}\nSystem.out.println(s);",
+  "options": null,
+  "answer": "参考答案：10。\n解析：for 循环累加 1+2+3+4=10。",
+  "analysis": "for 循环累加 1+2+3+4=10。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-028",
+  "kp": "Java·流程控制",
+  "type": "judge",
+  "stem": "continue 语句用于立刻结束整个循环。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "continue 只跳过本次循环剩余语句；结束整个循环应使用 break。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-029",
+  "kp": "Java·流程控制",
+  "type": "single",
+  "stem": "想立刻跳出当前 for 循环，应使用（　　）。",
+  "options": [
+   "continue",
+   "break",
+   "this",
+   "new"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "break 立刻跳出当前循环或 switch 语句。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-030",
+  "kp": "Java·流程控制",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nint s = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 3) continue;\n    s += i;\n}\nSystem.out.println(s);",
+  "options": null,
+  "answer": "参考答案：12。\n解析：i=3 时被 continue 跳过，实际累加 1+2+4+5=12。",
+  "analysis": "i=3 时被 continue 跳过，实际累加 1+2+4+5=12。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-031",
+  "kp": "Java·流程控制",
+  "type": "blank",
+  "stem": "遍历 int[] a 时，for 循环条件通常写作 i < ___。",
+  "options": null,
+  "answer": [
+   "a.length||length"
+  ],
+  "analysis": "for (int i=0; i<a.length; i++) 可安全遍历数组全部元素。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-032",
+  "kp": "Java·流程控制",
+  "type": "judge",
+  "stem": "数组的最大合法下标等于数组的长度。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "最大合法下标是 length-1，下标等于 length 会数组越界。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-033",
+  "kp": "Java·流程控制",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nint[] a = {2, 4, 6};\nint s = 0;\nfor (int i = 0; i < a.length; i++) {\n    s += a[i];\n}\nSystem.out.println(s);",
+  "options": null,
+  "answer": "参考答案：12。\n解析：依次累加数组元素 2+4+6=12。",
+  "analysis": "依次累加数组元素 2+4+6=12。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-034",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "类是最重要的\"数据类型\"，类声明的变量被称为对象变量，简称对象。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "教材基本概念：类是重要的数据类型，类声明的变量称为对象变量，简称对象。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-035",
+  "kp": "Java·类与对象",
+  "type": "blank",
+  "stem": "定义类使用关键字 ___，创建对象使用运算符 ___。",
+  "options": null,
+  "answer": [
+   "class",
+   "new"
+  ],
+  "analysis": "class 定义类；new 分配对象实体并调用构造方法。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-036",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "下列属于对象变量声明的是（　　）。",
+  "options": [
+   "int x;",
+   "Cat cat;",
+   "void f(){}",
+   "class Cat{}"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Cat cat; 是对象变量声明；int x; 是基本类型变量。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-037",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "成员变量有默认值，局部变量也有默认值。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "成员变量有默认值；局部变量没有默认值，使用前须显式赋值。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-038",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "int 型成员变量的默认值是（　　）。",
+  "options": [
+   "-1",
+   "0",
+   "null",
+   "没有默认值"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "int 型成员变量默认值为 0；boolean 默认 false；引用类型默认 null。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-039",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "局部变量可以用 public、private 等访问修饰符修饰。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "访问修饰符只能修饰类成员，局部变量不能用 public、private 修饰。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-040",
+  "kp": "Java·构造方法与重载",
+  "type": "judge",
+  "stem": "构造方法必须显式写出 void 作为返回类型。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "构造方法名与类名相同且不能有返回类型，连 void 都不能写。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-041",
+  "kp": "Java·构造方法与重载",
+  "type": "single",
+  "stem": "对于 class Cat { void Cat(){} Cat(int m){} }，执行 new Cat(); 的结果是（　　）。",
+  "options": [
+   "输出内容",
+   "编译错误",
+   "正常创建对象",
+   "运行时异常"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "void Cat() 是普通方法；已有 Cat(int m) 后系统不提供默认无参构造，new Cat() 编译错。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-042",
+  "kp": "Java·构造方法与重载",
+  "type": "blank",
+  "stem": "构造方法的名字必须与 ___ 相同，并且 ___ 返回类型。",
+  "options": null,
+  "answer": [
+   "类名",
+   "没有||不能有"
+  ],
+  "analysis": "构造方法名必须与类名相同，并且不能有返回类型声明。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-043",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "this 可以出现在 static 方法中。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "static 方法属于类，没有当前对象，不能使用 this。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-044",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "this 关键字代表（　　）。",
+  "options": [
+   "当前对象",
+   "父类对象",
+   "任意对象",
+   "类本身"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "this 代表当前对象，常用于区分同名的成员变量与局部变量。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-045",
+  "kp": "Java·类与对象",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nclass P {\n    int x = 5;\n    void show() {\n        int x = 10;\n        System.out.println(this.x);\n    }\n}\npublic class E {\n    public static void main(String args[]) {\n        new P().show();\n    }\n}",
+  "options": null,
+  "answer": "参考答案：5。\n解析：this.x 明确访问成员变量 5，而不是 show 方法内的局部变量 x=10。",
+  "analysis": "this.x 明确访问成员变量 5，而不是 show 方法内的局部变量 x=10。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-046",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "基本数据类型参数传递时，方法中修改形参会影响实参变量的值。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "基本类型参数传值，形参是实参的副本，修改形参不影响实参。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-047",
+  "kp": "Java·类与对象",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nclass T {\n    void change(int x) { x = 99; }\n}\npublic class E {\n    public static void main(String args[]) {\n        int a = 1;\n        new T().change(a);\n        System.out.println(a);\n    }\n}",
+  "options": null,
+  "answer": "参考答案：1。\n解析：a 的值 1 传给形参 x，方法内 x=99 只改副本，实参 a 仍为 1。",
+  "analysis": "a 的值 1 传给形参 x，方法内 x=99 只改副本，实参 a 仍为 1。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-048",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "引用类型参数传值时，方法内可以直接改变的是（　　）。",
+  "options": [
+   "实参变量保存的引用",
+   "形参所引用对象的内容",
+   "两者都可以",
+   "两者都不可以"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "引用类型传引用：不能改变实参保存的引用，但可修改所引用对象的内容。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-049",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "类中的实例方法可以用类名直接调用。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "实例方法依赖具体对象，须用对象调用，不能用类名直接调用。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-050",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "对于 class A { static void f(){} }，调用 f() 的正确写法是（　　）。",
+  "options": [
+   "A.f();",
+   "new A().f();",
+   "A 和 B 都可以",
+   "A 和 B 都不可以"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "类方法（static）既可用类名调用，也可通过对象调用，推荐用类名。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-051",
+  "kp": "Java·类与对象",
+  "type": "blank",
+  "stem": "用 ___ 修饰的成员变量称为类变量（静态变量）。",
+  "options": null,
+  "answer": [
+   "static"
+  ],
+  "analysis": "static 修饰的成员变量属于类，称为类变量（静态变量）。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-052",
+  "kp": "Java·构造方法与重载",
+  "type": "judge",
+  "stem": "在同一类中，只要方法名相同、返回值类型不同，就构成方法重载。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "方法重载看参数列表（个数、类型、顺序），与返回值类型无关。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-053",
+  "kp": "Java·构造方法与重载",
+  "type": "single",
+  "stem": "与 void f(int a) 构成方法重载的是（　　）。",
+  "options": [
+   "int f(int a)",
+   "void f(double a)",
+   "void f(int x)",
+   "int g(int a)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "void f(double a) 与原方法参数类型不同，构成重载；仅返回类型或形参名不同不算。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-054",
+  "kp": "Java·构造方法与重载",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nclass A {\n    int f(int x) { return x * 2; }\n    double f(double x) { return x / 2; }\n}\npublic class E {\n    public static void main(String args[]) {\n        A a = new A();\n        System.out.println(a.f(3));\n        System.out.println(a.f(3.0));\n    }\n}",
+  "options": null,
+  "answer": "参考答案：6；1.5。\n解析：f(3) 匹配 int f(int) 得 3*2=6；f(3.0) 匹配 double f(double) 得 3.0/2=1.5。",
+  "analysis": "f(3) 匹配 int f(int) 得 3*2=6；f(3.0) 匹配 double f(double) 得 3.0/2=1.5。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-055",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "局部变量可以用 public 修饰。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "局部变量不接受 public、protected、private 等访问修饰符。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-056",
+  "kp": "Java·类与对象",
+  "type": "single",
+  "stem": "只允许在本类内访问的成员变量应使用的修饰符是（　　）。",
+  "options": [
+   "public",
+   "protected",
+   "private",
+   "友好（无修饰符）"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "private 修饰的成员只允许在本类内访问。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-057",
+  "kp": "Java·类与对象",
+  "type": "blank",
+  "stem": "引入 java.util 包中所有类的语句是 ___ java.util.*;。",
+  "options": null,
+  "answer": [
+   "import"
+  ],
+  "analysis": "import java.util.*; 用于引入 java.util 包中的类。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-058",
+  "kp": "Java·类与对象",
+  "type": "judge",
+  "stem": "执行 Cat[] cats = new Cat[3]; 后，数组中的 3 个元素都已经是创建好的 Cat 对象。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "new Cat[3] 只创建数组，元素默认值为 null，需逐个创建对象。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-059",
+  "kp": "Java·类与对象",
+  "type": "blank",
+  "stem": "var x = 10; 中变量 x 的实际类型是 ___。",
+  "options": null,
+  "answer": [
+   "int"
+  ],
+  "analysis": "var 用于局部变量类型推断，右侧 10 为 int 字面量，故 x 为 int。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-060",
+  "kp": "Java·继承与多态",
+  "type": "blank",
+  "stem": "子类声明继承父类时使用关键字 ___。",
+  "options": null,
+  "answer": [
+   "extends"
+  ],
+  "analysis": "子类声明 class B extends A 表示继承父类 A。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-061",
+  "kp": "Java·继承与多态",
+  "type": "judge",
+  "stem": "Java 中一个类可以同时继承多个父类。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 只支持单继承，一个类只能直接继承一个父类。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-062",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "protected 修饰的成员变量可以被（　　）访问。",
+  "options": [
+   "仅本类",
+   "本类、同一包中的类以及子类",
+   "所有类",
+   "仅子类"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "protected 成员对本类、同包中的类以及所有子类可见。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-063",
+  "kp": "Java·继承与多态",
+  "type": "judge",
+  "stem": "dog instanceof Animal 的运算结果是 boolean 型数据。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "instanceof 是关系运算符，运算结果为 boolean 型。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-064",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "C 是 B 的子类、B 是 A 的子类，若 B b = new B();，则 b instanceof C 的值为（　　）。",
+  "options": [
+   "true",
+   "false",
+   "编译错误",
+   "运行异常"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "b 是 B 的对象，不是其子类 C 的实例，故结果为 false。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-065",
+  "kp": "Java·继承与多态",
+  "type": "blank",
+  "stem": "若 A a = new B();（B 是 A 的子类），则 a instanceof A 的值为 ___。",
+  "options": null,
+  "answer": [
+   "true||对"
+  ],
+  "analysis": "父类引用指向子类对象时，该对象仍是 A 的实例。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-066",
+  "kp": "Java·继承与多态",
+  "type": "judge",
+  "stem": "子类重写父类方法时，可以任意改变方法的返回值类型。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "重写要求方法名与参数列表相同，返回类型须兼容（相同或子类型）。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-067",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "父类中有 public float getNum()，子类中放入哪个方法会导致编译错误？（　　）",
+  "options": [
+   "public float getNum()",
+   "public void getNum()",
+   "public float getNum(int x)",
+   "public double getNum(float x)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "同名同参方法返回类型由 float 改为 void 不兼容，编译错；其余为重载或正确重写。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-068",
+  "kp": "Java·继承与多态",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\nclass A { int f(int x) { return x + 1; } }\nclass B extends A { int f(int x) { return x * 2; } }\npublic class E {\n    public static void main(String args[]) {\n        System.out.println(new B().f(3));\n    }\n}",
+  "options": null,
+  "answer": "参考答案：6。\n解析：new B().f(3) 调用子类重写的方法，返回 3*2=6。",
+  "analysis": "new B().f(3) 调用子类重写的方法，返回 3*2=6。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-069",
+  "kp": "Java·继承与多态",
+  "type": "judge",
+  "stem": "子类可以使用 super 调用父类的构造方法。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "super(参数) 可调用父类构造方法，且须写在子类构造方法第一条语句。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-070",
+  "kp": "Java·继承与多态",
+  "type": "blank",
+  "stem": "在子类构造方法的第一条语句中，调用父类无参构造方法可写 ___();。",
+  "options": null,
+  "answer": [
+   "super"
+  ],
+  "analysis": "super(); 用于调用父类无参构造方法。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-071",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "对象的上转型是指（　　）。",
+  "options": [
+   "父类引用指向子类对象",
+   "子类引用指向父类对象",
+   "父类对象转换成子类对象",
+   "基本类型之间的转换"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "上转型对象指父类引用指向子类对象，是实现多态的基础。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-072",
+  "kp": "Java·final与抽象类",
+  "type": "judge",
+  "stem": "final 类可以有子类。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "final 类不能被继承，因此不能有子类。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-073",
+  "kp": "Java·final与抽象类",
+  "type": "judge",
+  "stem": "final 方法不能被子类重写。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "final 方法不能被子类重写。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-074",
+  "kp": "Java·final与抽象类",
+  "type": "single",
+  "stem": "下列修饰符组合中，可以同时修饰同一个方法的是（　　）。",
+  "options": [
+   "final 和 abstract",
+   "static 和 abstract",
+   "final 和 static",
+   "private 和 abstract"
+  ],
+  "answer": [
+   2
+  ],
+  "analysis": "final 与 static 可同时修饰同一方法；abstract 不能与 final、static、private 共存。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-075",
+  "kp": "Java·final与抽象类",
+  "type": "judge",
+  "stem": "abstract 类中只可以有 abstract 方法。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "abstract 类中既可以有 abstract 方法，也可以有非 abstract 方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-076",
+  "kp": "Java·final与抽象类",
+  "type": "judge",
+  "stem": "可以同时用 final 和 abstract 修饰同一个方法。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "final 要求不可重写，abstract 要求必须重写，二者相互矛盾。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-077",
+  "kp": "Java·final与抽象类",
+  "type": "blank",
+  "stem": "含有 abstract 方法的类必须声明为 ___ 类。",
+  "options": null,
+  "answer": [
+   "abstract"
+  ],
+  "analysis": "含有 abstract 方法的类必须声明为 abstract 类。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-078",
+  "kp": "Java·继承与多态",
+  "type": "judge",
+  "stem": "通过上转型对象调用被子类重写的方法时，实际执行的是子类重写后的方法。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "上转型对象调用被重写的方法时实际执行子类实现，体现多态。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-079",
+  "kp": "Java·继承与多态",
+  "type": "single",
+  "stem": "abstract class A { abstract void f(); }，若 B 继承 A 且 B 是非抽象类，则 B 必须（　　）。",
+  "options": [
+   "重写 f() 方法",
+   "也声明为 abstract",
+   "不能定义构造方法",
+   "实现某个接口"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "非抽象子类继承抽象类时，必须重写其全部抽象方法。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-080",
+  "kp": "Java·继承与多态",
+  "type": "blank",
+  "stem": "一个类最多能直接继承 ___ 个 abstract 类，但可以实现 ___ 个接口。",
+  "options": null,
+  "answer": [
+   "1",
+   "多"
+  ],
+  "analysis": "一个类最多直接继承 1 个类，但可以实现多个接口。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-081",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "接口中的常量可以不指定初值。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "接口常量隐含 public static final，必须显式指定初值。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-082",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "接口中的抽象方法默认隐含的修饰符是（　　）。",
+  "options": [
+   "private static",
+   "public abstract",
+   "protected final",
+   "static final"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "接口中的方法默认隐含 public abstract 修饰符。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-083",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "接口中可以声明 public abstract static void cry();。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "abstract 与 static 不能同时修饰方法，接口方法不能是 static 抽象方法。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-084",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "非抽象类实现某个接口时，必须重写接口中的全部抽象方法。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "非抽象类实现接口必须重写全部抽象方法，且方法访问权限为 public。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-085",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "interface Com { int M = 200; int f(); }，class ImpCom implements Com 中哪个方法替换【代码】不会导致编译错误？（　　）",
+  "options": [
+   "int f(){return 100;}",
+   "public int f(){return 100+M;}",
+   "public double f(){return 2.6;}",
+   "public abstract int f();"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "A 缺 public 降低权限；C 返回 double 不兼容；D 非抽象类不能有 abstract 方法。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-086",
+  "kp": "Java·接口",
+  "type": "blank",
+  "stem": "类实现接口使用关键字 ___，一个类最多可以实现 ___ 个接口。",
+  "options": null,
+  "answer": [
+   "implements",
+   "多"
+  ],
+  "analysis": "class X implements I1, I2 表示一个类实现多个接口。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-087",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "如果一个抽象类实现某个接口，那么它必须重写接口中的全部方法。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "抽象类实现接口可以不重写全部方法，留待具体子类完成。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-088",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "抽象类 A 实现接口 Com 但未实现其中的方法，则继承 A 的非抽象子类应该（　　）。",
+  "options": [
+   "实现剩余抽象方法",
+   "不必实现任何方法",
+   "一定产生编译错误",
+   "只能再实现新接口"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "继承该抽象类的非抽象子类须补齐尚未实现的接口方法。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-089",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "接口变量可以引用实现了该接口的类的对象。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "接口变量可引用任何实现了该接口的类的对象，属于接口回调。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-090",
+  "kp": "Java·接口",
+  "type": "short",
+  "stem": "写出下列程序的输出结果。\ninterface I { void f(); }\nclass C implements I {\n    public void f() { System.out.println(\"ok\"); }\n}\npublic class E {\n    public static void main(String args[]) {\n        I x = new C();\n        x.f();\n    }\n}",
+  "options": null,
+  "answer": "参考答案：ok。\n解析：x 是接口 I 的引用并指向 C 的对象，x.f() 调用 C 重写的 f()。",
+  "analysis": "x 是接口 I 的引用并指向 C 的对象，x.f() 调用 C 重写的 f()。",
+  "difficulty": 3,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-091",
+  "kp": "Java·接口",
+  "type": "judge",
+  "stem": "一个类可以实现多个接口。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "一个类可以实现多个接口，以此弥补单继承的限制。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-092",
+  "kp": "Java·接口",
+  "type": "blank",
+  "stem": "接口中的常量隐含的三个修饰符是 ___、___、___。",
+  "options": null,
+  "answer": [
+   "public",
+   "static",
+   "final"
+  ],
+  "analysis": "接口常量隐含这三个修饰符，且声明时必须赋初值。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-093",
+  "kp": "Java·接口",
+  "type": "single",
+  "stem": "关于函数接口，正确的叙述是（　　）。",
+  "options": [
+   "函数接口是没有方法的接口",
+   "函数接口是只有一个抽象方法的接口",
+   "接口都不能用 Lambda 表达式",
+   "以上都不对"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "函数接口指只有一个抽象方法的接口，可用 Lambda 表达式实现。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-094",
+  "kp": "Java·异常处理",
+  "type": "judge",
+  "stem": "一个方法使用 throw 关键字声明要产生的若干个异常。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "throws 在方法声明处声明异常，throw 用于抛出具体的异常对象。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-095",
+  "kp": "Java·异常处理",
+  "type": "blank",
+  "stem": "自定义异常类一般继承 ___ 类。",
+  "options": null,
+  "answer": [
+   "Exception"
+  ],
+  "analysis": "自定义异常类通常继承 Exception 或其子类。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-096",
+  "kp": "Java·异常处理",
+  "type": "judge",
+  "stem": "匿名类属于内部类。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "匿名类是没有名字的内部类，属于内部类。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-097",
+  "kp": "Java·线程与同步",
+  "type": "judge",
+  "stem": "线程新建后，不调用 start 方法也有机会获得 CPU 资源。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "新建线程须调用 start() 才进入就绪状态、有机会获得 CPU 资源。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-098",
+  "kp": "Java·线程与同步",
+  "type": "blank",
+  "stem": "实现 Runnable 接口的类需要重写 ___ 方法，启动线程要调用 Thread 对象的 ___ 方法。",
+  "options": null,
+  "answer": [
+   "run",
+   "start"
+  ],
+  "analysis": "Runnable 目标类重写 run() 定义任务，Thread 对象调用 start() 启动线程。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-099",
+  "kp": "Java·线程与同步",
+  "type": "single",
+  "stem": "默认情况下，所有线程的优先级都是（　　）级。",
+  "options": [
+   "1",
+   "5",
+   "10",
+   "0"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "Java 线程默认优先级为 5，取值范围 1~10。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-100",
+  "kp": "Java·输入输出流",
+  "type": "judge",
+  "stem": "FileInputStream 按字符读取文件。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "FileInputStream 按字节读取文件；按字符读取用 FileReader。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-101",
+  "kp": "Java·输入输出流",
+  "type": "single",
+  "stem": "为了向文件 hello.txt 尾部追加数据，正确的创建语句是（　　）。",
+  "options": [
+   "new FileOutputStream(\"hello.txt\")",
+   "new FileOutputStream(\"hello.txt\", true)",
+   "new FileOutputStream(\"hello.txt\", false)",
+   "new OutputStream(\"hello.txt\", true)"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "new FileOutputStream(\"hello.txt\", true) 中 true 表示追加写入，默认 false 会覆盖。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-102",
+  "kp": "Java·输入输出流",
+  "type": "judge",
+  "stem": "FileReader 按字符读取文件。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "FileReader 按字符读取文件，适合处理文本文件。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-103",
+  "kp": "Java·Swing与事件处理",
+  "type": "judge",
+  "stem": "JFrame 创建的窗口默认是可见的。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   1
+  ],
+  "analysis": "JFrame 窗口默认不可见，需调用 setVisible(true) 显示。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-104",
+  "kp": "Java·Swing与事件处理",
+  "type": "blank",
+  "stem": "调用窗口的 ___ 方法可以设置窗口标题。",
+  "options": null,
+  "answer": [
+   "setTitle(String s)||setTitle"
+  ],
+  "analysis": "JFrame 的 setTitle 方法用于设置窗口标题。",
+  "difficulty": 2,
+  "tag": "1-10章基础练习"
+ },
+ {
+  "id": "javach16-105",
+  "kp": "Java·Swing与事件处理",
+  "type": "judge",
+  "stem": "监视 KeyEvent 事件的监视器必须实现 KeyListener 接口。（　）",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": [
+   0
+  ],
+  "analysis": "监视 KeyEvent 的监视器必须实现 KeyListener 接口并注册到组件上。",
+  "difficulty": 1,
+  "tag": "1-10章基础练习"
+ }
+]

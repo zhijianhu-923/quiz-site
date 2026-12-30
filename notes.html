@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="style.css">
 <style>
   /* 文档页专属样式（与全局「墨蓝纸感」视觉统一） */
+  /* 全局 .panel 的 overflow:hidden 会创建非滚动裁剪容器，使内部 .toc 的 sticky 失效；
+   * 文档页解除裁剪，让目录相对浏览器视口固定，滑到文档最低端仍可见、便于随时跳转 */
+  .panel { overflow: visible; }
   .docs-wrap { display: flex; gap: 20px; align-items: flex-start; }
   .doc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .doc-tab {
@@ -23,10 +26,10 @@
   }
 
   .toc {
-    flex: 0 0 236px; position: sticky; top: 16px;
+    flex: 0 0 236px; position: sticky; top: 16px; z-index: 2;
     background: linear-gradient(180deg, var(--primary-soft), var(--paper));
     border: 1px solid var(--border); border-radius: var(--r);
-    padding: 14px 12px; max-height: calc(100vh - 120px); overflow-y: auto;
+    padding: 14px 12px; max-height: calc(100vh - 40px); overflow-y: auto;
     box-shadow: var(--sh-1);
   }
   .toc::-webkit-scrollbar { width: 5px; }
@@ -152,6 +155,34 @@
     border-radius: 6px;
     box-shadow: inset 0 0 0 1px #b6e4b6;
     padding: 4px 10px; margin: 4px 0;
+  }
+  /* 「我的答案」作答区：蓝色系，与绿色「参考答案」区分；段落布局与答案行一致，不造成选项式移位 */
+  .doc-content p.doc-myans-line {
+    background: linear-gradient(135deg, #e8f2ff, #d6e8ff);
+    color: #1a5fa8; font-weight: 600;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #b6d4f6;
+    padding: 4px 10px; margin: 4px 0;
+  }
+  .doc-content p.doc-myans-body {
+    background: linear-gradient(135deg, #f0f7ff, #e3f0ff);
+    color: #24527d;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #d0e4fa;
+    padding: 2px 10px; margin: 2px 0;
+  }
+  .doc-content .doc-code.doc-myans-code {
+    background: linear-gradient(135deg, #f0f7ff, #e3f0ff);
+    border-left-color: #6aa5e8;
+    color: #1e4a82;
+  }
+  /* 疑似有误题目特殊标记：橙红警示条，位于题干之后，醒目提示答案或题干需核对原卷 */
+  .doc-content p.doc-flag-line {
+    background: linear-gradient(135deg, #fff1e6, #ffe0cc);
+    color: #b34700; font-weight: 700;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #f2b889, inset 3px 0 0 #e8712e;
+    padding: 5px 10px; margin: 4px 0;
   }
   @media (max-width: 820px) { .toc { display: none; } .doc-content { padding: 22px 18px; } }
 </style>
@@ -375,13 +406,33 @@ if (!docsList) {
     let i = 0, anchorSeq = 0;
     let hCount = 0;
     let curAns = null;   /* 当前例题答案字母（大写），供紧随其后的选项列表标注正确项 */
+    let inMyAns = false; /* 是否处于「我的答案：」作答块内，供其后各行统一蓝色作答样式 */
     while (i < lines.length) {
       const raw = lines[i];
       const line = raw.trim();
       if (!line) { i++; continue; }
 
+      /* 围栏代码块（```…```）：整块原样保留缩进与代码内容，不参与标题/列表/答案解析 */
+      if (/^```/.test(line) && doc.type === "md") {
+        const from = i;
+        i++;
+        const buf = [];
+        while (i < lines.length && !/^```/.test(lines[i].trim())) {
+          buf.push(lines[i]);   // 保留原始缩进
+          i++;
+        }
+        if (i < lines.length) i++;
+        const pre = document.createElement("div");
+        pre.className = inMyAns ? "doc-code doc-myans-code" : "doc-code";
+        pre.textContent = buf.join("\n");
+        box.appendChild(pre);
+        reg(from, i - from, pre, buf.join("\n"));
+        continue;
+      }
+
       const h = headingLevel(line, doc.type);
       if (h) {
+        inMyAns = false;
         /* 目录里收录一二级标题 */
         if (h.lv <= 2) {
           const id = "h-" + (++anchorSeq);
@@ -461,6 +512,7 @@ if (!docsList) {
 
       /* 题目行（"12、题干…"）：加粗独立成段，题干中的【X】/（X）答案高亮 */
       if (/^\d{1,3}、/.test(line)) {
+        inMyAns = false;
         const p = document.createElement("p");
         p.className = "q-num";
         p.innerHTML = highlightAns(escapeHtml(line));
@@ -474,10 +526,14 @@ if (!docsList) {
       }
 
       /* 普通段落（集合基数公式含紧贴符号的竖线，左对齐避免换行时被两端拉伸）；
-       * 含答案标记【X】/（X）时一并高亮；「答案：/参考答案：」开头整段绿色高亮 */
+       * 含答案标记【X】/（X）时一并高亮；「答案：/参考答案：」开头整段绿色高亮；
+       * 「我的答案：」开头及其作答块各行蓝色高亮，与参考答案区分 */
       const p = document.createElement("p");
-      if (/^\|[^ ]/.test(line) && /[^ ]\|$/.test(line) && !isTableRow(line)) p.className = "formula";
-      else if (/^(参考答案|答案)[：:]/.test(line)) p.className = "doc-ans-line";
+      if (/^⚠️?\s*【疑似有误】/.test(line)) { p.className = "doc-flag-line"; }
+      else if (/^我的答案[：:]/.test(line)) { p.className = "doc-myans-line"; inMyAns = true; }
+      else if (/^(参考答案|答案)[：:]/.test(line)) { p.className = "doc-ans-line"; inMyAns = false; }
+      else if (inMyAns) p.className = "doc-myans-body";
+      else if (/^\|[^ ]/.test(line) && /[^ ]\|$/.test(line) && !isTableRow(line)) p.className = "formula";
       p.innerHTML = highlightAns(escapeHtml(line));
       box.appendChild(p);
       reg(i, 1, p, line);
