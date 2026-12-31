@@ -124,12 +124,13 @@ function snapshot() {
 
 /* ================= 题目筛选与会话构建 ================= */
 function filteredPool() {
-  /* 以当前学科题库为基础，叠加知识点/题型/难度筛选 */
+  /* 练习模式命中融合组时，从组内全部标签的题合并抽取；试卷/错题模式仍按单标签精确过滤 */
+  const mg = state.mode === "practice" ? practiceMergeOf(cfg.subject, state.filterTag) : null;
   let pool = subjectBank().filter(q =>
     (state.filterKps === null || state.filterKps.has(q.kp)) &&
     (state.filterType === "all" || q.type === state.filterType) &&
     (state.filterDiff === "all" || q.difficulty === Number(state.filterDiff)) &&
-    (state.filterTag === "all" || (q.tag || "") === state.filterTag)
+    (mg ? mg.tags.includes(q.tag || "") : (state.filterTag === "all" || (q.tag || "") === state.filterTag))
   );
   if (state.mode === "wrong") {
     const rec = subjectRecords();
@@ -144,7 +145,8 @@ function buildSession() {
   state.exam = null;
   if (state.mode === "exam") { buildExamPaper(); return; }
   let pool = filteredPool();
-  if (state.shuffled) pool = shuffleArr(pool);
+  const mergedPractice = state.mode === "practice" && practiceMergeOf(cfg.subject, state.filterTag);
+  if (state.shuffled || mergedPractice) pool = shuffleArr(pool);   // 练习融合池默认随机抽题
   /* 每次测验重新打乱单选/多选的选项顺序（答案下标同步重映射，不改原题库） */
   pool = pool.map(shuffleOptions);
   const n = state.count === "all" ? pool.length : Math.min(Number(state.count), pool.length);

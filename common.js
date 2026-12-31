@@ -79,10 +79,27 @@ function setActiveTag(tag, persist) {
     try { localStorage.setItem(TAG_KEY, activeTag); } catch (e) {}
   }
 }
-/* 当前单元题库：学科内按 activeTag 精确过滤 */
+/* ================= 练习模式学科融合组 =================
+ * 练习模式下，同一学科内的多个来源标签合并为一个随机抽取池（如 Java 的
+ * 「试卷b + 1-10章基础练习」、数据结构的「阶段测试一/二/三」），从合并池
+ * 随机抽题；试卷模式、错题模式仍按各原始独立单元运行，不受影响。
+ * 未列入融合组的标签（如「数据结构 · 考纲基础题110题」）保持独立不变。 */
+const PRACTICE_MERGES = [
+  { subject: "Java", tag: "综合练习", name: "Java · 综合练习（试卷b + 1-10章）",
+    tags: ["试卷b", "1-10章基础练习"] },
+  { subject: "数据结构", tag: "阶段测试综合", name: "数据结构 · 阶段测试综合（一 + 二 + 三）",
+    tags: ["数据结构阶段测试一", "数据结构阶段测试二", "数据结构阶段测试三"] }
+];
+/* 若 (学科, 标签) 命中某个练习融合组，返回该组配置，否则 null */
+function practiceMergeOf(sub, tag) {
+  return PRACTICE_MERGES.find(m => m.subject === sub && m.tag === tag) || null;
+}
+/* 当前单元题库：命中练习融合组时返回组内全部标签的题，否则按 activeTag 精确过滤 */
 function scopeBank(sub, tag) {
   const s = sub || activeSubject;
   const t = tag !== undefined ? tag : activeTag;
+  const mg = practiceMergeOf(s, t);
+  if (mg) return subjectBank(s).filter(q => mg.tags.includes(q.tag || ""));
   return subjectBank(s).filter(q => !t || (q.tag || "") === t);
 }
 /* 单元展示名：带标签时以「学科 · 标签」呈现 */
@@ -97,8 +114,11 @@ function scopeKey(sub, tag) {
   const t = tag !== undefined ? tag : activeTag;
   return t ? s + "::" + t : s;
 }
-/* 所有可选单元：[{ subject, tag, name, count }]，按 SUBJECTS 顺序、标签首次出现顺序展开 */
-function bankUnits() {
+/* 所有可选单元：[{ subject, tag, name, count }]，按 SUBJECTS 顺序、标签首次出现顺序展开。
+ * mode === "practice" 时，配置了融合组的学科以「综合练习」单元替代组内各独立标签；
+ * 试卷/错题模式或不传 mode 时，保持原有独立单元划分不变（向后兼容）。 */
+function bankUnits(mode) {
+  const merged = mode === "practice";
   const units = [];
   subjectList().forEach(s => {
     const tags = subjectTags(s.name);
@@ -107,7 +127,19 @@ function bankUnits() {
         count: bank.filter(q => subjectOf(q) === s.name).length });
       return;
     }
+    const consumed = new Set();
+    const mg = merged ? PRACTICE_MERGES.find(m => m.subject === s.name) : null;
+    if (mg) {
+      const groupTags = mg.tags.filter(t => tags.includes(t));
+      if (groupTags.length) {
+        groupTags.forEach(t => consumed.add(t));
+        units.push({ subject: s.name, tag: mg.tag, name: mg.name,
+          count: bank.filter(q => subjectOf(q) === s.name && groupTags.includes(q.tag || "")).length,
+          merged: true });
+      }
+    }
     tags.forEach(t => {
+      if (consumed.has(t)) return;
       units.push({ subject: s.name, tag: t, name: s.name + " · " + t,
         count: bank.filter(q => subjectOf(q) === s.name && q.tag === t).length });
     });

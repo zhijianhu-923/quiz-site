@@ -309,6 +309,10 @@ function setMode(mode) {
   const dbox = $("duration-box");
   if (dbox) dbox.style.display = mode === "exam" ? "" : "none";
   $("btn-start").textContent = mode === "exam" ? "开始考试（跳转答题界面）" : "开始刷题（跳转答题界面）";
+  ensureValidUnit();                   // 练习/试卷模式切换时同步融合或拆分题库单元
+  renderSubjectTabs();
+  renderTopStats();
+  renderKpTree();
   saveCfg();
 }
 
@@ -479,13 +483,15 @@ function renderDocLinks() {
 
 /* ================= 题库单元切换（下拉收纳，记住上次选择） =================
  * 每个单元 = 学科 + 来源标签，作为独立题库：题目、进度、错题本、统计、考试记录、
- * 重置全部互相隔离。带标签的学科（如 Java 两份试卷）在下拉中展开为多个并列条目。 */
+ * 重置全部互相隔离。练习模式下，配置了融合组的学科（Java 试卷b+1-10章、
+ * 数据结构阶段测试一/二/三）合并为一个「综合练习」单元随机抽题；试卷/错题模式
+ * 仍展开为各原始独立单元，未列入融合组的标签（如数据结构考纲基础题110题）始终独立。 */
 function unitValue(u) { return u.subject + "||" + u.tag; }
 function currentUnitValue() { return activeSubject + "||" + activeTag; }
 function renderSubjectTabs() {
   const sel = $("subject-select");
   sel.innerHTML = "";
-  bankUnits().forEach(u => {
+  bankUnits(state.mode).forEach(u => {
     const opt = document.createElement("option");
     opt.value = unitValue(u);
     opt.textContent = u.name + "（" + u.count + " 题）";
@@ -507,16 +513,29 @@ function setSubject(name, tag) {
   renderKpTree();
   renderDocLinks();
 }
+/* 切换模式后校正当前单元：练习模式自动落到该学科的融合单元，
+ * 试卷/错题模式自动落回原独立单元，保证下拉始终有合法选中项。 */
+function ensureValidUnit() {
+  const units = bankUnits(state.mode);
+  if (units.some(u => unitValue(u) === currentUnitValue())) return;
+  const sub = activeSubject;
+  const mg = PRACTICE_MERGES.find(m => m.subject === sub);
+  if (mg) {
+    if (state.mode === "practice" && mg.tags.includes(activeTag)) {
+      setActiveTag(mg.tag); return;
+    }
+    if (state.mode !== "practice" && activeTag === mg.tag) {
+      setActiveTag(mg.tags[0]); return;
+    }
+  }
+  const first = units.find(u => u.subject === sub) || units[0];
+  setActiveSubject(first.subject);
+  setActiveTag(first.tag);
+}
 
 /* ================= 初始化 ================= */
 (function initSubject() {
-  const units = bankUnits();
-  const cur = currentUnitValue();
-  if (!units.some(u => unitValue(u) === cur)) {
-    const first = units[0];
-    setActiveSubject(first.subject, false);
-    setActiveTag(first.tag, false);
-  }
+  ensureValidUnit();
 })();
 setMode(state.mode);
 $("count-select").value = state.count;

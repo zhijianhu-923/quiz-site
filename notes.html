@@ -156,6 +156,15 @@
     box-shadow: inset 0 0 0 1px #b6e4b6;
     padding: 4px 10px; margin: 4px 0;
   }
+  /* 解析行高亮：浅蓝灰底 + 深蓝灰字，与绿色答案徽章/答案行区分，便于对照解题思路 */
+  .doc-content p.doc-analysis-line {
+    background: linear-gradient(135deg, #f3f7fd, #e8f0fa);
+    color: #35527a;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #d7e4f5;
+    padding: 4px 10px; margin: 4px 0;
+    font-size: 14px; line-height: 1.75;
+  }
   /* 「我的答案」作答区：蓝色系，与绿色「参考答案」区分；段落布局与答案行一致，不造成选项式移位 */
   .doc-content p.doc-myans-line {
     background: linear-gradient(135deg, #e8f2ff, #d6e8ff);
@@ -184,6 +193,101 @@
     box-shadow: inset 0 0 0 1px #f2b889, inset 3px 0 0 #e8712e;
     padding: 5px 10px; margin: 4px 0;
   }
+
+  /* ================= 复习提纲专属美化（flavor:outline，仅影响该文档） ================= */
+  .doc-content.doc-outline { padding: 30px 38px 44px; }
+  .doc-outline h1.doc-title {
+    text-align: center; font-size: 25px; color: #fff; border-bottom: none;
+    background: linear-gradient(120deg, var(--primary-deep), var(--primary) 62%, #6b84ec);
+    border-radius: 12px; padding: 20px 24px; margin: 0 0 10px;
+    box-shadow: 0 6px 18px rgba(58, 86, 200, .22);
+  }
+  /* 章标题（md 的 ## → h3）：左侧渐变色条 + 浅蓝底纹，与正文形成清晰层级 */
+  .doc-outline h3.ol-h-chapter {
+    font-size: 18px; color: var(--primary-deep); margin: 30px 0 14px;
+    padding: 10px 16px 10px 18px; border-radius: 0 10px 10px 0;
+    border-left: 5px solid var(--primary-2);
+    border-bottom: 1px solid #dfe6ff;
+    background: linear-gradient(90deg, var(--primary-soft), rgba(234, 240, 255, .25) 70%, transparent);
+  }
+  /* 大题类章节用暖色系，与知识点章区分 */
+  .doc-outline h3.ol-h-exam {
+    color: #9a4a00; border-left-color: #e8873a;
+    background: linear-gradient(90deg, #fff0e0, rgba(255, 240, 224, .3) 70%, transparent);
+    border-bottom-color: #f6dcc0;
+  }
+  .doc-outline h3.ol-h-answer {
+    color: #137a46; border-left-color: #34b373;
+    background: linear-gradient(90deg, #e6f8ee, rgba(230, 248, 238, .3) 70%, transparent);
+    border-bottom-color: #c4ecd6;
+  }
+  .doc-outline p.ol-subtitle {
+    text-align: center; color: var(--muted); font-size: 13.5px;
+    margin: 0 0 18px; letter-spacing: .4px;
+  }
+  /* 知识点条目：卡片化，术语蓝色胶囊 + 说明 + 页码徽章 */
+  .doc-outline p.ol-kp {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 9px;
+    background: #fff; border: 1px solid #e6ecfb; border-left: 3px solid #a8bdf5;
+    border-radius: 8px; padding: 9px 13px; margin: 7px 0;
+    box-shadow: 0 1px 3px rgba(40, 65, 140, .04);
+    text-align: left; line-height: 1.75;
+  }
+  .doc-outline p.ol-kp:hover { border-left-color: var(--primary-2); background: #fcfdff; }
+  .doc-outline p.ol-kp .ol-term {
+    flex: 0 0 auto; font-weight: 700; font-size: 14px; color: var(--primary-deep);
+    background: var(--primary-weak); border: 1px solid #dbe4ff;
+    border-radius: 6px; padding: 1px 9px; white-space: nowrap;
+  }
+  .doc-outline p.ol-kp .ol-desc { flex: 1 1 260px; color: var(--text); font-size: 14.5px; }
+  .doc-outline p.ol-kp .ol-page {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #7a8aa8;
+    background: #f1f4fa; border: 1px solid #e2e8f3; border-radius: 999px;
+    padding: 1px 8px; white-space: nowrap;
+  }
+  /* 小节标签头：情境(蓝)/步骤(绿)/易错(橙红)/分析(紫) */
+  .doc-outline p.ol-label {
+    display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    font-weight: 700; font-size: 14.5px; border-radius: 7px;
+    padding: 7px 12px; margin: 14px 0 8px; text-align: left;
+  }
+  .doc-outline p.ol-label .ol-badge {
+    flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: #fff;
+    border-radius: 5px; padding: 2px 9px; white-space: nowrap;
+  }
+  .doc-outline p.ol-label .ol-rest { color: var(--text); font-weight: 600; font-size: 14px; }
+  .doc-outline p.ol-label-situation { background: #eef3ff; box-shadow: inset 0 0 0 1px #d6e2ff; }
+  .doc-outline p.ol-label-situation .ol-badge { background: #3a5cc8; }
+  .doc-outline p.ol-label-steps { background: #e9f8f0; box-shadow: inset 0 0 0 1px #c8ecd7; }
+  .doc-outline p.ol-label-steps .ol-badge { background: #1e9660; }
+  .doc-outline p.ol-label-warn { background: #fff1e6; box-shadow: inset 0 0 0 1px #f4d3b4; }
+  .doc-outline p.ol-label-warn .ol-badge { background: #d9681f; }
+  .doc-outline p.ol-label-analysis { background: #f2eeff; box-shadow: inset 0 0 0 1px #dfd6ff; }
+  .doc-outline p.ol-label-analysis .ol-badge { background: #7250cc; }
+  /* 情境/步骤/易错/分析下的正文行：缩进 + 细左边框 */
+  .doc-outline p.ol-item {
+    padding: 3px 0 3px 14px; margin: 3px 0; border-left: 2px solid #dce4f7;
+    color: var(--text-soft); font-size: 14.5px; line-height: 1.8;
+  }
+  .doc-outline p.ol-item.ol-in-warn { border-left-color: #f2c49a; color: #8a4b16; }
+  .doc-outline p.ol-item.ol-in-steps { border-left-color: #b8e5ce; }
+  .doc-outline p.ol-subhead {
+    font-weight: 700; font-size: 14.5px; color: var(--primary-deep);
+    margin: 12px 0 6px; padding-left: 10px; border-left: 3px solid var(--primary-2);
+  }
+  /* 代码块：加深底纹与行距、顶部 SQL 标签，便于对照阅读 */
+  .doc-outline .doc-code {
+    font-family: Consolas, "Courier New", monospace; font-size: 13.5px; line-height: 1.7;
+    background: #f6f8fe; border: 1px solid #dce4f7; border-left: 4px solid #5574e8;
+    border-radius: 8px; padding: 26px 16px 12px; margin: 10px 0; position: relative;
+    box-shadow: 0 2px 8px rgba(40, 65, 140, .06);
+  }
+  .doc-outline .doc-code::before {
+    content: "SQL"; position: absolute; top: 5px; left: 12px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 1px; color: #5574e8;
+    background: #e6ecff; border-radius: 4px; padding: 1px 7px;
+  }
+  .doc-outline p.doc-ans-line { font-size: 14px; line-height: 1.85; padding: 9px 13px; margin: 10px 0; }
   @media (max-width: 820px) { .toc { display: none; } .doc-content { padding: 22px 18px; } }
 </style>
 </head>
@@ -368,15 +472,39 @@ if (!docsList) {
   }
 
   /* 例题答案高亮：输入已 escapeHtml 的安全字符串，把【X】/【 】/（X）包裹为徽章 span。
-   * 【X】（X∈A-D）→ 绿色答案徽章；【 】空白 → 橙色「缺失」提示。
+   * 【X】/【ABC】（多选）→ 绿色答案徽章；【 】空白 → 橙色「缺失」提示。
    * escapeHtml 不转义中文方括号【】与全角圆括号（），正则可安全匹配。 */
   function highlightAns(safe) {
     if (!safe) return safe;
-    safe = safe.replace(/【\s*([A-D]?)\s*】/g, (m, x) =>
-      '<span class="doc-ans' + (x ? '' : ' doc-ans-empty') + '">【' + (x || '？') + '】</span>');
+    safe = safe.replace(/【\s*([A-Da-d]*)\s*】/g, (m, x) =>
+      '<span class="doc-ans' + (x ? '' : ' doc-ans-empty') + '">【' + (x ? x.toUpperCase() : '？') + '】</span>');
     safe = safe.replace(/（\s*([A-Da-d])\s*）/g, (m, x) =>
       '<span class="doc-ans">（' + x.toUpperCase() + '）</span>');
     return safe;
+  }
+
+  /* 复习提纲结构化渲染：术语胶囊 / 页码徽章 / 小节标签头 / 条目缩进（仅 flavor:outline） */
+  function outlineLine(line) {
+    const esc = s => highlightAns(escapeHtml(s));
+    if (/^王珊、/.test(line)) return { cls: "ol-subtitle", html: esc(line) };
+    const lm = line.match(/^(同类题情境|答题步骤|易错提醒|分析)[：:]\s*(.*)$/);
+    if (lm) {
+      const map = { "同类题情境": "situation", "答题步骤": "steps", "易错提醒": "warn", "分析": "analysis" };
+      const rest = lm[2] ? '<span class="ol-rest">' + esc(lm[2]) + '</span>' : "";
+      return { cls: "ol-label ol-label-" + map[lm[1]],
+        html: '<span class="ol-badge">' + escapeHtml(lm[1]) + '</span>' + rest };
+    }
+    const pm = line.match(/^([^：:]{2,28})[：:]\s*(.+)$/);
+    if (pm) {
+      const pgm = pm[2].match(/^(.*?)(\s*P\d+(?:[—\-–]\d+)?(?:起|前后)?)\s*$/);
+      const desc = pgm ? pgm[1] : pm[2];
+      const page = pgm ? '<span class="ol-page">' + escapeHtml(pgm[2].trim()) + '</span>' : "";
+      return { cls: "ol-kp",
+        html: '<span class="ol-term">' + escapeHtml(pm[1]) + '</span>' +
+              '<span class="ol-desc">' + esc(desc) + '</span>' + page };
+    }
+    if (/^\d+\.\s*[^：:]{2,20}$/.test(line)) return { cls: "ol-subhead", html: esc(line) };
+    return { cls: "ol-item", html: esc(line) };
   }
 
   /* 渲染一篇文档：标题分级 + 列表 + 目录锚点 + 搜索块登记 */
@@ -384,6 +512,7 @@ if (!docsList) {
     const box = $("doc-content");
     const toc = $("toc");
     box.innerHTML = "";
+    box.className = "doc-content" + (doc.flavor === "outline" ? " doc-outline" : "");
     toc.innerHTML = "<h4>目录</h4>";
     searchBlocks = [];              // 重置当前文档的搜索块
     clearSearch();
@@ -407,10 +536,13 @@ if (!docsList) {
     let hCount = 0;
     let curAns = null;   /* 当前例题答案字母（大写），供紧随其后的选项列表标注正确项 */
     let inMyAns = false; /* 是否处于「我的答案：」作答块内，供其后各行统一蓝色作答样式 */
+    let olSection = "";  /* 复习提纲当前小节类型（situation/steps/warn/analysis），供正文行缩进配色 */
     while (i < lines.length) {
       const raw = lines[i];
       const line = raw.trim();
       if (!line) { i++; continue; }
+      /* 复习提纲：内容首行「# 主标题」与 h1.doc-title 重复，跳过以免出现双标题 */
+      if (doc.flavor === "outline" && i === 0 && /^#\s/.test(line)) { i++; continue; }
 
       /* 围栏代码块（```…```）：整块原样保留缩进与代码内容，不参与标题/列表/答案解析 */
       if (/^```/.test(line) && doc.type === "md") {
@@ -433,12 +565,17 @@ if (!docsList) {
       const h = headingLevel(line, doc.type);
       if (h) {
         inMyAns = false;
+        olSection = "";
         /* 目录里收录一二级标题 */
         if (h.lv <= 2) {
           const id = "h-" + (++anchorSeq);
           const el = document.createElement("h" + (h.lv + 1));   // h2/h3
           el.id = id;
           el.textContent = (h.full || h.text).replace(/^#+\s*/, "");
+          if (doc.flavor === "outline") {
+            el.className = /大题参考答案/.test(el.textContent) ? "ol-h-answer"
+              : /大题/.test(el.textContent) ? "ol-h-exam" : "ol-h-chapter";
+          }
           box.appendChild(el);
           reg(i, 1, el, el.textContent, true);
           const a = document.createElement("a");
@@ -469,9 +606,9 @@ if (!docsList) {
           const li = document.createElement("li");
           const txt = t.replace(/^( •\s*|•\s*|[-*]\s+)/, "");
           li.textContent = txt;
-          /* 选项行形如 "A、…"：若字母与题干答案一致，标注为正确选项 */
+          /* 选项行形如 "A、…"：若字母属于题干答案（单选/多选），标注为正确选项 */
           const om = txt.match(/^([A-Da-d])\s*[、.．]/);
-          if (curAns && om && om[1].toUpperCase() === curAns) {
+          if (curAns && om && curAns.includes(om[1].toUpperCase())) {
             li.className = "doc-opt-correct";
           }
           ul.appendChild(li);
@@ -518,8 +655,8 @@ if (!docsList) {
         p.innerHTML = highlightAns(escapeHtml(line));
         box.appendChild(p);
         reg(i, 1, p, line);
-        /* 提取题干答案字母（优先【X】/（X）徽章，避免 P(A) 等半角数学括号误判），供后续选项列表标注正确项；提取失败置空避免误沿用 */
-        const am = line.match(/【\s*([A-Da-d])\s*】/) || line.match(/（\s*([A-Da-d])\s*）/);
+        /* 提取题干答案字母（优先【X】/【ABC】/（X）徽章，避免 P(A) 等半角数学括号误判），供后续选项列表标注正确项；提取失败置空避免误沿用 */
+        const am = line.match(/【\s*([A-Da-d]+)\s*】/) || line.match(/（\s*([A-Da-d])\s*）/);
         curAns = am ? am[1].toUpperCase() : null;
         i++;
         continue;
@@ -533,8 +670,20 @@ if (!docsList) {
       else if (/^我的答案[：:]/.test(line)) { p.className = "doc-myans-line"; inMyAns = true; }
       else if (/^(参考答案|答案)[：:]/.test(line)) { p.className = "doc-ans-line"; inMyAns = false; }
       else if (inMyAns) p.className = "doc-myans-body";
+      else if (doc.flavor !== "outline" && /^(解析|分析|答案解析|考点)[：:]/.test(line)) p.className = "doc-analysis-line";
       else if (/^\|[^ ]/.test(line) && /[^ ]\|$/.test(line) && !isTableRow(line)) p.className = "formula";
-      p.innerHTML = highlightAns(escapeHtml(line));
+      if (doc.flavor === "outline" && !p.className) {
+        const ol = outlineLine(line);
+        p.className = ol.cls;
+        if (ol.cls.indexOf("ol-label-") >= 0) {
+          olSection = ol.cls.replace("ol-label ol-label-", "");
+        } else if (ol.cls === "ol-item" && (olSection === "steps" || olSection === "warn")) {
+          p.className += " ol-in-" + olSection;
+        }
+        p.innerHTML = ol.html;
+      } else {
+        p.innerHTML = highlightAns(escapeHtml(line));
+      }
       box.appendChild(p);
       reg(i, 1, p, line);
       i++;

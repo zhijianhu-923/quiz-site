@@ -106,8 +106,8 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   assert.ok(docLinks && docLinks.children.length === docSubjectCount,
     "主页文档入口按有文档的学科数动态渲染（" + docSubjectCount + " 个）");
   assert.strictEqual(docLinks.children[0].href, "notes.html?subject=" + encodeURIComponent("Web 前端技术"), "链接带学科参数");
-  const unitCount = vm.runInContext("bankUnits().length", r.sandbox);
-  assert.strictEqual(r.byId["subject-select"].children.length, unitCount, "题库下拉选项数与 bankUnits() 一致（" + unitCount + " 个独立单元）");
+  const unitCount = vm.runInContext("bankUnits(state.mode).length", r.sandbox);
+  assert.strictEqual(r.byId["subject-select"].children.length, unitCount, "题库下拉选项数与当前模式的 bankUnits(state.mode) 一致（" + unitCount + " 个单元）");
   assert.strictEqual(r.byId["subject-select"].value, vm.runInContext("currentUnitValue()", r.sandbox), "题库下拉默认选中当前单元");
   assert.ok(r.byId["kp-tree"].children.length > 0, "知识点树渲染");
   console.log("index.html 运行时执行通过（文档入口 " + docSubjectCount + " 链接、学科下拉 " + subjCount + " 项、知识点树均渲染）");
@@ -339,7 +339,7 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   const subjNames = vm.runInContext("subjectList().map(s => s.name)", ri.sandbox);
   assert.ok(subjNames.includes("测试新学科"), "subjectList() 自动纳入新学科");
   const tabs = ri.byId["subject-select"].children;
-  assert.strictEqual(tabs.length, vm.runInContext("bankUnits().length", ri.sandbox), "主页题库下拉自动同步新学科（" + tabs.length + " 个单元）");
+  assert.strictEqual(tabs.length, vm.runInContext("bankUnits(state.mode).length", ri.sandbox), "主页题库下拉自动同步新学科（" + tabs.length + " 个单元）");
   assert.ok(tabs.some(t => t.textContent.includes("测试新学科")), "新学科下拉选项已渲染");
   assert.ok(ri.byId["doc-links"].children.some(a => a.href.includes(encodeURIComponent("测试新学科"))),
     "新学科文档入口自动出现");
@@ -754,10 +754,11 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   assert.ok(java.every(q => q.tag === TAG), "45 道 Java 题全部带来源标签 " + TAG);
   assert.strictEqual(all.filter(q => q.tag === TAG).length, 45, "仅 Java 这 45 题带该标签，无越界");
 
-  /* 首页：Java 拆成两个独立题库单元，直接并列在题库下拉中，无「全部标签」混刷项 */
+  /* 首页（试卷模式）：Java 拆成两个独立题库单元，直接并列在题库下拉中，无「全部标签」混刷项 */
   const rIdx = runPage("index.html?paper-tag", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
+  vm.runInContext("setMode('exam')", rIdx.sandbox);
   const subOpts = rIdx.byId["subject-select"].children;
   const javaUnits = subOpts.filter(c => c.value && c.value.startsWith("Java||"));
   assert.strictEqual(javaUnits.length, 2, "题库下拉将 Java 展开为两个独立单元");
@@ -856,10 +857,11 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
     }
   });
 
-  /* 首页：学科下拉自动含数据结构，选中后试卷标签下拉含阶段测试一 */
+  /* 首页（试卷模式）：学科下拉自动含数据结构，选中后试卷标签下拉含阶段测试一 */
   const rIdx = runPage("index.html?ds-sub", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
+  vm.runInContext("setMode('exam')", rIdx.sandbox);
   const dsUnits = rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("数据结构||"));
   assert.strictEqual(dsUnits.length, 4, "首页题库下拉将数据结构拆为四个独立单元");
   assert.ok(dsUnits.some(c => c.value === "数据结构||" + TAG && c.textContent.includes("65 题")),
@@ -945,10 +947,11 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
     }
   });
 
-  /* 首页：数据结构拆为四个独立单元（阶段测试一 65 / 阶段测试二 32 / 考纲基础题110题 110 / 阶段测试三 6） */
+  /* 首页（试卷模式）：数据结构拆为四个独立单元（阶段测试一 65 / 阶段测试二 32 / 考纲基础题110题 110 / 阶段测试三 6） */
   const rIdx = runPage("index.html?ds2-sub", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
+  vm.runInContext("setMode('exam')", rIdx.sandbox);
   const dsUnits = rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("数据结构||"));
   assert.strictEqual(dsUnits.length, 4, "首页题库下拉数据结构含四个独立单元");
   assert.ok(dsUnits.some(c => c.value === "数据结构||" + TAG) &&
@@ -1015,10 +1018,11 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
       assert.strictEqual(check(s, [(s.answer[0] + 1) % s.options.length]), false, q.id + " 洗牌后错选判错");
     }
   });
-  /* 首页：Java 拆成两个独立单元（试卷b 45 / 1-10章基础练习 203） */
+  /* 首页（试卷模式）：Java 拆成两个独立单元（试卷b 45 / 1-10章基础练习 203） */
   const rIdx = runPage("index.html?java-ch110-sub", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
+  vm.runInContext("setMode('exam')", rIdx.sandbox);
   const javaUnits = rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("Java||"));
   assert.strictEqual(javaUnits.length, 2, "首页题库下拉 Java 含两个独立单元");
   assert.ok(javaUnits.some(c => c.value === "Java||" + TAG && c.textContent.includes("203 题")) &&
@@ -1170,47 +1174,43 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
 
 /* ---------- 25. 学科文档例题答案补全与高亮渲染 ---------- */
 {
-  /* 数据层：操作系统原文档有 20 道题答案为空【 】，已逐题按教材补全；现空白应归零、有答案【X】应 = 40 */
+  /* 数据层：操作系统文档已按题库 312 题重建，每题均带答案徽章/参考答案行与解析行，无空白答案 */
   const osContent = vm.runInContext("KNOWLEDGE_DOCS['操作系统'][0].content", (() => {
     const c = vm.createContext({}); vm.runInContext(docsCode, c); return c;
   })());
+  const osLines = osContent.split('\n');
+  const qNums = osLines.map(l => l.trim().match(/^(\d{1,3})、/)).filter(Boolean).map(m => Number(m[1]));
+  assert.strictEqual(qNums.length, 312, "操作系统文档题号共 312 道");
+  assert.ok(qNums.every((n, i) => n === i + 1), "题号 1..312 连续");
   const blankAns = (osContent.match(/【\s*】/g) || []).length;
-  const filledAns = (osContent.match(/【\s*[A-D]\s*】/g) || []).length;
-  assert.strictEqual(blankAns, 0, "操作系统文档无空白答案【 】（20 道原缺失题已全部补全）");
-  assert.strictEqual(filledAns, 40, "操作系统文档【X】答案标记共 40 处（原 20 + 补 20）");
-  /* 抽检补全的答案正确性（依据操作系统教材） */
-  const ansOf = n => {
-    const m = osContent.match(new RegExp(n + "、[^\\n【]*?【\\s*([A-D])\\s*】"));
-    return m ? m[1] : null;
-  };
-  assert.strictEqual(ansOf(2), "D", "题2 多道程序设计 → D");
-  assert.strictEqual(ansOf(8), "D", "题8 执行→就绪（时间片用完）→ D");
-  assert.strictEqual(ansOf(16), "D", "题16 错误描述（进程是指令集合）→ D");
-  assert.strictEqual(ansOf(23), "C", "题23 3进程各需5资源无死锁最少 = 3×4+1 = 13 → C");
-  assert.strictEqual(ansOf(26), "A", "题26 分页解决内存碎片 → A");
-  assert.strictEqual(ansOf(31), "B", "题31 24位逻辑地址8位段号 → 2^16 → B");
-  assert.strictEqual(ansOf(34), "D", "题34 FIFO Belady 异常 → 可能增加也可能减少 → D");
-  assert.strictEqual(ansOf(40), "D", "题40 设备分配算法 → 先来先服务 → D");
+  const badgeAns = (osContent.match(/【[A-D]+】/g) || []).length;
+  const ansLines = (osContent.match(/^参考答案：/gm) || []).length;
+  const analysisLines = (osContent.match(/^解析：/gm) || []).length;
+  assert.strictEqual(blankAns, 0, "操作系统文档无空白答案徽章【 】");
+  assert.strictEqual(badgeAns, 275, "选择题/多选题/判断题题干答案徽章共 275 处（200 单选 + 9 多选 + 66 判断）");
+  assert.strictEqual(ansLines, 37, "填空/计算/简答题参考答案行共 37 处（12 填空 + 15 计算 + 10 简答）");
+  assert.strictEqual(analysisLines, 312, "312 道题全部带解析行，无遗漏");
 
-  /* 渲染层：操作系统文档渲染后，题干行的【X】被包裹为 <span class="doc-ans">，且 textContent 保留原答案字母（搜索可用） */
+  /* 渲染层：题干【X】徽章、正确选项 li.doc-opt-correct、参考答案行 doc-ans-line、解析行 doc-analysis-line 均高亮 */
   const rOs = runPage("notes.html?os-ans", "?subject=" + encodeURIComponent("操作系统"), [
     bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
   ]);
   const osBlocks = rOs.byId["doc-content"].children;
-  /* 题干段落（p.q-num）含答案徽章 span */
   const qWithBadge = osBlocks.filter(el => el.tagName === "p" && el.className === "q-num" &&
     el.innerHTML.includes('<span class="doc-ans">'));
-  assert.ok(qWithBadge.length >= 40, "操作系统题干行【X】答案均渲染为绿色徽章（≥40 处，实际 " + qWithBadge.length + "）");
-  /* 徽章内文本仍为【X】，textContent 派生保留答案字母（供搜索定位） */
-  const sample = qWithBadge.find(el => el.textContent.includes("将一个以上的作业放入内存"));
-  assert.ok(sample, "题2 题干段落已渲染");
-  assert.ok(sample.innerHTML.includes('<span class="doc-ans">【D】</span>'), "题2 答案【D】高亮徽章");
-  assert.ok(/【D】/.test(sample.textContent), "题2 textContent 保留【D】（搜索可命中）");
-  /* 不存在空答案徽章（空白已补全） */
-  assert.ok(!osBlocks.some(el => el.innerHTML.includes('doc-ans-empty')), "无空答案橙色提示（缺失题已补全）");
+  assert.strictEqual(qWithBadge.length, 275, "275 道客观题题干答案均渲染为绿色徽章");
+  const sample = qWithBadge.find(el => el.textContent.includes("操作系统中采用多道程序设计技术"));
+  assert.ok(sample, "题1 题干段落已渲染");
+  assert.ok(sample.innerHTML.includes('<span class="doc-ans">【A】</span>'), "题1 答案【A】高亮徽章");
+  assert.ok(/【A】/.test(sample.textContent), "题1 textContent 保留【A】（搜索可命中）");
+  assert.ok(!osBlocks.some(el => el.innerHTML.includes('doc-ans-empty')), "无空答案橙色提示");
+  const ansLineEls = osBlocks.filter(el => el.tagName === "p" && el.className === "doc-ans-line");
+  const analysisEls = osBlocks.filter(el => el.tagName === "p" && el.className === "doc-analysis-line");
+  assert.strictEqual(ansLineEls.length, 37, "37 行参考答案渲染为绿色高亮");
+  assert.strictEqual(analysisEls.length, 312, "312 行解析渲染为蓝色高亮（doc-analysis-line）");
+  assert.ok(/\.doc-content p\.doc-analysis-line\s*\{[^}]*background/.test(read("notes.html")), "解析行高亮样式存在");
 
-  /* 选项标注：题干答案对应的正确选项 li 带 doc-opt-correct 类（与题干徽章同色系绿色高亮 + ✓） */
-  /* li 是 ul 的子元素（非 doc-content 直接子），需遍历 ul.children 收集 */
+  /* 选项标注：正确选项 li 带 doc-opt-correct（含多选题多个正确项） */
   const allLi = [];
   osBlocks.forEach(el => {
     if (el.tagName === "ul" && Array.isArray(el.children)) {
@@ -1218,19 +1218,20 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
     }
   });
   const optCorrect = allLi.filter(li => li.classList && li.classList.contains("doc-opt-correct"));
-  assert.ok(optCorrect.length >= 40, "操作系统正确选项被标注高亮（≥40 处，实际 " + optCorrect.length + "）");
-  /* 抽检题8：答案【D】，正确选项「D、时间片用完」应被标注（用「D、」前缀精确匹配，避免命中第7题同为「时间片用完」的 B 选项） */
-  const q8Right = optCorrect.find(li => /^D[、.．]\s*时间片用完/.test(li.textContent || ""));
-  assert.ok(q8Right, "题8 正确选项「D、时间片用完」被标注");
-  /* 抽检题2：答案【D】，正确选项「D、多道程序设计」应被标注 */
-  const q2Right = optCorrect.find(li => /^D[、.．]\s*多道程序设计/.test(li.textContent || ""));
-  assert.ok(q2Right, "题2 正确选项「D、多道程序设计」被标注");
-  /* 错误选项不被标注：题8 错误项「A、进程调度」不应带 doc-opt-correct */
-  const q8Wrong = allLi.find(li => li && !(li.classList && li.classList.contains("doc-opt-correct")) &&
-    /^A[、.．]\s*进程调度\s*$/.test(li.textContent || ""));
-  assert.ok(q8Wrong, "题8 错误选项「A、进程调度」不被标注（仅正确项高亮）");
-  /* 选项标注数应 ≤ 带答案题数（每题至多标注 1 个正确选项） */
-  assert.ok(optCorrect.length <= 260, "正确选项标注数不超过带答案题数（" + optCorrect.length + " ≤ 260）");
+  assert.ok(optCorrect.length >= 275, "正确选项被标注高亮（≥275，实际 " + optCorrect.length + "）");
+  const q1Right = optCorrect.find(li => /^A[、.．]\s*利用率\s*$/.test(li.textContent || ""));
+  assert.ok(q1Right, "题1 正确选项「A、利用率」被标注");
+  const q1Wrong = allLi.find(li => li && !(li.classList && li.classList.contains("doc-opt-correct")) &&
+    /^B[、.．]\s*可靠性\s*$/.test(li.textContent || ""));
+  assert.ok(q1Wrong, "题1 错误选项「B、可靠性」不被标注（仅正确项高亮）");
+  /* 判断题与多选题的正确项高亮 */
+  assert.ok(optCorrect.some(li => /^[AB][、.．]\s*(正确|错误)\s*$/.test(li.textContent || "")), "判断题正确选项被高亮");
+  /* 11 个知识点锚点全部命中题号行 */
+  const osAnchors = vm.runInContext("KP_ANCHORS['操作系统']", (() => {
+    const c = vm.createContext({}); vm.runInContext(docsCode, c); return c;
+  })());
+  assert.strictEqual(Object.keys(osAnchors).length, 11, "操作系统 11 个知识点锚点完整");
+  assert.ok(Object.values(osAnchors).every(a => /^\d+、/.test((osLines[a.line] || '').trim())), "11 个锚点全部命中题号行");
 
   /* 离散数学文档：已统一为操作系统样式「N、题干【X】」+ 每行「- A、」选项，答案徽章与正确选项均高亮 */
   const rDm = runPage("notes.html?dm-ans", "?subject=" + encodeURIComponent("离散数学"), [
@@ -1456,10 +1457,11 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
       assert.strictEqual(check(s, s.answer), true, q.id + " 洗牌后判对");
     }
   });
-  /* 首页：数据结构四个独立单元（65 / 32 / 110 / 6） */
+  /* 首页（试卷模式）：数据结构四个独立单元（65 / 32 / 110 / 6） */
   const rIdx = runPage("index.html?ds110-sub", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
+  vm.runInContext("setMode('exam')", rIdx.sandbox);
   const dsUnits = rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("数据结构||"));
   assert.strictEqual(dsUnits.length, 4, "首页题库下拉数据结构含四个独立单元");
   assert.ok(dsUnits.some(c => c.value === "数据结构||" + TAG && c.textContent.includes("110 题")),
@@ -1564,14 +1566,16 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
       assert.strictEqual(check(s, [(s.answer[0] + 1) % s.options.length]), false, q.id + " 洗牌后错选判错");
     }
   });
-  /* 首页：题库下拉新增「数据库原理」独立单元 26 题 */
+  /* 首页：题库下拉新增「数据库原理」独立单元（模拟试卷 26 题 + 复习提纲提取 99 题） */
   const rIdx = runPage("index.html?db-sub", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
   const dbUnits = rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("数据库原理||"));
-  assert.strictEqual(dbUnits.length, 1, "首页题库下拉数据库原理含 1 个独立单元");
+  assert.strictEqual(dbUnits.length, 2, "首页题库下拉数据库原理含 2 个独立单元");
   assert.ok(dbUnits[0].value === "数据库原理||" + TAG && dbUnits[0].textContent.includes("26 题"),
     "数据库原理 · 模拟试卷（26 题）为独立单元");
+  assert.ok(dbUnits[1].value === "数据库原理||数据库原理复习提纲" && dbUnits[1].textContent.includes("99 题"),
+    "数据库原理 · 复习提纲（99 题）为独立单元");
   /* 答题页：按标签过滤 26 题；组卷总分 100 */
   const p = new URLSearchParams();
   p.set("mode", "practice"); p.set("subject", "数据库原理"); p.set("tag", TAG);
@@ -1586,11 +1590,11 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   ]);
   assert.strictEqual(Object.values(vm.runInContext("state.exam", rE.sandbox).paper).reduce((a, b) => a + b, 0), 100,
     "数据库原理试卷组卷总分 100");
-  /* 文档页：数据库原理 1 篇文档，10 徽章 + 10 正确选项 + 16 答案行 + 3 大题型章节 + 13 锚点 */
+  /* 文档页：数据库原理 3 篇文档（模拟试卷 + 期末复习提纲 + 复习提纲题库），默认 doc=0 为模拟试卷，10 徽章 + 10 正确选项 + 16 答案行 + 3 大题型章节 + 13 锚点 */
   const rDoc = runPage("notes.html?db-doc", "?subject=" + encodeURIComponent("数据库原理"), [
     bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))
   ]);
-  assert.strictEqual(rDoc.byId["doc-tabs"].children.length, 1, "文档页显示数据库原理 1 篇文档");
+  assert.strictEqual(rDoc.byId["doc-tabs"].children.length, 3, "文档页显示数据库原理 3 篇文档");
   const blocks = rDoc.byId["doc-content"].children;
   const badge = blocks.filter(el => el.tagName === "p" && el.innerHTML.includes('<span class="doc-ans">【'));
   assert.strictEqual(badge.length, 10, "渲染 10 个题干【X】绿色徽章");
@@ -1611,7 +1615,7 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   const docLines = vm.runInContext("KNOWLEDGE_DOCS['数据库原理'][0].content", dc).split("\n");
   assert.ok(Object.values(anchors).every(a => a.doc === 0 && /^\d{1,3}、/.test(docLines[a.line] || "")),
     "13 个锚点全部命中对应题目行");
-  console.log("数据库原理新增学科校验通过（26 题=10 单选+11 填空+5 应用、6 模块 13 叶子、答案逐题核对、同义容错、10 单选洗牌稳定、独立单元、组卷 100、1 篇文档 10 徽章+10 正确选项+16 答案行+3 章节+13 锚点）");
+  console.log("数据库原理新增学科校验通过（26 题=10 单选+11 填空+5 应用、6 模块 13 叶子、答案逐题核对、同义容错、10 单选洗牌稳定、独立单元、组卷 100、2 篇文档：模拟试卷 10 徽章+10 正确选项+16 答案行+3 章节+13 锚点，复习提纲 19 章+5 代码块）");
 }
 
 /* ---------- 31. 数据结构考试三（阶段测试三）：6 道简答题 + 第 4 篇文档 ---------- */
@@ -1635,10 +1639,11 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   /* 知识点归属数据结构叶子 */
   const leaves = new Set(); (function walk(n){ if(typeof n==="string") leaves.add(n); else if(n&&n.children) n.children.forEach(walk); })(vm.runInContext("SUBJECTS", cc).find(s => s.name === "数据结构"));
   assert.ok(add.every(q => leaves.has(q.kp)), "6 题知识点全部归属数据结构叶子");
-  /* 首页：数据结构四个独立单元各自题量准确 */
+  /* 首页（试卷模式）：数据结构四个独立单元各自题量准确 */
   const rIdx = runPage("index.html?ds3-sub", "", [
     bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
   ]);
+  vm.runInContext("setMode('exam')", rIdx.sandbox);
   const dsUnits = rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("数据结构||"));
   assert.strictEqual(dsUnits.length, 4, "首页数据结构含四个独立单元");
   assert.ok(dsUnits.some(c => c.value === "数据结构||" + TAG && c.textContent.includes("6 题")), "阶段测试三（6 题）独立可选");
@@ -1746,6 +1751,334 @@ const inlineOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map
   }
   assert.ok(/\.tag\.err-tag\s*\{[^}]*background/.test(read("style.css")), "答题页警示标签样式存在");
   console.log("数据结构考试一/二疑似有误题目标记校验通过（5 道题：考试一第22题、考试二第3/6/19/21题；题库 flag + 文档橙红警示行 + 答题页警示标签三处同步）");
+}
+
+/* ===== 第33节：数据库原理期末考试复习提纲（2026）并入文档 ===== */
+{
+  const dc = vm.createContext({});
+  vm.runInContext(docsCode + ';globalThis.__D=KNOWLEDGE_DOCS;', dc);
+  const docs = dc.__D["数据库原理"];
+  assert.strictEqual(docs.length, 3, "数据库原理共 3 篇文档（模拟试卷 + 复习提纲 + 复习提纲题库）");
+  const outline = docs[1];
+  assert.ok(/复习提纲/.test(outline.title) && outline.type === "md", "第2篇为复习提纲 md 文档");
+  const content = outline.content;
+  assert.ok(content.includes("数据库原理期末考试复习提纲（2026）") &&
+    content.includes("王珊、杜小勇、陈红《数据库系统概论》（第六版）"), "含标题与教材出处");
+  ["第一章 绪论", "第二章 关系模型", "第三章 SQL", "第四章 数据库安全性",
+   "第五章 数据库完整性与触发器", "第六章 关系数据理论", "第七章 数据库设计",
+   "第八章 数据库编程：存储过程", "第十章 数据库恢复技术", "第十一章 并发控制"].forEach(ch => {
+    assert.ok(content.includes("## " + ch), "涵盖章节「" + ch + "」");
+  });
+  assert.ok(content.includes("CREATE VIEW v_Dept_BorrowCount") &&
+    content.includes("CREATE TRIGGER tri_borrow_check_insert") &&
+    content.includes("CREATE PROCEDURE sp_cust") &&
+    content.includes("参考答案：【1】IN"), "PPT 中 SQL/触发器/存储过程代码与参考答案完整保留");
+
+  /* 文档页 doc=1 渲染：19 个章节目录项 + 5 处原样代码块 + 1 行答案高亮 */
+  const rDoc = runPage("notes.html?db-outline-doc",
+    "?subject=" + encodeURIComponent("数据库原理") + "&doc=1",
+    [bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))]);
+  assert.strictEqual(rDoc.byId["doc-tabs"].children.length, 3, "文档页显示 3 个并列 tab");
+  const activeTab = rDoc.byId["doc-tabs"].children.filter(t => t.className && t.className.includes("active"));
+  assert.ok(activeTab.length === 1 && /复习提纲/.test(activeTab[0].textContent), "doc=1 选中复习提纲 tab");
+  const toc = rDoc.byId["toc"].children.filter(c => c.tagName === "a");
+  assert.ok(toc.length >= 18, "目录生成章节锚点（≥18，实际 " + toc.length + "）");
+  const blocks = rDoc.byId["doc-content"].children;
+  const codeBlocks = blocks.filter(el => el.tagName === "div" && el.className === "doc-code");
+  assert.strictEqual(codeBlocks.length, 5, "渲染 5 处原样代码块（视图/授权/触发器/存储过程×2）");
+  assert.strictEqual(blocks.filter(el => el.tagName === "p" && el.className === "doc-ans-line").length, 1,
+    "渲染 1 行「参考答案：」绿色高亮");
+  assert.ok(codeBlocks.some(el => el.textContent.includes("SIGNAL SQLSTATE '45000'")),
+    "触发器代码逐行原样保留（含 SIGNAL SQLSTATE）");
+  /* 专属美化：doc-outline 容器 + 知识点卡片/小节标签/页码徽章等结构化渲染 */
+  assert.ok(rDoc.byId["doc-content"].className.includes("doc-outline"), "复习提纲启用 doc-outline 专属样式");
+  const kp = blocks.filter(el => el.tagName === "p" && el.className === "ol-kp");
+  const labels = blocks.filter(el => el.tagName === "p" && /^ol-label ol-label-/.test(el.className || ""));
+  const pages = blocks.filter(el => el.tagName === "p" && el.innerHTML && el.innerHTML.includes('class="ol-page"'));
+  assert.ok(kp.length >= 30, "知识点条目卡片化（≥30，实际 " + kp.length + "）");
+  assert.ok(kp.some(el => el.innerHTML.includes('class="ol-term"')), "术语胶囊已渲染");
+  assert.ok(pages.length >= 20, "教材页码徽章已渲染（≥20，实际 " + pages.length + "）");
+  assert.strictEqual(labels.filter(el => el.className.includes("ol-label-warn")).length, 4, "4 处「易错提醒」橙红标签头");
+  assert.strictEqual(labels.filter(el => el.className.includes("ol-label-steps")).length, 4, "4 处「答题步骤」绿色标签头");
+  assert.ok(blocks.filter(el => el.tagName === "h3" && el.className === "ol-h-chapter").length >= 10,
+    "章标题套用渐变色条样式");
+  assert.ok(blocks.filter(el => el.tagName === "h3" && el.className === "ol-h-exam").length >= 4,
+    "大题类章标题用暖色系区分");
+  assert.ok(blocks.filter(el => el.tagName === "h3" && el.className === "ol-h-answer").length >= 3,
+    "大题参考答案章标题用绿色系区分");
+  assert.ok(/\.doc-outline \.doc-code::before/.test(read("notes.html")), "代码块 SQL 标签样式存在");
+  /* 其它学科文档保持原样，不启用 doc-outline */
+  const rOther = runPage("notes.html?db-other", "?subject=" + encodeURIComponent("数据库原理") + "&doc=0",
+    [bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))]);
+  assert.strictEqual(rOther.byId["doc-content"].className, "doc-content", "同科模拟试卷文档未启用专属美化");
+  console.log("数据库原理复习提纲文档校验通过（20 页 PPT 全量转写、19 章目录、5 处 SQL 代码块原样、1 行答案高亮、专属美化：知识点卡片/术语胶囊/页码徽章/四色小节标签/渐变章标题，其它文档不受影响）");
+}
+
+/* ---------- 34. 练习模式学科融合（Java 试卷b+1-10章、数据结构阶段测试一/二/三），试卷模式不变 ---------- */
+{
+  const rIdx = runPage("index.html?practice-merge", "", [
+    bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
+  ]);
+  const S = rIdx.sandbox;
+  /* 默认练习模式：融合单元替代组内独立标签，其余单元不变 */
+  const units = vm.runInContext("bankUnits(state.mode)", S);
+  assert.strictEqual(vm.runInContext("state.mode", S), "practice", "首页默认练习模式");
+  assert.strictEqual(units.length, 8, "练习模式共 8 个单元（11 独立 - 2 Java +1 融合 - 3 DS阶段 +1 融合）");
+  const javaU = units.filter(u => u.subject === "Java");
+  assert.strictEqual(javaU.length, 1, "练习模式 Java 仅 1 个融合单元");
+  assert.strictEqual(javaU[0].tag, "综合练习", "Java 融合单元 tag 为「综合练习」");
+  assert.strictEqual(javaU[0].count, 248, "Java 融合单元含 45+203=248 题");
+  assert.strictEqual(javaU[0].merged, true, "Java 融合单元标记 merged=true");
+  const dsU = units.filter(u => u.subject === "数据结构");
+  assert.strictEqual(dsU.length, 2, "练习模式数据结构 2 个单元（阶段测试综合 + 考纲基础题110题）");
+  assert.strictEqual(dsU.find(u => u.tag === "阶段测试综合").count, 103, "阶段测试综合含 65+32+6=103 题");
+  assert.strictEqual(dsU.find(u => u.tag === "考纲基础题110题").count, 110, "考纲基础题110题保持独立 110 题");
+  const dbUnits = units.filter(u => u.subject === "数据库原理");
+  assert.strictEqual(dbUnits.length, 2, "数据库原理 2 个独立单元（模拟试卷 + 复习提纲）");
+  assert.strictEqual(dbUnits[0].count, 26, "数据库原理模拟试卷保持 26 题");
+  assert.strictEqual(dbUnits[1].count, 99, "数据库原理复习提纲提取 99 题独立单元");
+  assert.strictEqual(vm.runInContext("bankUnits().length", S), 11, "不传 mode 时仍返回 11 个原始独立单元（向后兼容）");
+  /* scopeBank / scopeKey 按融合池聚合，且存储键独立隔离 */
+  const jb = vm.runInContext("scopeBank('Java','综合练习')", S);
+  assert.strictEqual(jb.length, 248, "scopeBank(Java,综合练习) 返回 248 题");
+  assert.ok(jb.every(q => q.tag === "试卷b" || q.tag === "1-10章基础练习"), "融合池仅含 Java 两份试卷题");
+  const dsb = vm.runInContext("scopeBank('数据结构','阶段测试综合')", S);
+  assert.strictEqual(dsb.length, 103, "scopeBank(数据结构,阶段测试综合) 返回 103 题");
+  assert.ok(dsb.every(q => ["数据结构阶段测试一", "数据结构阶段测试二", "数据结构阶段测试三"].includes(q.tag)),
+    "融合池仅含数据结构阶段测试一/二/三");
+  assert.strictEqual(vm.runInContext("scopeKey('Java','综合练习')", S), "Java::综合练习", "融合池进度存储键独立隔离");
+  /* 模式切换：练习融合单元 ↔ 试卷独立单元自动校正 */
+  vm.runInContext("setSubject('Java','综合练习')", S);
+  assert.strictEqual(rIdx.byId["subject-select"].value, "Java||综合练习", "练习模式选中 Java 融合单元");
+  assert.strictEqual(rIdx.byId["stat-total"].textContent, 248, "首页统计题量显示融合池 248 题");
+  vm.runInContext("setMode('exam')", S);
+  assert.strictEqual(rIdx.byId["subject-select"].value, "Java||试卷b", "切到试卷模式自动落回 Java 首个独立单元");
+  assert.ok(rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("Java||")).length === 2,
+    "试卷模式 Java 恢复 2 个独立单元");
+  assert.ok(rIdx.byId["subject-select"].children.filter(c => c.value && c.value.startsWith("数据结构||")).length === 4,
+    "试卷模式数据结构恢复 4 个独立单元");
+  vm.runInContext("setMode('practice')", S);
+  assert.strictEqual(rIdx.byId["subject-select"].value, "Java||综合练习", "切回练习模式自动回到 Java 融合单元");
+  assert.strictEqual(rIdx.byId["stat-total"].textContent, 248, "切回练习模式统计恢复 248 题");
+  /* 答题页：练习模式从融合池随机抽题；题卡保留各自来源标签徽章 */
+  function examPool(mode, subject, tag) {
+    const p = new URLSearchParams();
+    p.set("mode", mode); p.set("subject", subject); p.set("tag", tag); p.set("count", "all");
+    return runPage("exam.html?merge-" + mode + "-" + tag, "?" + p.toString(), [
+      bankCode, commonCode, ...inlineOf(read("exam.html"))
+    ]);
+  }
+  const rJava = examPool("practice", "Java", "综合练习");
+  const javaSess = vm.runInContext("state.session", rJava.sandbox);
+  assert.strictEqual(javaSess.length, 248, "练习模式 Java 融合池抽题 248 题");
+  assert.ok(javaSess.some(q => q.tag === "试卷b") && javaSess.some(q => q.tag === "1-10章基础练习"),
+    "Java 融合抽题同时覆盖试卷b 与 1-10章");
+  const javaCards = rJava.created.filter(c => c.className === "q-card");
+  assert.strictEqual(javaCards.length, 248, "Java 融合题卡数 248");
+  assert.ok(javaCards.some(c => c.innerHTML.includes('class="tag paper-tag">试卷b')) &&
+    javaCards.some(c => c.innerHTML.includes('class="tag paper-tag">1-10章基础练习')),
+    "融合题卡保留各题原始来源标签徽章");
+  const rDs = examPool("practice", "数据结构", "阶段测试综合");
+  const dsSess = vm.runInContext("state.session", rDs.sandbox);
+  assert.strictEqual(dsSess.length, 103, "练习模式数据结构阶段测试综合抽题 103 题");
+  assert.ok(dsSess.some(q => q.tag === "数据结构阶段测试一") && dsSess.some(q => q.tag === "数据结构阶段测试二") &&
+    dsSess.some(q => q.tag === "数据结构阶段测试三"), "覆盖阶段测试一/二/三全部三份");
+  /* 试卷模式不变：各独立单元仍单独组卷；即使误传融合 tag 也不做融合 */
+  const rExamB = examPool("exam", "Java", "试卷b");
+  assert.strictEqual(vm.runInContext("state.session", rExamB.sandbox).length, 45, "试卷模式 Java 试卷b 仍精确 45 题");
+  assert.strictEqual(vm.runInContext("state.exam.paper", rExamB.sandbox) &&
+    Object.values(vm.runInContext("state.exam.paper", rExamB.sandbox)).reduce((a, b) => a + b, 0), 100,
+    "试卷模式 Java 试卷b 组卷总分 100");
+  const rExamDs = examPool("exam", "数据结构", "数据结构阶段测试一");
+  assert.strictEqual(vm.runInContext("state.session", rExamDs.sandbox).length, 65, "试卷模式数据结构阶段测试一仍精确 65 题");
+  const rExamIllegal = examPool("exam", "Java", "综合练习");
+  assert.strictEqual(vm.runInContext("state.session", rExamIllegal.sandbox).length, 0,
+    "试卷模式不触发融合（误传融合 tag 不组出融合卷）");
+  /* 考纲基础题 110 题练习模式也不参与融合 */
+  const rDs110 = examPool("practice", "数据结构", "考纲基础题110题");
+  assert.strictEqual(vm.runInContext("state.session", rDs110.sandbox).length, 110, "考纲基础题110题练习模式仍独立 110 题");
+  /* 融合池随机抽取：两次进入题序不同（248 题巧合同序概率可忽略） */
+  const rJava2 = examPool("practice", "Java", "综合练习");
+  const order1 = vm.runInContext("state.session", rJava.sandbox).map(q => q.id).join(",");
+  const order2 = vm.runInContext("state.session", rJava2.sandbox).map(q => q.id).join(",");
+  assert.notStrictEqual(order1, order2, "练习模式 Java 融合池两次进入题序随机变化");
+  console.log("练习模式学科融合校验通过（Java 试卷b+1-10章=248、数据结构阶段测试一/二/三=103 随机抽题；考纲基础题110题与数据库原理不变；试卷模式独立单元与 100 分总分不变；模式切换自动校正、来源徽章与进度隔离保留）");
+}
+
+/* ---------- 35. 全站题库与文档扫描自检：答案完整性 + 各题型正确选项/解析高亮 ---------- */
+{
+  const bEnv = vm.createContext({ localStorage: { getItem: () => null, setItem: () => {} } });
+  vm.runInContext(bankCode + '\n' + commonCode +
+    ';globalThis.__Q=bank;globalThis.__subjOf=subjectOf;', bEnv);
+  const Q = bEnv.__Q;
+  assert.strictEqual(Q.length, 1112, "题库共 1112 题");
+  assert.ok(Q.every(q => q.answer !== undefined && q.answer !== null &&
+    (!Array.isArray(q.answer) || q.answer.length) && (typeof q.answer !== "string" || q.answer.trim())),
+    "题库 1112 题答案全部非空");
+  const subSet = new Set(Q.map(q => bEnv.__subjOf(q)));
+  assert.strictEqual(subSet.size, 6, "题库覆盖 6 个学科");
+
+  const dEnv = vm.createContext({});
+  vm.runInContext(docsCode + ';globalThis.__D=KNOWLEDGE_DOCS;globalThis.__A=KP_ANCHORS;', dEnv);
+  const D = dEnv.__D, A = dEnv.__A;
+  assert.strictEqual(Object.keys(D).length, 6, "文档覆盖 6 个学科");
+  const notes = read("notes.html");
+  assert.ok(/\.doc-content p\.doc-analysis-line\s*\{[^}]*background/.test(notes),
+    "解析行高亮样式全局生效");
+  assert.ok(/\.doc-content li\.doc-opt-correct\s*\{[^}]*background/.test(notes),
+    "正确选项高亮样式全局生效");
+  assert.ok(/\.doc-content \.doc-ans\s*\{[^}]*background/.test(notes),
+    "答案徽章高亮样式全局生效");
+
+  /* 逐篇渲染扫描：所有文档均无空白答案徽章；含题号的题库类文档解析行全部高亮 */
+  let totalQ = 0, totalBadge = 0, totalOpt = 0, totalAnsLine = 0, totalAnalysis = 0;
+  for (const sub of Object.keys(D)) {
+    for (let di = 0; di < D[sub].length; di++) {
+      const r = runPage("notes.html?scan-all-" + sub + "-" + di,
+        "?subject=" + encodeURIComponent(sub) + "&doc=" + di,
+        [bankCode, docsCode, commonCode, ...inlineOf(notes)]);
+      const b = r.byId["doc-content"].children;
+      const empty = b.filter(el => el.innerHTML && el.innerHTML.includes("doc-ans-empty"));
+      assert.strictEqual(empty.length, 0, sub + " 文档[" + di + "] 无空白答案徽章【 】");
+      const qn = b.filter(el => el.tagName === "p" && el.className === "q-num").length;
+      const badge = b.filter(el => el.tagName === "p" && el.innerHTML &&
+        el.innerHTML.includes('<span class="doc-ans">')).length;
+      const ansLine = b.filter(el => el.tagName === "p" && el.className === "doc-ans-line").length;
+      const analysis = b.filter(el => el.tagName === "p" && el.className === "doc-analysis-line").length;
+      let opt = 0;
+      b.forEach(el => {
+        if (el.tagName === "ul" && Array.isArray(el.children)) {
+          el.children.forEach(li => { if (li && li.className === "doc-opt-correct") opt++; });
+        }
+      });
+      totalQ += qn; totalBadge += badge; totalOpt += opt; totalAnsLine += ansLine; totalAnalysis += analysis;
+      /* 题库类文档（有题号）：客观题徽章 + 正确选项高亮配对；答案行/解析行均高亮 */
+      if (qn > 0 && docHasQuiz(D[sub][di])) {
+        assert.ok(badge + ansLine >= qn, sub + " 文档[" + di + "] 每题均有答案呈现（徽章 + 答案行 " +
+          (badge + ansLine) + " ≥ 题号 " + qn + "）");
+      }
+    }
+    /* 每个学科的知识点锚点全部命中真实行 */
+    assert.ok(Object.keys(A[sub] || {}).length > 0, sub + " 有知识点锚点");
+  }
+  function docHasQuiz(doc) {
+    return /(题库|真题|习题|试卷)/.test(doc.title) || /^\d+、/m.test(doc.content);
+  }
+  assert.ok(totalAnalysis >= 700, "全站解析行高亮覆盖充分（实际 " + totalAnalysis + " 行）");
+  assert.ok(totalOpt >= 650, "全站正确选项高亮覆盖充分（实际 " + totalOpt + " 处）");
+  console.log("全站题库与文档扫描自检通过（1112 题/6 学科答案全部非空；14 篇文档无空白答案徽章，题号 " +
+    totalQ + "、答案徽章 " + totalBadge + "、正确选项高亮 " + totalOpt +
+    "、参考答案行 " + totalAnsLine + "、解析行高亮 " + totalAnalysis + "）");
+}
+
+/* ---------- 36. 数据库原理复习提纲提取题库：99 题（五题型）+ 配套题库文档 ---------- */
+{
+  const TAG = "数据库原理复习提纲";
+  const cc = vm.createContext({}); vm.runInContext(bankCode + "\n" + commonCode, cc);
+  const all = vm.runInContext("QUESTIONS", cc);
+  const check = vm.runInContext("checkAnswer", cc);
+  const shuffle = vm.runInContext("shuffleOptions", cc);
+  const dbLeaves = [
+    "DB·数据库基本概念与DBMS", "DB·三级模式与数据独立性", "DB·关系数据结构与码",
+    "DB·关系代数", "DB·完整性约束", "DB·存取控制与授权", "DB·函数依赖",
+    "DB·范式与规范化", "DB·事务与故障恢复", "DB·并发控制与封锁",
+    "DB·数据库设计与E-R图", "DB·SQL数据定义与查询", "DB·存储过程与触发器"
+  ];
+  const Q = all.filter(q => q.tag === TAG);
+  assert.strictEqual(Q.length, 99, "复习提纲提取 99 题");
+  const byType = {}; Q.forEach(q => byType[q.type] = (byType[q.type] || 0) + 1);
+  assert.strictEqual(byType.single, 39, "单选 39 题");
+  assert.strictEqual(byType.multiple, 12, "多选 12 题");
+  assert.strictEqual(byType.judge, 20, "判断 20 题");
+  assert.strictEqual(byType.blank, 18, "填空 18 题");
+  assert.strictEqual(byType.short, 10, "简答 10 题");
+  assert.strictEqual(new Set(Q.map(q => q.id)).size, 99, "99 题 id 唯一");
+  assert.ok(Q.every(q => /^dbo-\d{3}$/.test(q.id)), "id 统一 dbo-001..099");
+  assert.ok(Q.every(q => dbLeaves.includes(q.kp)), "99 题全部挂在数据库原理 13 个叶子，无未归类");
+  assert.ok(Q.every(q => q.answer !== undefined && q.answer !== null &&
+    (!Array.isArray(q.answer) || q.answer.length) && (typeof q.answer !== "string" || q.answer.trim())),
+    "99 题答案全部非空");
+  /* 客观题选项与答案下标合法性 */
+  Q.filter(q => ["single", "multiple", "judge"].includes(q.type)).forEach(q => {
+    assert.ok(Array.isArray(q.options) && q.options.length >= 2, q.id + " 客观题有选项");
+    assert.ok(Array.isArray(q.answer) && q.answer.every(i => Number.isInteger(i) && i >= 0 && i < q.options.length),
+      q.id + " 答案下标在选项范围内");
+    assert.ok(q.type === "single" ? q.answer.length === 1 : q.answer.length >= 1, q.id + " 单选/多选/判断答案合法");
+  });
+  assert.ok(Q.filter(q => q.type === "blank").every(q => q.options === null && Array.isArray(q.answer)),
+    "填空题无选项且答案为逐空数组");
+  assert.ok(Q.filter(q => q.type === "short").every(q => q.options === null && typeof q.answer === "string"),
+    "简答题无选项且答案为文字解析");
+  const qOf = no => Q.find(q => q.id === "dbo-" + String(no).padStart(3, "0"));
+  /* 关键答案与复习提纲原文逐条核对 */
+  assert.strictEqual(check(qOf(13), [2]), true, "dbo-013 候选码 B 和 C → C");
+  assert.strictEqual(check(qOf(16), [1]), true, "dbo-016 分组后筛选 → HAVING B");
+  assert.strictEqual(check(qOf(22), [0]), true, "dbo-022 WITH GRANT OPTION → 允许转授 A");
+  assert.strictEqual(check(qOf(27), [0]), true, "dbo-027 仅部分依赖 → 1NF A");
+  assert.strictEqual(check(qOf(32), [2]), true, "dbo-032 m:n 联系单独建关系 → C");
+  assert.strictEqual(check(qOf(37), [1]), true, "dbo-037 系统故障已提交事务 → REDO B");
+  assert.strictEqual(check(qOf(54), [1]), true, "dbo-054 外模式/模式映像保物理独立性 → 错误 B");
+  assert.strictEqual(check(qOf(67), [1]), true, "dbo-067 1NF 消部分依赖 → 错误 B");
+  assert.strictEqual(check(qOf(71), [0]), true, "dbo-071 2PL 保可串行化但不防死锁 → 正确 A");
+  assert.strictEqual(check(qOf(72), ["数据结构", "数据操作", "完整性约束条件"]), true, "dbo-072 数据模型三要素同义判对");
+  assert.strictEqual(check(qOf(73), ["外模式", "模式", "内模式"]), true, "dbo-073 三级模式填空");
+  assert.strictEqual(check(qOf(80), ["VIEW", "虚表"]), true, "dbo-080 视图定义填空");
+  assert.strictEqual(check(qOf(88), ["UNDO", "REDO", "撤销"]), true, "dbo-088 恢复策略同义判对");
+  assert.ok(["IN", "OUT", "SUM", "COUNT", "INTO", "p_cno", "CALL", "200", "2"]
+    .every(k => qOf(97).answer.includes(k)), "dbo-097 存储过程 10 空参考答案齐全");
+  /* 39 单选洗牌判分稳定 */
+  Q.filter(q => q.type === "single").forEach(q => {
+    const ansText = q.options[q.answer[0]];
+    for (let k = 0; k < 5; k++) {
+      const s = shuffle(q);
+      assert.strictEqual(s.options[s.answer[0]], ansText, q.id + " 洗牌后正确答案文本不变");
+      assert.strictEqual(check(s, s.answer), true, q.id + " 洗牌后判对");
+      assert.strictEqual(check(s, [(s.answer[0] + 1) % s.options.length]), false, q.id + " 洗牌后错选判错");
+    }
+  });
+  /* 首页独立单元 + 答题页练习/试卷/错题模式 + 与模拟试卷隔离 */
+  const rIdx = runPage("index.html?db-outline-quiz", "", [
+    bankCode, docsCode, commonCode, ...inlineOf(read("index.html"))
+  ]);
+  const u = vm.runInContext("bankUnits().find(u => u.subject === '数据库原理' && u.tag === '" + TAG + "')", rIdx.sandbox);
+  assert.strictEqual(u.count, 99, "首页下拉「数据库原理 · 复习提纲」独立单元 99 题");
+  assert.strictEqual(vm.runInContext("scopeKey('数据库原理','" + TAG + "')", rIdx.sandbox),
+    "数据库原理::" + TAG, "进度/错题/统计存储键与模拟试卷隔离");
+  const p = new URLSearchParams();
+  p.set("mode", "practice"); p.set("subject", "数据库原理"); p.set("tag", TAG); p.set("count", "all");
+  const rP = runPage("exam.html?dbo-practice", "?" + p.toString(), [
+    bankCode, commonCode, ...inlineOf(read("exam.html"))
+  ]);
+  assert.strictEqual(vm.runInContext("state.session", rP.sandbox).length, 99, "练习模式按标签抽题 99 题");
+  assert.strictEqual(rP.created.filter(c => c.className === "q-card").length, 99, "渲染 99 张题卡");
+  const pE = new URLSearchParams();
+  pE.set("mode", "exam"); pE.set("subject", "数据库原理"); pE.set("tag", TAG); pE.set("duration", "60");
+  const rE = runPage("exam.html?dbo-exam", "?" + pE.toString(), [
+    bankCode, commonCode, ...inlineOf(read("exam.html"))
+  ]);
+  const paper = vm.runInContext("state.exam.paper", rE.sandbox);
+  assert.ok(paper && Object.values(paper).reduce((a, b) => a + b, 0) === 100, "试卷模式组卷总分 100");
+  /* 配套文档 doc=2：99 题号、71 徽章与正确选项高亮、28 答案行、99 解析行、5 题型章节 */
+  const rDoc = runPage("notes.html?dbo-doc",
+    "?subject=" + encodeURIComponent("数据库原理") + "&doc=2",
+    [bankCode, docsCode, commonCode, ...inlineOf(read("notes.html"))]);
+  assert.strictEqual(rDoc.byId["doc-tabs"].children.length, 3, "文档页显示 3 篇并列 tab");
+  const b = rDoc.byId["doc-content"].children;
+  assert.strictEqual(b.filter(el => el.tagName === "p" && el.className === "q-num").length, 99, "文档题号 1..99 连续");
+  assert.strictEqual(b.filter(el => el.tagName === "p" && el.innerHTML.includes('<span class="doc-ans">【')).length,
+    71, "文档 71 个题干答案徽章（39 单选 + 12 多选 + 20 判断）");
+  assert.strictEqual(b.filter(el => el.tagName === "p" && el.className === "doc-ans-line").length,
+    28, "文档 28 行答案高亮（18 填空「答案：」+ 10 简答「参考答案：」）");
+  assert.strictEqual(b.filter(el => el.tagName === "p" && el.className === "doc-analysis-line").length,
+    99, "文档 99 行解析高亮");
+  assert.strictEqual(b.filter(el => el.tagName === "h3").length, 5, "文档按五题型分章");
+  let opt = 0;
+  b.forEach(el => { if (el.tagName === "ul" && Array.isArray(el.children))
+    el.children.forEach(li => { if (li && li.className === "doc-opt-correct") opt++; }); });
+  assert.strictEqual(opt, 102, "文档 102 处正确选项高亮（39 单选 + 43 多选各正确项 + 20 判断）且无勾号不移位");
+  assert.strictEqual(b.filter(el => el.innerHTML && el.innerHTML.includes("doc-ans-empty")).length, 0,
+    "文档无空白答案徽章");
+  console.log("数据库原理复习提纲提取题库校验通过（99 题=39 单选+12 多选+20 判断+18 填空+10 简答、13 叶子无未归类、关键答案逐条核对、39 单选洗牌稳定、独立单元与 100 分组卷、第3篇配套文档 99 题号/71 徽章/102 正确选项/28 答案行/99 解析/5 题型章节）");
 }
 
 console.log("\n全部页面级运行时验证通过：三个页面真实执行无错误，渲染与跨页数据均正常");

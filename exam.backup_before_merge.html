@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>答题界面 · 考前刷题</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <h1><a href="index.html" class="btn-link" id="btn-back-home" style="margin-right:10px;">← 返回主页</a><span id="page-mode">答题</span><span id="cur-subject" style="font-size:13px;color:var(--muted);font-weight:normal;margin-left:8px;"></span></h1>
+    <div class="top-stats">
+      <span>本题库 <b id="stat-total">0</b> 题</span>
+      <span>已做 <b id="stat-done">0</b> 题</span>
+      <span>正确率 <b id="stat-acc">--</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 题目区域 -->
+  <div id="quiz-area"></div>
+  <div id="result-area"></div>
+</div>
+
+<!-- 断点续答：退出后重新进入时询问是否继续上次作答 -->
+<div class="mask" id="resume-mask">
+  <div class="modal" style="max-width:520px;">
+    <h3>检测到未完成的作答</h3>
+    <div class="tip" id="resume-info" style="font-size:14px;"></div>
+    <div class="btns" style="justify-content:flex-start;">
+      <button id="btn-resume-continue" class="primary">继续作答</button>
+      <button id="btn-resume-new">不继续，开启新的测验/考试</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/question_bank.js"></script>
+<script src="common.js"></script>
+<script>
+/* ============================================================
+ * 答题界面（exam.html）
+ * 由主页 index.html 配置后跳转进入；会话参数通过 URL 传递：
+ *   mode=exam|practice|wrong  subject=学科名  kps=kp1,kp2...
+ *   type=all|single|...  diff=all|1|2|3  count=all|10|...
+ *   duration=分钟（试卷模式）  shuffle=1（乱序）
+ * 作答记录 / 统计 / 错题本通过共享 localStorage 按学科隔离写回。
+ * ============================================================ */
+const qp = new URLSearchParams(location.search);
+const cfg = {
+  mode: ["exam", "practice", "wrong"].includes(qp.get("mode")) ? qp.get("mode") : "practice",
+  subject: qp.get("subject") || activeSubject,
+  kps: qp.get("kps") ? qp.get("kps").split(",").filter(Boolean) : null,
+  type: qp.get("type") || "all",
+  diff: qp.get("diff") || "all",
+  tag: qp.get("tag") || "all",
+  count: qp.get("count") || "all",
+  duration: Number(qp.get("duration")) || 60,
+  shuffle: qp.get("shuffle") === "1"
+};
+
+/* 校验学科并设为当前学科与当前题库单元（与主页共用持久化） */
+(function initFromParams() {
+  const names = subjectList().map(s => s.name);
+  if (!names.includes(cfg.subject)) cfg.subject = names[0];
+  setActiveSubject(cfg.subject, true);
+  const tag = (cfg.tag && cfg.tag !== "all") ? cfg.tag : "";
+  setActiveTag(tag, true);
+})();
+
+/* 全局状态 */
+let state = {
+  mode: cfg.mode,
+  filterKps: cfg.kps && cfg.kps.length ? new Set(cfg.kps) : null,
+  filterType: ["all", "single", "multiple", "judge", "blank", "short", "calc"].includes(cfg.type) ? cfg.type : "all",
+  filterDiff: ["all", "1", "2", "3"].includes(cfg.diff) ? cfg.diff : "all",
+  filterTag: cfg.tag || "all",
+  count: ["all", "10", "20", "30", "50"].includes(cfg.count) ? cfg.count : "all",
+  shuffled: cfg.shuffle,
+  session: [],           // 本轮题目列表
+  exam: null             // 试卷模式状态：{ paper:{qid:分值}, startTs, duration, graded, answered, right, pending }
+};
+
+/* 页头 */
+const MODE_LABEL = { practice: "📝 练习模式", exam: "📝 试卷考试", wrong: "📝 错题重做" };
+$("page-mode").textContent = MODE_LABEL[state.mode];
+
+/* 配置签名：用于判断快照是否与当前入口条件一致，避免跨学科/模式误恢复 */
+function sessionSig() {
+  return JSON.stringify([
+    state.mode, cfg.subject,
+    state.filterKps ? [...state.filterKps].sort() : null,
+    state.filterType, state.filterDiff, state.filterTag, state.count, cfg.duration, state.shuffled
+  ]);
+}
+function cardOf(qid) {
+  return [...$("quiz-area").querySelectorAll(".q-card")].find(c => c.dataset.qid === qid);
+}
+/* 将当前作答（含洗牌后的题目与已填答案）写入快照，供退出后恢复 */
+function snapshot() {
+  if (!state.session.length || (state.exam && state.exam.graded)) return;
+  const answers = {};
+  state.session.forEach(q => {
+    const card = cardOf(q.id);
+    if (!card) return;
+    const ta = card.querySelector(".short-input");
+    answers[q.id] = {
+      locked: card.dataset.locked === "1",
+      scored: card.dataset.scored !== undefined ? Number(card.dataset.scored) : null,
+      ok: card.dataset.ok !== undefined ? (card.dataset.ok === "1") : null,
+      user: isSelfGradeQ(q) ? [] : getUserOf(card, q),
+      text: ta ? ta.value : ""
+    };
+  });
+  saveActiveSession({
+    sig: sessionSig(), savedAt: Date.now(), mode: state.mode, subject: cfg.subject,
+    session: state.session,
+    exam: state.exam ? Object.assign({}, state.exam) : null,
+    answers
+  });
+}
+
+/* ================= 题目筛选与会话构建 ================= */
+function filteredPool() {
+  /* 以当前学科题库为基础，叠加知识点/题型/难度筛选 */
+  let pool = subjectBank().filter(q =>
+    (state.filterKps === null || state.filterKps.has(q.kp)) &&
+    (state.filterType === "all" || q.type === state.filterType) &&
+    (state.filterDiff === "all" || q.difficulty === Number(state.filterDiff)) &&
+    (state.filterTag === "all" || (q.tag || "") === state.filterTag)
+  );
+  if (state.mode === "wrong") {
+    const rec = subjectRecords();
+    pool = pool.filter(q => rec[q.id] && rec[q.id].correct === false);
+  }
+  return pool;
+}
+
+function buildSession() {
+  stopExamTimer();
+  removePracticeBar();
+  state.exam = null;
+  if (state.mode === "exam") { buildExamPaper(); return; }
+  let pool = filteredPool();
+  if (state.shuffled) pool = shuffleArr(pool);
+  /* 每次测验重新打乱单选/多选的选项顺序（答案下标同步重映射，不改原题库） */
+  pool = pool.map(shuffleOptions);
+  const n = state.count === "all" ? pool.length : Math.min(Number(state.count), pool.length);
+  state.session = pool.slice(0, n);
+  $("result-area").innerHTML = "";
+  if (!state.session.length) {
+    $("quiz-area").innerHTML = '<div class="empty-tip">当前条件下没有题目。' +
+      (state.mode === "wrong" ? "错题本为空（做错的题会自动进入错题本），可 <a href='index.html'>返回主页</a> 换个模式。" : "请 <a href='index.html'>返回主页</a> 调整筛选条件。") + '</div>';
+    return;
+  }
+  renderAllQuestions();
+  renderPracticeBar();
+  snapshot();
+  setTimeout(() => $("quiz-area").scrollIntoView({ behavior: "smooth" }), 50);
+}
+
+/* ================= 试卷模式（随机组卷 · 计时 · 满分100） =================
+ * 组卷规则：从当前筛选范围内随机抽题（最多 100 题，保证每题 ≥ 1 分），
+ * 并做分层保底——每种题型至少 1 题入卷（名额足够时），保证试卷覆盖
+ * 单选/多选/判断/填空/计算题。赋分使用 common.js 的 assignScores（最大余数法）。
+ * 倒计时结束自动交卷。 */
+function buildExamPaper() {
+  state.exam = null;
+  removePracticeBar();
+  /* 每次组卷重新打乱单选/多选的选项顺序（答案下标同步重映射，不改原题库） */
+  const pool = filteredPool().map(shuffleOptions);
+  $("result-area").innerHTML = "";
+  if (!pool.length) {
+    $("quiz-area").innerHTML = '<div class="empty-tip">当前条件下没有题目，无法组卷。请 <a href="index.html">返回主页</a> 调整筛选条件。</div>';
+    return;
+  }
+  const cap = Math.min(pool.length, 100);
+  const n = state.count === "all" ? cap : Math.min(Number(state.count), cap);
+  /* 分层保底：按题型分组，各抽 1 题作为保底（抽取名额 ≥ 题型数时启用） */
+  const byType = {};
+  pool.forEach(q => (byType[q.type] = byType[q.type] || []).push(q));
+  const reserved = [];
+  if (n >= Object.keys(byType).length) {
+    Object.keys(byType).forEach(t => reserved.push(shuffleArr(byType[t])[0]));
+  }
+  const reservedIds = new Set(reserved.map(q => q.id));
+  const rest = shuffleArr(pool.filter(q => !reservedIds.has(q.id)));
+  const paperQs = shuffleArr(reserved.concat(rest.slice(0, n - reserved.length)));
+  const scores = assignScores(paperQs);
+  const paper = {};
+  paperQs.forEach((q, i) => { paper[q.id] = scores[i]; });
+  state.session = paperQs;
+  state.exam = {
+    paper,
+    startTs: Date.now(),
+    duration: cfg.duration,
+    graded: false, answered: 0, right: 0, pending: 0
+  };
+  renderAllQuestions();
+  startExamTimer(state.exam.duration);
+  snapshot();
+  setTimeout(() => $("quiz-area").scrollIntoView({ behavior: "smooth" }), 50);
+}
+
+let examTimerId = null;
+function stopExamTimer() {
+  if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+  const bar = $("exam-bar");
+  if (bar) bar.remove();
+}
+function startExamTimer(minutes) {
+  stopExamTimer();
+  const ex = state.exam;
+  const end = ex.startTs + minutes * 60000;
+  const byType = {};
+  state.session.forEach(q => {
+    const t = byType[q.type] = byType[q.type] || { n: 0, s: 0 };
+    t.n++; t.s += ex.paper[q.id];
+  });
+  const info = Object.entries(byType).map(([t, v]) => TYPE_NAME[t] + " " + v.n + "题/" + v.s + "分").join("　");
+  const bar = document.createElement("div");
+  bar.id = "exam-bar";
+  bar.className = "exam-bar";
+  bar.innerHTML =
+    '<div><div class="time">--:--</div>' +
+    '<div class="paper-info">随机组卷：共 ' + state.session.length + ' 题 · 满分 100 分 · ' + info + '</div></div>' +
+    '<button id="btn-submit-exam" class="primary">交卷评分</button>';
+  $("quiz-area").before(bar);
+  const timeEl = bar.querySelector(".time");
+  const tick = () => {
+    const left = end - Date.now();
+    if (left <= 0) {
+      stopExamTimer();
+      alert("考试时间到，系统已自动交卷。");
+      gradeExam();
+      return;
+    }
+    timeEl.textContent = fmtLeft(left);
+    if (left < 5 * 60000) bar.classList.add("urgent");
+  };
+  tick();
+  examTimerId = setInterval(tick, 500);
+  bar.querySelector("#btn-submit-exam").onclick = () => {
+    if (!confirm("确定提前交卷吗？未作答的题目将按 0 分计。")) return;
+    stopExamTimer();
+    gradeExam();
+  };
+}
+
+/* ================= 练习/错题模式：最终提交条 =================
+ * 与试卷模式的「交卷评分」对称，练习与错题模式提供「提交本次测验」，
+ * 统一揭示未作答题的参考答案并给出本次成绩汇总（已判定题不重复计入统计）。 */
+function removePracticeBar() {
+  const bar = $("practice-bar");
+  if (bar && typeof bar.remove === "function") bar.remove();
+}
+function renderPracticeBar() {
+  removePracticeBar();
+  const bar = document.createElement("div");
+  bar.id = "practice-bar";
+  bar.className = "exam-bar practice-bar";
+  bar.innerHTML =
+    '<div><div class="time" style="font-size:18px;">📝 ' + (state.mode === "wrong" ? "错题重做" : "练习测验") + '</div>' +
+    '<div class="paper-info">共 ' + state.session.length + ' 题 · 单选/多选选项每次随机排列 · 完成作答后点击下方按钮提交本次测验</div></div>' +
+    '<button id="btn-submit-practice" class="primary">提交本次测验</button>';
+  $("quiz-area").before(bar);
+  const btn = bar.querySelector("#btn-submit-practice");
+  if (btn) btn.onclick = submitPractice;
+}
+function submitPractice() {
+  const cards = [...$("quiz-area").querySelectorAll(".q-card")];
+  const total = state.session.length;
+  if (!total) return;
+  let answered = 0, right = 0;
+  cards.forEach(card => {
+    if (card.dataset.locked === "1") { answered++; if (card.dataset.ok === "1") right++; }
+  });
+  /* 未作答题：揭示参考答案并标记未作答，不重复计入统计 */
+  cards.forEach(card => {
+    if (card.dataset.locked === "1") return;
+    const q = state.session.find(x => x.id === card.dataset.qid);
+    if (!q) return;
+    const line = document.createElement("div");
+    line.className = "judge-line bad";
+    line.textContent = "✘ 未作答，已揭示参考答案";
+    const anchor = card.querySelector(".q-actions") || card.querySelector(".analysis");
+    if (isSelfGradeQ(q)) {
+      showAnalysis(card, q);
+      card.querySelectorAll("button").forEach(b => b.disabled = true);
+      const sg = card.querySelector(".self-grade");
+      if (sg) sg.style.display = "none";
+    } else {
+      revealAnswer(card, q, null);
+    }
+    if (anchor) anchor.before(line);
+  });
+  clearActiveSession();
+  removePracticeBar();
+  const rate = answered ? Math.round(right / answered * 100) : 0;
+  $("result-area").innerHTML =
+    '<div class="result-box">' +
+    '<div class="score">' + rate + '%</div>' +
+    '<div class="sub">本次' + (state.mode === "wrong" ? "错题重做" : "练习测验") + '共 ' + total + ' 题，已作答 ' + answered +
+    ' 题，答对 ' + right + ' 题，正确率 ' + rate + '%' +
+    (total - answered ? '，未作答 ' + (total - answered) + ' 题（已揭示参考答案，不计分）' : '') +
+    '。答错的题已自动进入错题本。</div>' +
+    '<div class="btns">' +
+    '<button class="primary" onclick="buildSession()">再来一轮</button>' +
+    '<a class="btn-link" href="index.html">返回主页</a>' +
+    '</div></div>';
+  $("result-area").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ================= 渲染题目 ================= */
+/* 试卷模式分节：题型顺序与大题标题（与真实试卷一致，题量与分值按本卷实际组卷动态统计） */
+const SECTION_ORDER = ["judge", "single", "multiple", "blank", "calc", "short"];
+const SECTION_TITLE = {
+  judge: "判断题（正确的打“√”，错误的打“×”）",
+  single: "单项选择题（每题只有一个正确答案）",
+  multiple: "多项选择题（每题有两个或两个以上正确答案）",
+  blank: "填空题",
+  calc: "计算题",
+  short: "简答题"
+};
+const CN_NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+
+function renderAllQuestions() {
+  const box = $("quiz-area");
+  box.innerHTML = "";
+  const examMode = state.mode === "exam";
+  /* 练习/错题/试卷三种模式统一按题型分节重排展示；state.session 保持原顺序，判分/快照/续答仍按题目 id 定位 */
+  const groups = {};
+  state.session.forEach(q => (groups[q.type] = groups[q.type] || []).push(q));
+  let ordered = [];
+  SECTION_ORDER.forEach(t => { if (groups[t]) ordered = ordered.concat(groups[t]); });
+  Object.keys(groups).forEach(t => { if (!SECTION_ORDER.includes(t)) ordered = ordered.concat(groups[t]); });
+  const seenTypes = {};
+  let sectionIdx = 0;
+  ordered.forEach((q, qi) => {
+    if (!(q.type in seenTypes)) {
+      seenTypes[q.type] = true;
+      const secQs = ordered.filter(x => x.type === q.type);
+      let tail = "。共 " + secQs.length + " 题";
+      if (examMode) {
+        const sum = secQs.reduce((s, x) => s + ((state.exam && state.exam.paper[x.id]) || 0), 0);
+        tail += "，共 " + sum + " 分";
+      }
+      const head = document.createElement("div");
+      head.className = "section-head";
+      head.innerHTML = CN_NUM[sectionIdx] + "、" + SECTION_TITLE[q.type] + tail;
+      box.appendChild(head);
+      sectionIdx++;
+    }
+    /* 全局连续编号：不受分节影响，跨模块顺延（第一节末为 N，则第二节从 N+1 起） */
+    const qNum = '<span class="q-num">' + (qi + 1) + '.</span> ';
+    const card = document.createElement("div");
+    card.className = "q-card" + (q.flag ? " err-card" : "");
+    card.dataset.qid = q.id;
+    const rec = subjectRecords()[q.id];
+    const score = examMode && state.exam ? state.exam.paper[q.id] : null;
+    const multi = q.type === "multiple";
+    let metaHtml =
+      '<div class="q-meta">' +
+      (q.flag ? '<span class="tag err-tag" title="' + escapeHtml(q.flag) + '">⚠️ 疑似有误</span>' : "") +
+      '<span class="tag">' + TYPE_NAME[q.type] + '</span>' +
+      '<span class="tag diff-' + q.difficulty + '">' + DIFF_NAME[q.difficulty] + '</span>' +
+      '<span class="tag gray">' + q.kp + '</span>' +
+      (q.tag ? '<span class="tag paper-tag">' + escapeHtml(q.tag) + '</span>' : "") +
+      (score !== null ? '<span class="tag score">' + score + ' 分</span>' : "") +
+      (rec ? (rec.correct ? '<span class="tag" style="background:var(--ok-weak);color:var(--ok)">上次答对</span>'
+                          : '<span class="tag" style="background:var(--bad-weak);color:var(--bad)">上次答错</span>') : "") +
+      '</div>';
+    let bodyHtml = '<div class="q-stem">' + qNum + escapeHtml(q.stem) + "</div>";
+    if (isSelfGradeQ(q)) {
+      const selfLabel = q.type === "calc" ? "计算题（请写出关键计算步骤与结果）" : "简答题";
+      if (examMode) {
+        /* 试卷模式：作答文本框，交卷后对照参考答案自评 */
+        bodyHtml += '<textarea class="short-input" placeholder="在此作答 · ' + selfLabel + '（交卷后对照参考答案自评）"></textarea>' +
+          '<div class="self-grade" style="display:none;margin-top:10px;font-size:14px;">对照参考答案自评：' +
+          '<button class="self-ok">得 ' + score + ' 分</button> <button class="self-bad">得 0 分</button></div>' +
+          '<div class="analysis" style="display:none"></div>';
+      } else {
+        /* 练习/错题模式：查看参考答案后自评判分 */
+        bodyHtml += '<div class="q-actions">' +
+          '<button class="act-show">查看参考答案</button>' +
+          "</div>" +
+          '<div class="self-grade" style="display:none;margin-top:10px;font-size:14px;">对照参考答案自评：' +
+          '<button class="self-ok">我答对了</button> <button class="self-bad">我答错了</button></div>' +
+          '<div class="analysis" style="display:none"></div>';
+      }
+    } else {
+      if (q.type === "blank") {
+        bodyHtml += q.answer.map((_, i) =>
+          '<input type="text" class="blank-input" data-blank="' + i + '" placeholder="第 ' + (i + 1) + ' 空答案">').join("");
+      } else {
+        bodyHtml += q.options.map((opt, oi) =>
+          '<div class="opt" data-oi="' + oi + '"><span class="letter">' + LETTERS[oi] + '.</span><span>' + escapeHtml(opt) + "</span><span class=\u0022mark\u0022></span></div>"
+        ).join("");
+      }
+      if (examMode) {
+        /* 试卷模式：不提供查看答案与单题提交，交卷时统一评分 */
+        bodyHtml += '<div class="analysis" style="display:none"></div>';
+      } else {
+        bodyHtml += '<div class="q-actions">' +
+          (q.type === "multiple" || q.type === "blank" ? '<button class="primary act-submit">提交本题</button>' : "") +
+          '<button class="act-show">查看答案</button>' +
+          "</div>" +
+          '<div class="analysis" style="display:none"></div>';
+      }
+    }
+    card.innerHTML = metaHtml + bodyHtml;
+    bindCardEvents(card, q);
+    box.appendChild(card);
+  });
+}
+
+/* ================= 卡片交互 ================= */
+function bindCardEvents(card, q) {
+  const examMode = state.mode === "exam";
+  /* 简答/计算题：练习/错题模式下查看参考答案 → 自评判分；试卷模式交卷后统一自评 */
+  if (isSelfGradeQ(q)) {
+    if (examMode) return;
+    card.querySelector(".act-show").onclick = () => {
+      showAnalysis(card, q);
+      const sg = card.querySelector(".self-grade");
+      if (sg) sg.style.display = "";
+    };
+    const okBtn = card.querySelector(".self-ok");
+    const badBtn = card.querySelector(".self-bad");
+    if (okBtn) okBtn.onclick = () => applyResult(card, q, null, true);
+    if (badBtn) badBtn.onclick = () => applyResult(card, q, null, false);
+    return;
+  }
+
+  const multi = q.type === "multiple";
+
+  if (q.type !== "blank") {
+    card.querySelectorAll(".opt").forEach(el => {
+      el.onclick = () => {
+        if (card.dataset.locked === "1") return;
+        const oi = Number(el.dataset.oi);
+        if (multi) {
+          el.classList.toggle("selected");
+        } else {
+          card.querySelectorAll(".opt").forEach(x => x.classList.remove("selected"));
+          el.classList.add("selected");
+          if (state.mode === "practice") submitCard(card, q);
+        }
+        snapshot();
+      };
+    });
+  }
+  /* 填空输入实时保存快照 */
+  card.querySelectorAll(".blank-input").forEach(el => {
+    el.addEventListener && el.addEventListener("input", snapshot);
+  });
+  /* 主观题作答文本实时保存快照 */
+  const shortInput = card.querySelector(".short-input");
+  if (shortInput && shortInput.addEventListener) shortInput.addEventListener("input", snapshot);
+
+  const submitBtn = card.querySelector(".act-submit");
+  if (submitBtn) submitBtn.onclick = () => submitCard(card, q);
+
+  const showBtn = card.querySelector(".act-show");
+  if (showBtn) showBtn.onclick = () => revealAnswer(card, q, null);
+}
+
+/* 判定并反馈（练习模式） */
+function submitCard(card, q) {
+  if (card.dataset.locked === "1") return;
+  const user = getUserOf(card, q);
+  if (q.type === "blank" && user.every(v => !v.trim())) return;
+  if (q.type !== "blank" && user.length === 0) return;
+  applyResult(card, q, user);
+}
+
+function getUserOf(card, q) {
+  if (isSelfGradeQ(q)) return [];   // 主观题自评计分，不走选项采集（试卷模式交卷时单独读作答框）
+  if (q.type === "blank") {
+    return [...card.querySelectorAll(".blank-input")].map(el => el.value);
+  }
+  return [...card.querySelectorAll(".opt.selected")].map(el => Number(el.dataset.oi));
+}
+
+/* 判定并反馈。okOverride：简答题自评结果直接传入，跳过自动比对；
+ * score：试卷模式下本题分值，判定行会展示得分；
+ * skipRecord：跳过作答记录与统计写入（用于未作答题的仅揭示）。 */
+function applyResult(card, q, user, okOverride, score, skipRecord) {
+  if (card.dataset.locked === "1") return;
+  card.dataset.locked = "1";
+  const ok = okOverride !== undefined ? okOverride : checkAnswer(q, user);
+  card.dataset.ok = ok ? "1" : "0";
+  if (!skipRecord) {
+    const rec = subjectRecords();
+    rec[q.id] = { done: true, correct: ok };
+    saveRecords();
+    recordAnswer(q.id, ok);
+  }
+  if (score !== undefined) card.dataset.scored = ok ? score : 0;
+  renderTopStats();
+  const scoreTxt = score !== undefined ? (ok ? "，得 " + score + " 分" : "，得 0 分") : "";
+
+  if (isSelfGradeQ(q)) {
+    const line = document.createElement("div");
+    line.className = "judge-line " + (ok ? "ok" : "bad");
+    line.textContent = (ok ? "✔ 自评：回答正确" : "✘ 自评：回答错误") + scoreTxt;
+    const anchor = card.querySelector(".q-actions") || card.querySelector(".analysis");
+    if (anchor) anchor.before(line);
+    showAnalysis(card, q);
+    card.querySelectorAll("button").forEach(b => b.disabled = true);
+    const sg = card.querySelector(".self-grade");
+    if (sg) sg.style.display = "none";
+    snapshot();
+    return;
+  }
+  if (q.type === "blank") {
+    card.querySelectorAll(".blank-input").forEach((el, i) => {
+      el.classList.add(ok ? "ok" : "bad");
+      if (!ok) el.value = q.answer[i];
+      el.disabled = true;
+    });
+    const line = document.createElement("div");
+    line.className = "judge-line " + (ok ? "ok" : "bad");
+    line.textContent = (ok ? "✔ 回答正确" : "✘ 回答错误，正确答案：" + q.answer.join("；")) + scoreTxt;
+    const anchor = card.querySelector(".q-actions") || card.querySelector(".analysis");
+    if (anchor) anchor.before(line);
+  } else {
+    card.querySelectorAll(".opt").forEach(el => {
+      const oi = Number(el.dataset.oi);
+      const isRight = q.answer.includes(oi);
+      const isSel = user.includes(oi);
+      if (isRight) { el.classList.add("correct"); el.querySelector(".mark").textContent = "✔ 正确答案"; }
+      else if (isSel) { el.classList.add("wrong"); el.querySelector(".mark").textContent = "✘ 你的选择"; }
+      if (q.type === "multiple" && isRight) el.classList.add("selected");
+    });
+    const line = document.createElement("div");
+    line.className = "judge-line " + (ok ? "ok" : "bad");
+    line.textContent = (ok ? "✔ 回答正确" : "✘ 回答错误") + scoreTxt;
+    const anchor = card.querySelector(".q-actions") || card.querySelector(".analysis");
+    if (anchor) anchor.before(line);
+  }
+  showAnalysis(card, q);
+  card.querySelectorAll("button").forEach(b => b.disabled = true);
+  snapshot();
+}
+
+function revealAnswer(card, q, user) {
+  card.dataset.locked = "1";
+  if (q.type === "blank") {
+    card.querySelectorAll(".blank-input").forEach((el, i) => { el.value = q.answer[i]; el.disabled = true; });
+  } else {
+    card.querySelectorAll(".opt").forEach(el => {
+      if (q.answer.includes(Number(el.dataset.oi))) {
+        el.classList.add("correct");
+        el.querySelector(".mark").textContent = "✔ 正确答案";
+      }
+    });
+  }
+  showAnalysis(card, q);
+  const btn = card.querySelector(".act-show");
+  if (btn) btn.disabled = true;
+  const sub = card.querySelector(".act-submit");
+  if (sub) sub.disabled = true;
+  snapshot();
+}
+
+function showAnalysis(card, q) {
+  const box = card.querySelector(".analysis");
+  box.style.display = "block";
+  if (isSelfGradeQ(q)) {
+    box.innerHTML = "<b>参考答案：</b>" + escapeHtml(q.answer) +
+      (q.analysis ? '<br><b>解析：</b>' + escapeHtml(q.analysis) : "");
+  } else {
+    box.innerHTML = "<b>解析：</b>" + (q.analysis ? escapeHtml(q.analysis) : "（本题暂无解析）");
+  }
+}
+
+/* ================= 试卷模式评分 ================= */
+function gradeExam() {
+  if (!state.exam || state.exam.graded) return;
+  state.exam.graded = true;
+  clearActiveSession();   // 交卷后立即清除续答快照，避免自评阶段退出误弹恢复框
+  stopExamTimer();
+  const ex = state.exam;
+  const cards = [...$("quiz-area").querySelectorAll(".q-card")];
+  cards.forEach(card => {
+    /* 从会话取洗牌后的题目：选项顺序与答案下标同渲染时一致，保证判分准确 */
+    const q = state.session.find(x => x.id === card.dataset.qid);
+    if (!q) return;
+    const score = ex.paper[q.id] || 0;
+    if (isSelfGradeQ(q)) {
+      const ta = card.querySelector(".short-input");
+      const val = ta ? ta.value.trim() : "";
+      if (ta) ta.disabled = true;
+      if (!val) {
+        /* 主观题未作答：0 分，仅展示参考答案，不记入作答统计 */
+        showAnalysis(card, q);
+        const line = document.createElement("div");
+        line.className = "judge-line bad";
+        line.textContent = "✘ 未作答，得 0 分";
+        const anchor = card.querySelector(".analysis");
+        if (anchor) anchor.before(line);
+        card.querySelectorAll("button").forEach(b => b.disabled = true);
+        return;
+      }
+      /* 已作答：进入自评阶段，全部自评完成后汇总总分 */
+      ex.pending++;
+      showAnalysis(card, q);
+      const sg = card.querySelector(".self-grade");
+      if (sg) sg.style.display = "";
+      const okBtn = card.querySelector(".self-ok");
+      const badBtn = card.querySelector(".self-bad");
+      if (okBtn) okBtn.onclick = () => resolveShort(card, q, score, true);
+      if (badBtn) badBtn.onclick = () => resolveShort(card, q, score, false);
+      return;
+    }
+    /* 客观题：自动判定 */
+    const user = getUserOf(card, q);
+    const has = q.type === "blank" ? user.some(v => v.trim()) : user.length > 0;
+    const ok = checkAnswer(q, user);
+    if (has) {
+      ex.answered++;
+      if (ok) ex.right++;
+      applyResult(card, q, user, undefined, score);
+    } else {
+      /* 未作答：0 分，仅揭示正确答案，不记入作答统计 */
+      revealAnswer(card, q, null);
+      const line = document.createElement("div");
+      line.className = "judge-line bad";
+      line.textContent = "✘ 未作答，得 0 分";
+      const anchor = card.querySelector(".q-actions") || card.querySelector(".analysis");
+      if (anchor) anchor.before(line);
+    }
+  });
+  if (ex.pending > 0) {
+    const box = $("result-area");
+    box.innerHTML = '<div class="empty-tip">客观题已评分完毕。请对照参考答案完成 ' + ex.pending +
+      ' 道主观题（计算题/简答题）的自评（点击题目中"得 X 分 / 得 0 分"按钮），全部自评完成后自动汇总总分。</div>';
+    box.scrollIntoView({ behavior: "smooth" });
+    snapshot();
+  } else {
+    showPaperResult();
+  }
+}
+
+/* 主观题（计算题/简答题）自评结算 */
+function resolveShort(card, q, score, ok) {
+  if (!state.exam || card.dataset.locked === "1") return;
+  const ex = state.exam;
+  ex.answered++;
+  if (ok) ex.right++;
+  applyResult(card, q, null, ok, ok ? score : 0);
+  ex.pending--;
+  if (ex.pending <= 0) showPaperResult();
+  else snapshot();
+}
+
+/* 汇总并展示整卷得分 */
+function showPaperResult() {
+  const ex = state.exam;
+  const cards = [...$("quiz-area").querySelectorAll(".q-card")];
+  let earned = 0;
+  cards.forEach(c => { earned += Number(c.dataset.scored || 0); });
+  const unanswered = cards.length - ex.answered;
+  const secs = Math.max(0, Math.round((Date.now() - ex.startTs) / 1000));
+  const mm = Math.floor(secs / 60), ss = secs % 60;
+  recordSession(ex.answered, ex.right, earned, earned);
+  clearActiveSession();   // 交卷完成，清除续答快照
+  $("result-area").innerHTML =
+    '<div class="result-box">' +
+    '<div class="score">' + earned + ' / 100</div>' +
+    '<div class="sub">满分 100 分 · 共 ' + cards.length + ' 题，作答 ' + ex.answered +
+    ' 题，答对 ' + ex.right + ' 题' +
+    (unanswered ? "，未作答 " + unanswered + " 题（不计分）" : "") +
+    '；用时 ' + mm + ' 分 ' + (ss < 10 ? "0" + ss : ss) + ' 秒。答错的题已自动进入错题本。</div>' +
+    '<div class="btns">' +
+    '<button class="primary" onclick="buildSession()">再来一卷</button>' +
+    '<a class="btn-link" href="index.html">返回主页</a>' +
+    "</div>" +
+    "</div>";
+  $("result-area").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ================= 断点续答：退出后重新进入询问是否继续 ================= */
+function restoreAnswers(answers) {
+  if (!answers) return;
+  state.session.forEach(q => {
+    const card = cardOf(q.id);
+    const e = answers[q.id];
+    if (!card || !e) return;
+    if (isSelfGradeQ(q)) {
+      const ta = card.querySelector(".short-input");
+      if (ta) ta.value = e.text || "";
+    } else if (q.type === "blank") {
+      const inputs = [...card.querySelectorAll(".blank-input")];
+      inputs.forEach((el, i) => { el.value = (e.user || [])[i] || ""; });
+    } else {
+      const sel = new Set((e.user || []).map(Number));
+      card.querySelectorAll(".opt").forEach(el => {
+        if (sel.has(Number(el.dataset.oi))) el.classList.add("selected");
+      });
+    }
+    if (e.locked) {
+      /* skipRecord=true：仅恢复展示与锁定态，不重复写入作答记录与统计 */
+      const score = (e.scored === null || e.scored === undefined) ? undefined : e.scored;
+      const ok = (e.ok === null || e.ok === undefined) ? undefined : e.ok;
+      applyResult(card, q, e.user, ok, score, true);
+    }
+  });
+  renderTopStats();
+}
+function resumeSession(snap) {
+  stopExamTimer();
+  removePracticeBar();
+  state.exam = snap.exam ? Object.assign({}, snap.exam, { graded: false }) : null;
+  state.session = snap.session;   // 沿用原洗牌后的题目，选项顺序与答案下标保持一致
+  $("result-area").innerHTML = "";
+  if (!state.session.length) { buildSession(); return; }
+  renderAllQuestions();
+  restoreAnswers(snap.answers);
+  if (state.mode === "exam" && state.exam) {
+    startExamTimer(state.exam.duration);   // 用原 startTs 计算剩余时间
+  } else {
+    renderPracticeBar();
+    snapshot();
+  }
+  setTimeout(() => $("quiz-area").scrollIntoView({ behavior: "smooth" }), 50);
+}
+function showResumeDialog(snap) {
+  const answered = Object.values(snap.answers || {}).filter(a => a.locked).length;
+  let msg = "学科：<b>" + escapeHtml(snap.subject) + "</b>　模式：<b>" + (MODE_LABEL[snap.mode] || "答题") + "</b><br>" +
+    "共 " + snap.session.length + " 题，已判定 " + answered + " 题，保存于 " + fmtTime(snap.savedAt || Date.now()) + "。";
+  if (state.mode === "exam" && snap.exam) {
+    const left = snap.exam.startTs + snap.exam.duration * 60000 - Date.now();
+    msg += "<br>考试剩余时间：<b>" + (left > 0 ? fmtLeft(left) : "已到时") + "</b>";
+  }
+  msg += "<br><br>是否继续上次未完成的作答？选择「不继续」将重新组卷，开启新的一轮。";
+  $("resume-info").innerHTML = msg;
+  $("resume-mask").classList.add("show");
+}
+(function bindResumeEvents() {
+  const home = $("btn-back-home");
+  if (home && home.addEventListener) home.addEventListener("click", snapshot);
+  if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("beforeunload", snapshot);
+  const cont = $("btn-resume-continue"), fresh = $("btn-resume-new");
+  if (cont) cont.onclick = () => {
+    const snap = loadActiveSession();
+    $("resume-mask").classList.remove("show");
+    if (snap) resumeSession(snap); else buildSession();
+  };
+  if (fresh) fresh.onclick = () => {
+    clearActiveSession();
+    $("resume-mask").classList.remove("show");
+    buildSession();
+  };
+})();
+
+/* ================= 启动 ================= */
+renderTopStats();
+(function initResume() {
+  const snap = loadActiveSession();
+  if (snap && snap.sig === sessionSig()) showResumeDialog(snap);
+  else { if (snap) clearActiveSession(); buildSession(); }
+})();
+</script>
+</body>
+</html>
